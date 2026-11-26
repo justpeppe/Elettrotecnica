@@ -191,10 +191,15 @@ class TestCircuitSolverBenchmarks(unittest.TestCase):
         self.assertAlmostEqual(rl["tau"], 0.4, delta=TOL)
         self.assertAlmostEqual(rl["samples"]["i_L"]["0.4"], 4.0 - 3.0 * math.exp(-1.0), delta=TOL)
 
-        # 2nd-order RLC series overdamped: v_C(t) = 12 - 16*e^(-t) + 4*e^(-4t)
-        over = circuit_transients.solve_transient({"type": "RLC_series", "R": 5.0, "L": 1.0, "C": 0.25, "V_s": 12.0, "times": [0.5, 1.0]})
+        # 2nd-order RLC series overdamped + nonzero ICs verified against SymPy Laplace
+        over = circuit_transients.solve_transient({"type": "RLC_series", "R": 5.0, "L": 1.0, "C": 0.25, "V_s": 12.0, "v_c0": 3.0, "i_l0": 2.0, "times": [0.5]})
         self.assertEqual(over["regime"], "overdamped")
-        self.assertAlmostEqual(over["samples"]["v_C"]["0.5"], 12.0 - 16.0 * math.exp(-0.5) + 4.0 * math.exp(-2.0), delta=TOL)
+        import sympy as sp
+        t_s, s_s = sp.symbols("t s", real=True, positive=True)
+        vc_lap = sp.laplace_transform(sp.sympify(over["v_C_t"], locals={"t": t_s}), t_s, s_s, noconds=True)
+        il_lap = sp.laplace_transform(sp.sympify(over["i_L_t"], locals={"t": t_s}), t_s, s_s, noconds=True)
+        self.assertAlmostEqual(float(sp.sympify(over["V_C_s"], locals={"s": s_s}).subs(s_s, 3.7)), float(vc_lap.subs(s_s, 3.7)), delta=TOL)
+        self.assertAlmostEqual(float(sp.sympify(over["I_L_s"], locals={"s": s_s}).subs(s_s, 3.7)), float(il_lap.subs(s_s, 3.7)), delta=TOL)
 
         # 2nd-order RLC series critically damped: v_C(t) = 10 - (10 + 20*t)*e^(-2t)
         crit = circuit_transients.solve_transient({"type": "RLC_series", "R": 4.0, "L": 1.0, "C": 0.25, "V_s": 10.0, "times": [0.5]})

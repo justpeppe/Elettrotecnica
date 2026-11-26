@@ -195,7 +195,7 @@ def validate_file(
                 if not os.path.exists(img_path):
                     errors.append(f"{rel}:{i+1} Immagine Typst inesistente: {img_rel}")
 
-            for lm in re.finditer(r'#link\(\s*"?(file://[^"\s)]+)"?\s*\)\[([^\]]*)\]', line):
+            for lm in re.finditer(r'#link\(\s*"(file://[^"]+)"\s*\)\[([^\]]*)\]', line):
                 url, label = lm.groups()
                 _validate_link_target(rel, i + 1, label, url, "", repo_root, pdf_lookup, stats, errors)
 

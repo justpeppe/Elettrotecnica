@@ -219,7 +219,7 @@ def solve_transient(spec: dict[str, Any]) -> dict[str, Any]:
         regime, roots, vc_t = _solve_second_order_time(alpha, omega0, v_c0, dvc0, V_s, t)
         il_t = sp.simplify(sp.Float(C) * sp.diff(vc_t, t))
         denom = s ** 2 * sp.Float(L * C) + s * sp.Float(R * C) + 1
-        vc_s = sp.simplify((sp.Float(V_s) / s + (s * sp.Float(L * C) + sp.Float(R * C)) * sp.Float(v_c0) + sp.Float(L * C * i_l0)) / denom)
+        vc_s = sp.simplify((sp.Float(V_s) / s + (s * sp.Float(L * C) + sp.Float(R * C)) * sp.Float(v_c0) + sp.Float(L * i_l0)) / denom)
         il_s = sp.simplify((s * sp.Float(L * C * i_l0) + sp.Float(C * (V_s - v_c0))) / denom)
         out = {
             "type": "RLC_series",

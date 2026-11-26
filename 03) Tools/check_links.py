@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""Validates file:// PDF links/pages, HTML/MathML/SVG widget rules, Typst dispense/master maps, and PostToolUse hooks."""
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.parse
+from html.parser import HTMLParser
+
+
+class MathMLAndSVGChecker(HTMLParser):
+    """Checks HTML visible text for uncompiled LaTeX/$...$ and collects SVG element IDs."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.in_script = False
+        self.in_style = False
+        self.in_math = False
+        self.svg_depth = 0
+        self.svg_ids: set[str] = set()
+        self.errors: list[tuple[int, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag_l = tag.lower()
+        attrs_dict = dict(attrs)
+        if tag_l == "script":
+            self.in_script = True
+        elif tag_l == "style":
+            self.in_style = True
+        elif tag_l == "math":
+            self.in_math = True
+        elif tag_l == "svg":
+            self.svg_depth += 1
+        if self.svg_depth > 0 and attrs_dict.get("id"):
+            self.svg_ids.add(attrs_dict["id"])
+
+    def handle_endtag(self, tag: str) -> None:
+        tag_l = tag.lower()
+        if tag_l == "script":
+            self.in_script = False
+        elif tag_l == "style":
+            self.in_style = False
+        elif tag_l == "math":
+            self.in_math = False
+        elif tag_l == "svg" and self.svg_depth > 0:
+            self.svg_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.in_script or self.in_style or self.in_math:
+            return
+        line_no = self.getpos()[0]
+        if re.search(r"\\(implies|tau|cdot|frac|text\{|le\b|ge\b|omega\b|varphi\b)", data):
+            self.errors.append(
+                (line_no, f"Sintassi LaTeX grezza in nodo testo visibile (usare MathML Core o entita HTML): {data.strip()[:60]}")
+            )
+        elif re.search(r"(?<!\$)\$(?!\$|\s)[^\$\n]+\$", data):
+            self.errors.append(
+                (line_no, f"Matematica in dollari $...$ non compilata nel DOM (usare <math style=\"font-family: math;\">): {data.strip()[:60]}")
+            )
+
+
+def load_pdf_index(repo_root: str) -> tuple[dict[str, int], str | None]:
+    idx_path = os.path.join(repo_root, ".scratch", "pdf_index.json")
+    if not os.path.exists(idx_path):
+        return {}, "Indice PDF mancante (.scratch/pdf_index.json): eseguire 'python3 \"03) Tools/search_materiale.py\" --rebuild'."
+    try:
+        with open(idx_path, "r", encoding="utf-8") as f_in:
+            raw = json.load(f_in)
+        lookup: dict[str, int] = {}
+        for k, v in raw.items():
+            count = len(v.get("pages", []))
+            lookup[os.path.normpath(k)] = count
+            lookup[os.path.basename(k)] = count
+        return lookup, None
+    except Exception as exc:
+        return {}, f"Indice PDF illeggibile (.scratch/pdf_index.json): {exc}"
+
+
+def _extract_pages_from_text(text: str) -> list[int]:
+    pages = []
+    for pm in re.finditer(r"\b(?:p\.|pp\.|pag\.|pagine|pagina)\s*(\d+)(?:\s*[-–]\s*(\d+))?", text, re.IGNORECASE):
+        pages.append(int(pm.group(1)))
+        if pm.group(2):
+            pages.append(int(pm.group(2)))
+    return pages
+
+
+def _is_inside_repo(local_path: str, repo_root: str) -> bool:
+    try:
+        rel = os.path.relpath(os.path.realpath(local_path), os.path.realpath(repo_root))
+        return rel == "." or not (rel == ".." or rel.startswith(".." + os.sep))
+    except ValueError:
+        return False
+
+
+def _validate_link_target(
+    rel: str,
+    line_no: int,
+    label: str,
+    url: str,
+    page_context: str,
+    repo_root: str,
+    pdf_lookup: dict[str, int],
+    stats: dict[str, int],
+    errors: list[str],
+) -> None:
+    stats["links"] += 1
+    parsed = urllib.parse.urlparse(url)
+    if "(" in parsed.path or ")" in parsed.path:
+        errors.append(f"{rel}:{line_no} Parentesi non codificate (%28/%29) in URL file:// ({label}) -> {url}")
+
+    local_path = os.path.normpath(urllib.parse.unquote(parsed.path))
+    if "/Desktop/" in local_path or local_path.endswith("/Desktop"):
+        errors.append(f"{rel}:{line_no} Prefisso legacy /Desktop/ vietato ({label}) -> {local_path}")
+        return
+    if not _is_inside_repo(local_path, repo_root):
+        errors.append(f"{rel}:{line_no} Link file:// esterno al repository ({label}) -> {local_path}")
+        return
+    if not os.path.exists(local_path):
+        errors.append(f"{rel}:{line_no} Destinazione inesistente ({label}) -> {local_path}")
+        return
+    if not (local_path.lower().endswith(".pdf") and pdf_lookup):
+        return
+
+    rel_pdf = os.path.normpath(os.path.relpath(local_path, repo_root))
+    base_pdf = os.path.basename(local_path)
+    max_pages = pdf_lookup.get(rel_pdf) or pdf_lookup.get(base_pdf)
+    if not max_pages:
+        return
+
+    cited_pages: list[int] = []
+    if parsed.fragment and "page=" in parsed.fragment:
+        m_pg = re.search(r"page=(-?\d+)", parsed.fragment)
+        if m_pg:
+            cited_pages.append(int(m_pg.group(1)))
+    cited_pages.extend(_extract_pages_from_text(label + " " + page_context))
+
+    for cp in cited_pages:
+        stats["pdf_citations"] += 1
+        if cp > max_pages:
+            errors.append(f"{rel}:{line_no} Citazione pagina PDF fuori limiti: cita pagina {cp}, ma {base_pdf} ha solo {max_pages} pagine!")
+        elif cp < 1:
+            errors.append(f"{rel}:{line_no} Pagina PDF non valida (< 1): {cp} in {base_pdf}")
+
+
+def validate_file(
+    file_path: str,
+    repo_root: str,
+    pdf_lookup: dict[str, int],
+    stats: dict[str, int],
+    errors: list[str],
+) -> None:
+    rel = os.path.relpath(file_path, repo_root)
+    low = file_path.lower()
+
+    if low.endswith(".md"):
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
+            lines = f_obj.readlines()
+        in_raw_svg = False
+        for i, line in enumerate(lines):
+            if re.match(r"^\s*```(svg|xml)\b", line, re.IGNORECASE):
+                in_raw_svg = True
+            elif in_raw_svg and re.match(r"^\s*```", line):
+                in_raw_svg = False
+            elif in_raw_svg and "<svg" in line.lower():
+                errors.append(f"{rel}:{i+1} Blocco <svg> grezzo in Markdown vietato (usare .html con generative_ui)")
+
+            matches = list(re.finditer(r"\[([^\]]+)\]\((file://[^\s)]+)\)", line))
+            for idx, m in enumerate(matches):
+                label, url = m.groups()
+                end_pos = m.end()
+                if end_pos < len(line) and line[end_pos:end_pos + 5].strip().startswith("%20"):
+                    errors.append(f"{rel}:{i+1} Link troncato prematuramente (codificare %28/%29): {line[m.start():end_pos+20]}")
+
+                next_bound = matches[idx + 1].start() if idx + 1 < len(matches) else len(line)
+                prev_bound = matches[idx - 1].end() if idx > 0 else 0
+                right_seg = re.split(r"[,;]", line[end_pos:min(next_bound, end_pos + 30)], maxsplit=1)[0]
+                ctx = right_seg
+                if not _extract_pages_from_text(label + " " + right_seg):
+                    left_seg = re.split(r"[,;]", line[max(prev_bound, m.start() - 30):m.start()])[-1]
+                    ctx = left_seg + " " + right_seg
+                _validate_link_target(rel, i + 1, label, url, ctx, repo_root, pdf_lookup, stats, errors)
+
+    elif low.endswith(".typ"):
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
+            lines = f_obj.readlines()
+        base_dir = os.path.dirname(file_path)
+        for i, line in enumerate(lines):
+            for im in re.finditer(r'\bimage\(\s*"([^"]+)"', line):
+                img_rel = im.group(1)
+                img_path = os.path.normpath(os.path.join(base_dir, img_rel))
+                if not os.path.exists(img_path):
+                    errors.append(f"{rel}:{i+1} Immagine Typst inesistente: {img_rel}")
+
+            for lm in re.finditer(r'#link\(\s*"?(file://[^"\s)]+)"?\s*\)\[([^\]]*)\]', line):
+                url, label = lm.groups()
+                _validate_link_target(rel, i + 1, label, url, "", repo_root, pdf_lookup, stats, errors)
+
+    elif low.endswith(".html"):
+        stats["html"] += 1
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
+            content = f_obj.read()
+
+        checker = MathMLAndSVGChecker()
+        checker.feed(content)
+        for err_line, err_msg in checker.errors:
+            errors.append(f"{rel}:{err_line} {err_msg}")
+
+        id_pat = "|".join(re.escape(sid) for sid in sorted(checker.svg_ids)) if checker.svg_ids else ""
+        for i, line in enumerate(content.splitlines()):
+            hit = bool(re.search(r"getElementById\(['\"](?:layer|svg)[^'\"]*['\"]\)\.className\s*=", line)) or bool(
+                re.search(r"\bsvg\w*\.className\s*=", line, re.IGNORECASE)
+            )
+            if not hit and id_pat:
+                hit = bool(re.search(rf"(?:getElementById\(['\"](?:{id_pat})['\"]\)|\b(?:{id_pat}))\s*\.className\s*=", line))
+            if hit:
+                errors.append(
+                    f"{rel}:{i+1} Bug W3C SVGAnimatedString: vietato usare .className = su nodi SVG (usare .style.display o .setAttribute('class', ...))"
+                )
+
+
+def is_master_map(typ_path: str) -> bool:
+    return os.path.basename(typ_path).startswith("00_Mappa_Master")
+
+
+def validate_master(
+    typ_path: str,
+    repo_root: str,
+    pdf_lookup: dict[str, int],
+    stats: dict[str, int],
+    errors: list[str],
+) -> None:
+    if not os.path.isfile(typ_path):
+        errors.append(f"Mappa master non trovata: {typ_path}")
+        return
+    validate_file(typ_path, repo_root, pdf_lookup, stats, errors)
+
+    pdf_path = os.path.splitext(typ_path)[0] + ".pdf"
+    rel_typ = os.path.relpath(typ_path, repo_root)
+    if not os.path.isfile(pdf_path):
+        errors.append(f"{rel_typ}: PDF compilato mancante ({os.path.basename(pdf_path)}). Eseguire 'typst compile'.")
+    else:
+        try:
+            from pypdf import PdfReader
+
+            n_pages = len(PdfReader(pdf_path).pages)
+            if n_pages < 1:
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: PDF compilato vuoto (0 pagine).")
+        except Exception as exc:
+            errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare PDF compilato ({exc})")
+
+
+def validate_dispensa(
+    typ_path: str,
+    repo_root: str,
+    pdf_lookup: dict[str, int],
+    stats: dict[str, int],
+    errors: list[str],
+) -> None:
+    if is_master_map(typ_path):
+        validate_master(typ_path, repo_root, pdf_lookup, stats, errors)
+        return
+    if not os.path.isfile(typ_path):
+        errors.append(f"Dispensa non trovata: {typ_path}")
+        return
+    validate_file(typ_path, repo_root, pdf_lookup, stats, errors)
+
+    pdf_path = os.path.splitext(typ_path)[0] + ".pdf"
+    rel_typ = os.path.relpath(typ_path, repo_root)
+    if not os.path.isfile(pdf_path):
+        errors.append(f"{rel_typ}: PDF compilato mancante ({os.path.basename(pdf_path)}). Eseguire 'typst compile'.")
+    else:
+        try:
+            from pypdf import PdfReader
+
+            n_pages = len(PdfReader(pdf_path).pages)
+            if not (4 <= n_pages <= 5):
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste esattamente 4-5 pagine chiuse).")
+        except Exception as exc:
+            errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare pagine PDF ({exc})")
+
+    with open(typ_path, encoding="utf-8", errors="ignore") as f_in:
+        text = f_in.read()
+    m_table = re.search(r"#table\((.*?)\n\s*\)", text, re.S)
+    if m_table:
+        partial_sum = 0.0
+        has_rows = False
+        declared_total = None
+        for row_line in m_table.group(1).splitlines():
+            mins = re.findall(r"\[\s*\*?\s*(\d+(?:\.\d+)?)\s*min\s*\*?\s*\]", row_line, re.I)
+            if not mins:
+                continue
+            val = float(mins[-1])
+            if "totale" in row_line.lower():
+                declared_total = val
+            else:
+                partial_sum += val
+                has_rows = True
+        if has_rows and partial_sum > 30.0:
+            errors.append(f"{rel_typ}: somma Mappa di Svolgimento = {partial_sum:.1f} min (> 30.0 min consentiti)")
+        if declared_total is not None and (declared_total > 30.0 or (has_rows and abs(partial_sum - declared_total) > 0.15)):
+            errors.append(
+                f"{rel_typ}: totale Mappa di Svolgimento incoerente (somma righe = {partial_sum:.1f} min, totale dichiarato = {declared_total:.1f} min)"
+            )
+
+
+def _extract_hook_target(repo_root: str) -> str:
+    raw = sys.stdin.read().strip()
+    if not raw:
+        return ""
+    try:
+        payload = json.loads(raw)
+    except Exception:
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+    args = (payload.get("toolCall") or {}).get("args") or payload.get("tool_input") or payload.get("args") or {}
+    if not isinstance(args, dict):
+        args = {}
+    path_val = args.get("Path") or args.get("file_path") or payload.get("path") or ""
+    if not path_val:
+        return ""
+    if not os.path.isabs(path_val):
+        base = payload.get("cwd") or repo_root
+        path_val = os.path.join(base, path_val)
+    return os.path.normpath(path_val)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validatore deterministico link PDF, HTML/SVG e dispense/mappe Typst.")
+    parser.add_argument("--hook", action="store_true", help="Modalita PostToolUse: valida solo il file ricevuto da stdin JSON")
+    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 4-5 pp, budget <= 30 min)")
+    parser.add_argument("--master", metavar="FILE_TYP", default=None, help="Verifica una mappa master .typ (link, immagini, PDF compilato)")
+    args = parser.parse_args()
+
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    errors: list[str] = []
+    stats = {"links": 0, "pdf_citations": 0, "html": 0}
+    pdf_lookup, idx_err = load_pdf_index(repo_root)
+
+    if args.hook:
+        target = _extract_hook_target(repo_root)
+        # PostToolUse contract: always emit {} on stdout; errors go to stderr with exit 2.
+        # Missing pdf_index.json is tolerated during bootstrap in hook mode.
+        if target and os.path.isfile(target):
+            try:
+                rel_parts = pathlib.Path(os.path.relpath(target, repo_root)).parts
+                if not any(part in (".git", ".scratch", "bak", "..") for part in rel_parts):
+                    validate_file(target, repo_root, pdf_lookup, stats, errors)
+            except ValueError:
+                pass
+        print("{}")
+        if errors:
+            label = os.path.relpath(target, repo_root) if target else "<stdin>"
+            msg = f"FAIL: Trovati {len(errors)} errori su {label}:\n" + "\n".join(f"  - {e}" for e in errors)
+            print(msg, file=sys.stderr)
+            sys.exit(2)
+        sys.exit(0)
+
+    if idx_err:
+        errors.append(idx_err)
+
+    if args.master:
+        typ_target = args.master if os.path.isabs(args.master) else os.path.join(repo_root, args.master)
+        validate_master(typ_target, repo_root, pdf_lookup, stats, errors)
+    elif args.dispensa:
+        typ_target = args.dispensa if os.path.isabs(args.dispensa) else os.path.join(repo_root, args.dispensa)
+        validate_dispensa(typ_target, repo_root, pdf_lookup, stats, errors)
+    else:
+        for root, dirs, files in os.walk(repo_root):
+            dirs[:] = [d for d in dirs if d not in (".git", ".scratch", "bak")]
+            for f in files:
+                validate_file(os.path.join(root, f), repo_root, pdf_lookup, stats, errors)
+
+    if errors:
+        msg = (
+            f"FAIL: Trovati {len(errors)} errori ({stats['links']} link, {stats['pdf_citations']} citazioni PDF, "
+            f"{stats['html']} widget HTML/SVG verificati):\n"
+            + "\n".join(f"  - {e}" for e in errors)
+        )
+        print(msg)
+        sys.exit(1)
+
+    if args.master:
+        target_desc = f"Mappa master {os.path.basename(args.master)} conforme"
+    elif args.dispensa:
+        target_desc = f"Dispensa {os.path.basename(args.dispensa)} conforme"
+    else:
+        target_desc = (
+            f"Tutti i {stats['links']} collegamenti ({stats['pdf_citations']} citazioni PDF verificate contro indice) "
+            f"e {stats['html']} widget HTML/SVG sono conformi"
+        )
+    print(f"PASS: {target_desc}.")
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

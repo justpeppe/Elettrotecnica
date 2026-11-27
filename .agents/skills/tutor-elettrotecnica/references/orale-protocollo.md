@@ -4,6 +4,11 @@ Guida operativa per preparare e simulare la prova orale obbligatoria del corso `
 
 > **Promemoria Programma (SOLO MONOFASE / NO TRIFASE)**: All'esame il Prof. Azzerboni chiede esplicitamente se i sistemi trifase rientrano nel piano di studi. Il programma corrente è **esclusivamente monofase**: sono **esclusi** `Trifase_Cap-*`, Sistemi Elettrici e Antincendio.
 
+> **Strategia in 2 Appelli & Top 3 Domande "Garantite"**:
+> - **Scritto prima, Orale dopo**: lo scoglio principale è lo **scritto** (una volta superato, Azzerboni tende a far passare l'orale salvo scena muta). Se disponibile, sfrutta 2 appelli separati: **Appello 1 = 100% Scritto** (drill intensivo su **Millman + Thévenin + Kirchhoff + Potenze/Rifasamento**), **Appello 2 = 100% Orale** (iniziando comunque a sfogliare la teoria prima).
+> - **Perimetro orale**: il docente chiede *solo ed esclusivamente* ciò che è negli appunti/teoria del corso, ma potenzialmente tutto ciò che vi compare.
+> - **Top 3 domande ad altissima probabilità**: (1) **Potenze in regime sinusoidale / Boucherot / Rifasamento** (*domanda garantita* — righe 11–12 sotto), (2) **Teorema di Millman** (anche in DC — riga 6), (3) **Carica e scarica del condensatore (RC) e dell'induttore (RL)** (riga 14).
+
 ---
 
 ## 1. Struttura Canonica a 5 Passi (per ogni domanda orale)

@@ -108,10 +108,12 @@ L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filt
   info-border,
   [
     I primi *5 archetipi* (Potenza AC/Boucherot/Rifasamento, Fasori AC, DC/Teoremi, Transitori RC/RL/RLC e Mutui/Trasformatore) coprono quasi integralmente le prove scritte del 2021–2026. Nel 2025 sono ricomparsi i *generatori controllati* (3 appelli) e la *risonanza* (1 appello): padroneggiare il nucleo 80% + i controllati mette in sicurezza lo scritto (`>= 24/30`), mentre Fourier e Linee completano il programma per l'orale. Strumenti rapidi in `04) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Formulario_Monofase_Cheatsheet.pdf#page=1")[Formulario Monofase (2 pp.)] e Golden Template #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.pdf#page=1")[01: Potenza AC, Boucherot e Rifasamento].
+    - *Strategia 2 Appelli (Scritto → Orale)*: lo scoglio reale è lo *scritto* (passato lo scritto, l'orale scorre salvo scena muta); punta su *Appello 1 = 100% Scritto* (triade operativa *Millman + Thévenin + Kirchhoff* + *Potenze/Rifasamento*) e *Appello 2 = 100% Orale* (sfogliando comunque la teoria in anticipo).
+    - *Top 3 Domande Orali "Garantite"* (perimetro: solo ciò che è negli appunti): *(1) Potenze in regime sinusoidale / Boucherot / Rifasamento*, *(2) Teorema di Millman*, *(3) Carica e scarica di condensatore (RC) e induttore (RL)*.
   ],
 )
 
-#pagebreak()
+#v(6pt)
 
 = Checklist Programma Orale (10 Sezioni `report ELETTROTECNICA.pdf`)
 
@@ -264,7 +266,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [`[ ]`],
 )
 
-#pagebreak()
+#v(6pt)
 
 = Exam-Readiness Metrics & Registro Lacune
 

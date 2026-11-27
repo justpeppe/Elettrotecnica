@@ -72,7 +72,7 @@
 
 = Analisi Empirica Pareto 80/20 delle Tracce d'Esame (2021–2026)
 
-L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filtrando tutti i *44 PDF di prove scritte* presenti in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/")[01) Materiale/Tracce/] per il periodo *2021–2026* (escluso `Elenco-Errori-Compiti_20231121.pdf`: 5 del 2021, 10 del 2022, 9 del 2023, 8 del 2024, 10 del 2025, 1 del 2026 e 1 file `Soluzione.pdf` privo di data nel nome). Di questi 44 file, *37 PDF* contengono testo estraibile con `pdftotext` e *7 PDF* sono scansioni solo-immagine (`1-Compito-30062021.pdf`, `Compito20Giugno23.pdf`, `Compito_4Luglio2023.pdf`, `Soluzione.pdf`, `Soluzione17Gennaio2023.pdf`, `Soluzione_20230512.pdf`, `soluzione_20250618.pdf`, da ispezionare visivamente con `render_page.py --crop`). Poiché ogni compito include in genere 2–3 esercizi, le percentuali non sono mutuamente esclusive.
+L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filtrando tutti i *44 PDF di prove scritte* presenti in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/")[01) Materiale/Soluzioni/] per il periodo *2021–2026* (escluso `errata-compiti.pdf` in `Riferimenti/`: 5 del 2021, 10 del 2022, 10 del 2023, 9 del 2024, 9 del 2025 e 1 del 2026; mappa completa traccia-per-traccia in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md")[RELAZIONI.md]). Di questi 44 file, *37 PDF* contengono testo estraibile con `pdftotext` e *7 PDF* sono scansioni solo-immagine (`soluzione-2021-06-30.pdf`, `soluzione-2023-06-20.pdf`, `soluzione-2023-07-04.pdf`, `soluzione-2024-01-17.pdf`, `soluzione-2023-01-17.pdf`, `soluzione-2023-05-11.pdf`, `soluzione-2025-06-18.pdf`, da ispezionare visivamente con `render_page.py --crop`). Poiché ogni compito include in genere 2–3 esercizi, le percentuali non sono mutuamente esclusive.
 
 #v(3pt)
 
@@ -94,8 +94,8 @@ L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filt
   [*DC & Teoremi Reti* (Thévenin, Norton, Millman, PSE, Nodi/Anelli)], [*19/37* (51,4%)], [19/44 (43,2%)], [*Core 80%*], [Equivalente ai morsetti, $R_"eq"$, partitori (`dc`, `thevenin`, `norton`, `millman`)],
   [*Transitori 1°/2° ordine* (RC/RL/RLC & Laplace)], [*17/37* (45,9%)], [17/44 (38,6%)], [*Core 80%*], [Condizioni $t = 0^- \/ 0^+$, $tau$, regime $t -> infinity$, Laplace (`solve_circuit.py transient`)],
   [*Mutui accoppiamenti / Trasformatore / Magnetismo*], [*11/37* (29,7%)], [11/44 (25,0%)], [*Core 80%*], [Pallini mutui, equivalenti a T/$Pi$, riluttanze, trasformatore ideale],
-  [Generatori controllati (VCVS/VCCS/CCVS/CCCS)], [3/37 (8,1%)], [3/44 (6,8%)], [Rifinitura], [Appelli 2025 (`2-Compito-23012025`, `9-Compito-25112025`, `Compito-09-Settembre-2025`)],
-  [Risonanza / Risposta in frequenza / Filtri], [1/37 (2,7%)], [1/44 (2,3%)], [Rifinitura], [Presente in `2025_02_06_Soluzione.pdf`; frequente all'orale (RLC, $Q$, banda)],
+  [Generatori controllati (VCVS/VCCS/CCVS/CCCS)], [3/37 (8,1%)], [3/44 (6,8%)], [Rifinitura], [Appelli 2025 (`soluzione-2025-01-23`, `soluzione-2025-11-25`, `soluzione-2025-09-09`)],
+  [Risonanza / Risposta in frequenza / Filtri], [1/37 (2,7%)], [1/44 (2,3%)], [Rifinitura], [Presente in `soluzione-2025-02-06.pdf`; frequente all'orale (RLC, $Q$, banda)],
   [Regime periodico non sinusoidale / Fourier], [0/37 (0,0%)], [0/44 (0,0%)], [Orale], [Serie di Fourier, armoniche, potenza deformante (modulo 09)],
   [Linee elettriche / Carichi distribuiti], [0/37 (0,0%)], [0/44 (0,0%)], [Orale], [Linee aeree, cavo coassiale, carichi distribuiti e diramati (modulo 10)],
 )
@@ -135,7 +135,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*01*],
   [*Introduzione & Bipoli*\ Carica, $i$, $v$, $p$, convenzioni, serie/parallelo],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Bipoli-in-Serie-ed-in-Parallelo-10-Ottobre-2024.pdf#page=1")[Bipoli in Serie e Parallelo (2024, 15 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-14-bipoli-serie-parallelo.pdf#page=1")[Bipoli in Serie e Parallelo (2024, 15 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=1")[Sofia Gregorio pp. 1–18]\
@@ -146,8 +146,8 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*02*],
   [*Resistori & Generatori*\ Ohm, Kirchhoff, taglio, partitori, $"Y" arrow.l.r Delta$, strumenti],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Generatori-Indipendenti-di-Tensione-e-di-Corrente-03-Ottobre-2025.pdf#page=1")[Generatori Indipendenti (2025, 24 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Spostamento-dei-generatori-19-Giugno-2023.pdf#page=1")[Spostamento Generatori (2023, 8 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-11-generatori-indipendenti.pdf#page=1")[Generatori Indipendenti (2025, 24 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-13-spostamento-generatori.pdf#page=1")[Spostamento Generatori (2023, 8 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=6")[Sofia Gregorio pp. 6–31]\
@@ -158,7 +158,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*03*],
   [*Grafi & Metodi Sistematici*\ Grafi, anelli/maglie (modificati), insiemi di taglio],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Metodi-Risolutivi-per-lAnalisi-delle-Reti-29-Giugno-2025.pdf#page=1")[Metodi Risolutivi Analisi Reti (2025, 21 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-17-metodi-analisi-reti.pdf#page=1")[Metodi Risolutivi Analisi Reti (2025, 21 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=23")[Sofia Gregorio pp. 23–27]\
@@ -169,10 +169,10 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*04*],
   [*Teoremi delle Reti & Controllati*\ PSE, Thévenin, Norton, Millman, Reciprocità, VCVS/VCCS/CCVS/CCCS],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Sistemi-Lineari-e-Principio-di-Sovrapposizione-degli-Effetti-02-Luglio-2023.pdf#page=1")[Sistemi Lineari & PSE (2023, 7 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Principi-e-Teoremi-di-Thevenin-e-di-Norton-02-Luglio-2026.pdf#page=1")[Thévenin e Norton (2026, 8 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/I-Generatori-Controllati-nella-Risoluzione-dei-Circuiti-22-Giugno-2023.pdf#page=1")[Generatori Controllati (2023, 23 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Teorema-di-Reciprocita-26-Giugno-2023.pdf#page=1")[Teorema di Reciprocità (2023, 5 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-04-sistemi-lineari-sovrapposizione.pdf#page=1")[Sistemi Lineari & PSE (2023, 7 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-03-thevenin-norton.pdf#page=1")[Thévenin e Norton (2026, 8 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-12-generatori-controllati.pdf#page=1")[Generatori Controllati (2023, 23 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-18-teorema-di-reciprocita.pdf#page=1")[Teorema di Reciprocità (2023, 5 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=28")[Sofia Gregorio pp. 28–49]\
@@ -183,13 +183,13 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*05*],
   [*Condensatori, Induttori & Mutui*\ $C, L$, circuiti magnetici, $L\/M$, mutui T/$Pi$, Maxwell, Gauss, Ampère, correnti vorticose],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Campo-Elettrico-e-Condensatori-25-Ottobre-2023.pdf#page=1")[Campo Elettrico e Condensatori (2023, 12 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Circuito-Magnetico-e-Coefficienti-L-ed-M-di-Auto-e-Mutua-Induzione-04-Luglio-2026.pdf#page=1")[Circuito Magnetico e L/M (2026, 22 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Circuiti-Equivalenti-di-Accoppiamenti-Mutui-21-Giugno-2023.pdf#page=1")[Accoppiamenti Mutui (2023, 8 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Teorema-di-Gauss-26-Luglio-2021.pdf#page=1")[Gauss (6 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Teorema-di-Ampere-18-Dicembre-2021-1.pdf#page=1")[Ampère (5 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Equazioni-di-Maxwell-13-Novembre-2023.pdf#page=1")[Maxwell (9 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Correnti-Vorticose-23-Novembre-2023.pdf#page=1")[Correnti Vorticose (10 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-07-campo-elettrico-condensatori.pdf#page=1")[Campo Elettrico e Condensatori (2023, 12 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-08-circuito-magnetico-auto-mutua-induzione.pdf#page=1")[Circuito Magnetico e L/M (2026, 22 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-15-accoppiamenti-mutui.pdf#page=1")[Accoppiamenti Mutui (2023, 8 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-05-teorema-di-gauss.pdf#page=1")[Gauss (6 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-06-teorema-di-ampere.pdf#page=1")[Ampère (5 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-09-equazioni-di-maxwell.pdf#page=1")[Maxwell (9 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-10-correnti-vorticose.pdf#page=1")[Correnti Vorticose (10 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=50")[Sofia Gregorio pp. 50–67, 129–142]\
@@ -200,10 +200,10 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*06*],
   [*Regime Sinusoidale & Fasori*\ Complessi, fasori, $macron(Z)$, $macron(Y)$, legge di Ohm simbolica],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Operazioni-elementari-tra-numeri-complessi.pdf#page=1")[Numeri Complessi (3 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Il-Calcolo-delle-Grandezze-Sinusoidali-Parte-Prima-04-Dicembre-2023.pdf#page=1")[Grandezze Sinusoidali Pt. 1 (14 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Il-Calcolo-delle-Grandezze-Sinusoidali-Parte-Seconda-04-Dicembre-2023.pdf#page=1")[Grandezze Sinusoidali Pt. 2 (19 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Il-Circuito-Elettrico-in-Regime-Sinusoidale-20-Novembre-2025.pdf#page=1")[Circuito in Regime Sinusoidale (2025, 14 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-01-numeri-complessi.pdf#page=1")[Numeri Complessi (3 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-19-grandezze-sinusoidali-parte-1.pdf#page=1")[Grandezze Sinusoidali Pt. 1 (14 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-20-grandezze-sinusoidali-parte-2.pdf#page=1")[Grandezze Sinusoidali Pt. 2 (19 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-21-circuito-regime-sinusoidale.pdf#page=1")[Circuito in Regime Sinusoidale (2025, 14 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=86")[Sofia Gregorio pp. 86–109]\
@@ -214,8 +214,8 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*07*],
   [*Analisi AC, Risonanza & Filtri*\ Stelle di impedenze, risonanza serie/parallelo, risposta in frequenza, filtri],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Parallelo-fra-Stelle-di-Impedenze-22-Giugno-2023.pdf#page=1")[Parallelo fra Stelle di Impedenze (2023, 7 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Risonanza-02-Dicembre-2024.pdf#page=1")[Risonanza (2024, 15 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-16-parallelo-stelle-impedenze.pdf#page=1")[Parallelo fra Stelle di Impedenze (2023, 7 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-29-risonanza.pdf#page=1")[Risonanza (2024, 15 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Docsity.pdf#page=1")[Docsity (91 pp, integrazione)]\
@@ -226,9 +226,9 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*08*],
   [*Potenza AC, Boucherot & Rifasamento*\ $P, Q, S, dot(A)$, max potenza attiva, Boucherot, rifasamento monofase],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Energia-e-Potenza-nei-Circuiti-Monofase-in-Regime-Sinusoidale-21-Giugno-2023.pdf#page=1")[Energia e Potenza Monofase (2023, 22 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Teorema-di-Boucherot-12-Dicembre-2025.pdf#page=1")[Teorema di Boucherot (2025, 7 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Rifasamento-Monofase-01-Ottobre-2025.pdf#page=1")[Rifasamento Monofase (2025, 9 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=1")[Energia e Potenza Monofase (2023, 22 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=1")[Teorema di Boucherot (2025, 7 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=1")[Rifasamento Monofase (2025, 9 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=111")[Sofia Gregorio pp. 111–128]\
@@ -239,7 +239,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*09*],
   [*Regime Periodico Non Sinusoidale*\ Serie di Fourier, armoniche, distorsione, potenze deformate],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Regime-Periodico-non-Sinusoidale-19-Marzo-2025.pdf#page=1")[Regime Periodico non Sinusoidale (2025, 11 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-regime-periodico-non-sinusoidale.pdf#page=1")[Regime Periodico non Sinusoidale (2025, 11 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/09_Regime_Non_Sinusoidale_Fourier/")[Esercizi 09: Fourier]
@@ -249,11 +249,11 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*10*],
   [*Transitori, Laplace & Linee Elettriche*\ Eq. diff., RC/RL/RLC, Laplace, linee aeree/coassiali, carichi distribuiti],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Equazioni-Differenziali-Lineari-a-Coefficienti-Costanti-16-Gennaio-2023.pdf#page=1")[Equazioni Differenziali (2023, 6 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Transitori-27-Giugno-2023.pdf#page=1")[Transitori (2023, 54 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Linee-Aeree-Parallele-22-Giugno-2023.pdf#page=1")[Linee Aeree Parallele (2023, 15 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Linee-con-Cavo-Coassiale-22-Giugno-2023.pdf#page=1")[Linee Cavo Coassiale (2023, 9 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/Calcolo-Elettrico-di-Linee-con-Carichi-Distribuiti-e-Diramati-13-Ottobre-2024.pdf#page=1")[Linee Carichi Distribuiti (2024, 14 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-equazioni-differenziali.pdf#page=1")[Equazioni Differenziali (2023, 6 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-28-transitori.pdf#page=1")[Transitori (2023, 54 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-26-linee-aeree-parallele.pdf#page=1")[Linee Aeree Parallele (2023, 15 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-27-linee-cavo-coassiale.pdf#page=1")[Linee Cavo Coassiale (2023, 9 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-25-linee-carichi-distribuiti.pdf#page=1")[Linee Carichi Distribuiti (2024, 14 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=68")[Sofia Gregorio pp. 68–85] ·
@@ -292,27 +292,27 @@ Per dichiararsi pronti alla prova scritta e orale (#link("file:///Users/giuseppe
 #v(6pt)
 
 *Piano minimo consigliato di 5 simulazioni 2024–2026* (da svolgere a tempo, poi correggere con `solve_circuit.py` e registrare in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[02) Esercizi svolti/lacune.md]):
-1. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/2024_09_02_CompitoeSoluzione.pdf#page=1")[2024_09_02_CompitoeSoluzione.pdf] — regime AC/DC e potenze.
-2. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/2-Compito-23012025.pdf#page=1")[2-Compito-23012025.pdf] — Norton + generatore controllato + regime AC.
-3. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/2025_02_06_Soluzione.pdf#page=1")[2025_02_06_Soluzione.pdf] — risonanza / risposta in frequenza + AC.
-4. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Compito-09-Settembre-2025_soluzione.pdf#page=1")[Compito-09-Settembre-2025_soluzione.pdf] — controllati + potenze / transitorio.
-5. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/7-Compito-09072026.pdf#page=1")[7-Compito-09072026.pdf] — appello più recente (Luglio 2026).
+1. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-04.pdf#page=1")[soluzione-2024-09-04.pdf] — regime AC/DC e potenze.
+2. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-01-23.pdf#page=1")[soluzione-2025-01-23.pdf] — Norton + generatore controllato + regime AC.
+3. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-02-06.pdf#page=1")[soluzione-2025-02-06.pdf] — risonanza / risposta in frequenza + AC.
+4. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-09-09.pdf#page=1")[soluzione-2025-09-09.pdf] — controllati + potenze / transitorio.
+5. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1")[soluzione-2026-07-09.pdf] — appello più recente (Luglio 2026).
 
 #v(8pt)
 
-= Avviso Critico — Errata Ufficiali nelle Soluzioni (`Elenco-Errori-Compiti`)
+= Avviso Critico — Errata Ufficiali nelle Soluzioni (`errata-compiti.pdf`)
 
 #callout(
   "VERIFICARE SEMPRE GLI ERRATA PRIMA DI CONFRONTARE UNA SOLUZIONE DEL PORTALE",
   err-bg,
   err-border,
   [
-    Alcune soluzioni ufficiali pubblicate in `compiti_update/` contengono refusi documentati dallo stesso Prof. Azzerboni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Elenco-Errori-Compiti_20231121.pdf#page=1")[Elenco-Errori-Compiti_20231121.pdf, p. 1]. Gli errori che impattano direttamente gli appelli 2021–2026 scaricati nel repository sono:
-    - *30/06/2021 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/1-Compito-30062021.pdf#page=1")[1-Compito-30062021.pdf]: $macron(Z)_(R_3 C_1) = R_3 / (1 + j omega C R_3)$.
-    - *15/11/2021 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/4-Compito-15112021.pdf#page=1")[4-Compito-15112021.pdf]: $E_4 = E_1$.
-    - *06/07/2022 (Es. 2)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Compito20220706-1.pdf#page=1")[Compito20220706-1.pdf]: $dot(V)_(C D) = dot(I)_C macron(Z)_C$.
-    - *22/11/2022 (Es. 2)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Compito-22112022.pdf#page=1")[Compito-22112022.pdf]: $dot(E) = sqrt(2)/2 + j sqrt(2)/2$.
-    - *01/02/2023 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Compito01022023.pdf#page=1")[Compito01022023.pdf]: nel circuito `#2` è scritta $R_2$ anziché $R_5$, quindi $R_p = R_5 || R$.
+    Alcune soluzioni ufficiali pubblicate in `compiti_update/` contengono refusi documentati dallo stesso Prof. Azzerboni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1")[errata-compiti.pdf, p. 1]. Gli errori che impattano direttamente gli appelli 2021–2026 scaricati nel repository sono:
+    - *30/06/2021 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2021-06-30.pdf#page=1")[soluzione-2021-06-30.pdf]: $macron(Z)_(R_3 C_1) = R_3 / (1 + j omega C R_3)$.
+    - *15/11/2021 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2021-11-15.pdf#page=1")[soluzione-2021-11-15.pdf]: $E_4 = E_1$.
+    - *06/07/2022 (Es. 2)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2022-07-06.pdf#page=1")[soluzione-2022-07-06.pdf]: $dot(V)_(C D) = dot(I)_C macron(Z)_C$.
+    - *22/11/2022 (Es. 2)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2022-11-22.pdf#page=1")[soluzione-2022-11-22.pdf]: $dot(E) = sqrt(2)/2 + j sqrt(2)/2$.
+    - *01/02/2023 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2023-02-01.pdf#page=1")[soluzione-2023-02-01.pdf]: nel circuito `#2` è scritta $R_2$ anziché $R_5$, quindi $R_p = R_5 || R$.
     - *11/05/2023 (Es. 1)*: costante di tempo $tau = L / R_L$ (nella soluzione storica era scritto erroneamente $R / L$).
     - *Nota storica (22/11/2018, Es. 2)*: in Millman le impedenze in serie a un generatore ideale di corrente ($R_2 + macron(Z)_C$) *vanno sempre trascurate* sia al numeratore sia al denominatore.
   ],

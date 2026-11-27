@@ -28,7 +28,7 @@ Ogni esempio svolto o tabella numerica inclusa in dispensa (circuito DC, AC faso
 ```bash
 python3 "03) Tools/solve_circuit.py" <subcommand> ...
 ```
-Includere in dispensa solo valori coerenti con il solver (`< 1e-6`) e citare eventuali errata di [Elenco-Errori-Compiti](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Elenco-Errori-Compiti_20231121.pdf#page=1) se si richiama una traccia storica.
+Includere in dispensa solo valori coerenti con il solver (`< 1e-6`) e citare eventuali errata di [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) se si richiama una traccia storica.
 
 ## 4. Gate a 2 Stadi (Prima del Rilascio)
 1. **Stadio 1 (deterministico)**: compilare il `.pdf` ed eseguire il validatore:

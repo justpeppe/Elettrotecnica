@@ -3,6 +3,7 @@
 
 import argparse
 import html as html_lib
+import json
 import os
 import re
 import sys
@@ -11,6 +12,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlparse
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MANIFEST_REL = os.path.join("01) Materiale", "Riferimenti", "portale_manifest.json")
 APPUNTI_URL = "https://portale2.unime.it/mrg/materiale-didattico-2/appunti/"
 COMPITI_URL = "https://portale2.unime.it/mrg/materiale-didattico-2/compiti_update/"
 APPELLI_URL = "https://portale2.unime.it/mrg/appelli-di-esame/"
@@ -178,27 +180,66 @@ def find_forbidden_trifase(materiale_dir: str) -> list[str]:
     return sorted(bad)
 
 
-def sync_group(items: list[dict], dest_dir: str, dry_run: bool, check_only: bool) -> tuple[int, int, list[str]]:
+def load_manifest(repo_root: str = REPO_ROOT) -> tuple[dict[str, str], dict[str, str]]:
+    manifest_path = os.path.join(repo_root, MANIFEST_REL)
+    if not os.path.isfile(manifest_path):
+        return {}, {}
+    with open(manifest_path, "r", encoding="utf-8") as f_in:
+        data = json.load(f_in)
+    by_url = data.get("by_url", {})
+    by_filename = dict(data.get("by_filename", {}))
+    for url, rel_target in by_url.items():
+        fname = unquote(os.path.basename(urlparse(url).path))
+        by_filename.setdefault(fname, rel_target)
+    return by_url, by_filename
+
+
+def resolve_local_path(
+    item: dict,
+    default_dir: str,
+    by_url: dict[str, str],
+    by_filename: dict[str, str],
+    repo_root: str = REPO_ROOT,
+) -> str:
+    rel = by_url.get(item["url"]) or by_filename.get(item["local_name"]) or by_filename.get(item["filename"])
+    if rel:
+        return os.path.join(repo_root, rel)
+    return os.path.join(default_dir, item["local_name"])
+
+
+def sync_group(
+    items: list[dict],
+    dest_dir: str,
+    dry_run: bool,
+    check_only: bool,
+    by_url: dict[str, str] | None = None,
+    by_filename: dict[str, str] | None = None,
+    repo_root: str = REPO_ROOT,
+) -> tuple[int, int, list[str]]:
+    by_url = by_url or {}
+    by_filename = by_filename or {}
     os.makedirs(dest_dir, exist_ok=True)
     present = 0
     downloaded = 0
     missing = []
     for item in items:
-        dst = os.path.join(dest_dir, item["local_name"])
+        dst = resolve_local_path(item, dest_dir, by_url, by_filename, repo_root=repo_root)
+        rel_dst = os.path.relpath(dst, repo_root)
         if os.path.isfile(dst) and os.path.getsize(dst) > 0:
             present += 1
             continue
-        missing.append(item["local_name"])
+        missing.append(rel_dst)
         if check_only:
             continue
         if dry_run:
-            print(f"  [DRY-RUN] Scaricherebbe: {os.path.relpath(dst, REPO_ROOT)}")
+            print(f"  [DRY-RUN] Scaricherebbe: {rel_dst}")
             continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
         data = fetch_bytes(item["url"])
         with open(dst, "wb") as f_out:
             f_out.write(data)
         downloaded += 1
-        print(f"  [OK] {os.path.relpath(dst, REPO_ROOT)} ({len(data) // 1024} KB)")
+        print(f"  [OK] {rel_dst} ({len(data) // 1024} KB)")
     return present, downloaded, missing
 
 
@@ -216,11 +257,12 @@ def main() -> None:
     rif_dir = os.path.join(REPO_ROOT, "01) Materiale", "Riferimenti")
     materiale_dir = os.path.join(REPO_ROOT, "01) Materiale")
 
+    by_url, by_filename = load_manifest(REPO_ROOT)
     teoria_items = parse_monofase_teoria(fetch_html(APPUNTI_URL))
     compiti_items = parse_compiti(fetch_html(COMPITI_URL), since=since)
 
-    t_pres, t_dl, t_miss = sync_group(teoria_items, teoria_dir, args.dry_run, args.check)
-    c_pres, c_dl, c_miss = sync_group(compiti_items, tracce_dir, args.dry_run, args.check)
+    t_pres, t_dl, t_miss = sync_group(teoria_items, teoria_dir, args.dry_run, args.check, by_url, by_filename)
+    c_pres, c_dl, c_miss = sync_group(compiti_items, tracce_dir, args.dry_run, args.check, by_url, by_filename)
 
     appelli_path = os.path.join(rif_dir, "appelli_2025_2026.md")
     if not args.check and not args.dry_run:

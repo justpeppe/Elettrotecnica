@@ -4,13 +4,13 @@
 > **Programma (SOLO MONOFASE / NO TRIFASE)**: Esame esclusivamente **monofase** (niente Trifase; il prof. chiede all'esame se i sistemi trifase sono nel piano di studi). Escludi `Trifase_Cap-*`, Sistemi Elettrici e Antincendio.
 
 ## Invarianti Universali
-- **`grounded`**: Usa solo definizioni, convenzioni e formule di `01) Materiale/`. Cita file e pagina con `file://` verso `/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/...` (`%28`/`%29` codificati, `1 <= N <= N_max` da `.scratch/pdf_index.json`). Verifica gli errata in [Elenco-Errori-Compiti](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Tracce/Elenco-Errori-Compiti_20231121.pdf#page=1); dichiara subito eventuali dati assenti.
+- **`grounded`**: Usa solo definizioni, convenzioni e formule di `01) Materiale/`. Cita file e pagina con `file://` verso `/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/...` (`%28`/`%29` codificati, `1 <= N <= N_max` da `.scratch/pdf_index.json`). Verifica gli errata in [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1); dichiara subito eventuali dati assenti.
 - **`crop-first`**: Prima di leggere schemi, grafici o formule nei PDF, esegui `render_page.py --crop ... --pad 0.05` e ispeziona con `read_file`. Nei widget `.html` (`generative_ui`) usa solo W3C MathML `<math style="font-family: math;">` e `<tspan>` SVG (zero LaTeX grezzo, zero `<svg>` in Markdown, zero `.className =` su SVG).
 - **`zero-skips`**: Esplicita ogni passaggio algebrico, convenzione (utilizzatore/generatore), fasori/Laplace e unità di misura; confronta altri appelli solo su richiesta.
 - **`verify-math`**: Verifica numericamente/simbolicamente ogni circuito (DC, fasori AC, Thévenin/Norton, Millman, controllati, induttori accoppiati, Boucherot/rifasamento monofase, transitori RC/RL/RLC) con `03) Tools/solve_circuit.py` prima di consegnare soluzioni o voti `/30`.
 
 ## Percorsi
-- `01) Materiale/` — Fonti (`Teoria/`, `Appunti/`, `Riferimenti/`, `Tracce/`).
+- `01) Materiale/` — Fonti (`Teoria/` `teoria-01..30`, `Appunti/`, `Riferimenti/` con `RELAZIONI.md` e `errata-compiti.pdf`, `Tracce/`, `Soluzioni/`).
 - `02) Esercizi svolti/` — Esercizi svolti tracciati nei 10 moduli (`02) Esercizi/` è temporanea e ignorata).
 - `03) Tools/` — Script CLI Python (sync, ricerca, render, solver, check link).
 - `04) Dispense/` — `00_Mappa_Master_Argomenti.typ`, dispense Typst `4–5` pagine e `figures/`.

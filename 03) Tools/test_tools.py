@@ -382,6 +382,14 @@ class TestSearchAndSyncHelpers(unittest.TestCase):
         self.assertIn("Compito_2024_2024_2.pdf", names)
         self.assertNotIn("Compito_2019.pdf", names)
 
+        by_url, by_filename = sync_portale.load_manifest(REPO_ROOT)
+        self.assertEqual(len(by_url), 75)
+        self.assertIn("Elenco-Errori-Compiti_20231121.pdf", by_filename)
+        self.assertEqual(
+            by_filename["Elenco-Errori-Compiti_20231121.pdf"],
+            "01) Materiale/Riferimenti/errata-compiti.pdf",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

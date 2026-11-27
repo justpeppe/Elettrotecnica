@@ -53,7 +53,7 @@
   ]
   #v(2pt)
   #text(size: 9.8pt, fill: luma(70))[
-    Università degli Studi di Messina · Ingegneria Elettronica e Informatica (9 CFU, ING-IND/31) · Prof. Bruno Azzerboni
+    Università degli Studi di Messina · Ingegneria Elettronica e Informatica (9 CFU, ING-IND/31) · Prof. Bruno Azzerboni & Anna Giordano
   ]
 ]
 
@@ -107,7 +107,7 @@ L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filt
   info-bg,
   info-border,
   [
-    I primi *5 archetipi* (Potenza AC/Boucherot/Rifasamento, Fasori AC, DC/Teoremi, Transitori RC/RL/RLC e Mutui/Trasformatore) coprono quasi integralmente le prove scritte del 2021–2026. Nel 2025 sono ricomparsi i *generatori controllati* (3 appelli) e la *risonanza* (1 appello): padroneggiare il nucleo 80% + i controllati mette in sicurezza lo scritto (`>= 24/30`), mentre Fourier e Linee completano il programma per l'orale. Strumenti rapidi in `04) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Formulario_Monofase_Cheatsheet.pdf#page=1")[Formulario Monofase (2 pp.)] e Golden Template #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.pdf#page=1")[01: Potenza AC, Boucherot e Rifasamento].
+    I primi *5 archetipi* (Potenza AC/Boucherot/Rifasamento, Fasori AC, DC/Teoremi, Transitori RC/RL/RLC e Mutui/Trasformatore) coprono quasi integralmente le prove scritte del 2021–2026. Nel 2025 sono ricomparsi i *generatori controllati* (3 appelli) e la *risonanza* (1 appello): padroneggiare il nucleo 80% + i controllati mette in sicurezza lo scritto (`>= 22/27`, soglia `15/30`), mentre Fourier e Linee completano il programma per l'orale (`-4/+4` sommato allo scritto). Strumenti rapidi in `04) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Formulario_Monofase_Cheatsheet.pdf#page=1")[Formulario Monofase (2 pp.)] e Golden Template #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.pdf#page=1")[01: Potenza AC, Boucherot e Rifasamento].
     - *Strategia 2 Appelli (Scritto → Orale)*: lo scoglio reale è lo *scritto* (passato lo scritto, l'orale scorre salvo scena muta); punta su *Appello 1 = 100% Scritto* (triade operativa *Millman + Thévenin + Kirchhoff* + *Potenze/Rifasamento*) e *Appello 2 = 100% Orale* (sfogliando comunque la teoria in anticipo).
     - *Top 3 Domande Orali "Garantite"* (perimetro: solo ciò che è negli appunti): *(1) Potenze in regime sinusoidale / Boucherot / Rifasamento*, *(2) Teorema di Millman*, *(3) Carica e scarica di condensatore (RC) e induttore (RL)*.
   ],
@@ -137,7 +137,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*01*],
   [*Introduzione & Bipoli*\ Carica, $i$, $v$, $p$, convenzioni, serie/parallelo],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-14-bipoli-serie-parallelo.pdf#page=1")[Bipoli in Serie e Parallelo (2024, 15 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-01-bipoli-serie-parallelo.pdf#page=1")[Bipoli in Serie e Parallelo (2024, 15 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=1")[Sofia Gregorio pp. 1–18]\
@@ -148,8 +148,8 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*02*],
   [*Resistori & Generatori*\ Ohm, Kirchhoff, taglio, partitori, $"Y" arrow.l.r Delta$, strumenti],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-11-generatori-indipendenti.pdf#page=1")[Generatori Indipendenti (2025, 24 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-13-spostamento-generatori.pdf#page=1")[Spostamento Generatori (2023, 8 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-generatori-indipendenti.pdf#page=1")[Generatori Indipendenti (2025, 24 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-03-spostamento-generatori.pdf#page=1")[Spostamento Generatori (2023, 8 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=6")[Sofia Gregorio pp. 6–31]\
@@ -160,7 +160,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*03*],
   [*Grafi & Metodi Sistematici*\ Grafi, anelli/maglie (modificati), insiemi di taglio],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-17-metodi-analisi-reti.pdf#page=1")[Metodi Risolutivi Analisi Reti (2025, 21 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-04-metodi-analisi-reti.pdf#page=1")[Metodi Risolutivi Analisi Reti (2025, 21 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=23")[Sofia Gregorio pp. 23–27]\
@@ -171,10 +171,10 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*04*],
   [*Teoremi delle Reti & Controllati*\ PSE, Thévenin, Norton, Millman, Reciprocità, VCVS/VCCS/CCVS/CCCS],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-04-sistemi-lineari-sovrapposizione.pdf#page=1")[Sistemi Lineari & PSE (2023, 7 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-03-thevenin-norton.pdf#page=1")[Thévenin e Norton (2026, 8 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-12-generatori-controllati.pdf#page=1")[Generatori Controllati (2023, 23 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-18-teorema-di-reciprocita.pdf#page=1")[Teorema di Reciprocità (2023, 5 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-05-sistemi-lineari-sovrapposizione.pdf#page=1")[Sistemi Lineari & PSE (2023, 7 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-06-thevenin-norton.pdf#page=1")[Thévenin e Norton (2026, 8 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-07-generatori-controllati.pdf#page=1")[Generatori Controllati (2023, 23 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-08-teorema-di-reciprocita.pdf#page=1")[Teorema di Reciprocità (2023, 5 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=28")[Sofia Gregorio pp. 28–49]\
@@ -185,13 +185,13 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*05*],
   [*Condensatori, Induttori & Mutui*\ $C, L$, circuiti magnetici, $L\/M$, mutui T/$Pi$, Maxwell, Gauss, Ampère, correnti vorticose],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-07-campo-elettrico-condensatori.pdf#page=1")[Campo Elettrico e Condensatori (2023, 12 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-08-circuito-magnetico-auto-mutua-induzione.pdf#page=1")[Circuito Magnetico e L/M (2026, 22 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-15-accoppiamenti-mutui.pdf#page=1")[Accoppiamenti Mutui (2023, 8 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-05-teorema-di-gauss.pdf#page=1")[Gauss (6 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-06-teorema-di-ampere.pdf#page=1")[Ampère (5 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-09-equazioni-di-maxwell.pdf#page=1")[Maxwell (9 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-10-correnti-vorticose.pdf#page=1")[Correnti Vorticose (10 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-10-campo-elettrico-condensatori.pdf#page=1")[Campo Elettrico e Condensatori (2023, 12 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-12-circuito-magnetico-auto-mutua-induzione.pdf#page=1")[Circuito Magnetico e L/M (2026, 22 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-13-accoppiamenti-mutui.pdf#page=1")[Accoppiamenti Mutui (2023, 8 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-09-teorema-di-gauss.pdf#page=1")[Gauss (6 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-11-teorema-di-ampere.pdf#page=1")[Ampère (5 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-14-equazioni-di-maxwell.pdf#page=1")[Maxwell (9 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-15-correnti-vorticose.pdf#page=1")[Correnti Vorticose (10 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=50")[Sofia Gregorio pp. 50–67, 129–142]\
@@ -202,10 +202,10 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*06*],
   [*Regime Sinusoidale & Fasori*\ Complessi, fasori, $macron(Z)$, $macron(Y)$, legge di Ohm simbolica],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-01-numeri-complessi.pdf#page=1")[Numeri Complessi (3 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-19-grandezze-sinusoidali-parte-1.pdf#page=1")[Grandezze Sinusoidali Pt. 1 (14 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-20-grandezze-sinusoidali-parte-2.pdf#page=1")[Grandezze Sinusoidali Pt. 2 (19 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-21-circuito-regime-sinusoidale.pdf#page=1")[Circuito in Regime Sinusoidale (2025, 14 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-16-numeri-complessi.pdf#page=1")[Numeri Complessi (3 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-17-grandezze-sinusoidali-parte-1.pdf#page=1")[Grandezze Sinusoidali Pt. 1 (14 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-18-grandezze-sinusoidali-parte-2.pdf#page=1")[Grandezze Sinusoidali Pt. 2 (19 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-19-circuito-regime-sinusoidale.pdf#page=1")[Circuito in Regime Sinusoidale (2025, 14 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=86")[Sofia Gregorio pp. 86–109]\
@@ -216,8 +216,8 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*07*],
   [*Analisi AC, Risonanza & Filtri*\ Stelle di impedenze, risonanza serie/parallelo, risposta in frequenza, filtri],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-16-parallelo-stelle-impedenze.pdf#page=1")[Parallelo fra Stelle di Impedenze (2023, 7 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-29-risonanza.pdf#page=1")[Risonanza (2024, 15 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-20-parallelo-stelle-impedenze.pdf#page=1")[Parallelo fra Stelle di Impedenze (2023, 7 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-21-risonanza.pdf#page=1")[Risonanza (2024, 15 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Docsity.pdf#page=1")[Docsity (91 pp, integrazione)]\
@@ -229,8 +229,8 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*Potenza AC, Boucherot & Rifasamento*\ $P, Q, S, dot(A)$, max potenza attiva, Boucherot, rifasamento monofase],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=1")[Energia e Potenza Monofase (2023, 22 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=1")[Teorema di Boucherot (2025, 7 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=1")[Rifasamento Monofase (2025, 9 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=1")[Teorema di Boucherot (2025, 7 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=1")[Rifasamento Monofase (2025, 9 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=111")[Sofia Gregorio pp. 111–128]\
@@ -242,7 +242,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*09*],
   [*Regime Periodico Non Sinusoidale*\ Serie di Fourier, armoniche, distorsione, potenze deformate],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-regime-periodico-non-sinusoidale.pdf#page=1")[Regime Periodico non Sinusoidale (2025, 11 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-25-regime-periodico-non-sinusoidale.pdf#page=1")[Regime Periodico non Sinusoidale (2025, 11 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/09_Regime_Non_Sinusoidale_Fourier/")[Esercizi 09: Fourier]
@@ -252,11 +252,11 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   [*10*],
   [*Transitori, Laplace & Linee Elettriche*\ Eq. diff., RC/RL/RLC, Laplace, linee aeree/coassiali, carichi distribuiti],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-equazioni-differenziali.pdf#page=1")[Equazioni Differenziali (2023, 6 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-28-transitori.pdf#page=1")[Transitori (2023, 54 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-26-linee-aeree-parallele.pdf#page=1")[Linee Aeree Parallele (2023, 15 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-27-linee-cavo-coassiale.pdf#page=1")[Linee Cavo Coassiale (2023, 9 pp)] ·
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-25-linee-carichi-distribuiti.pdf#page=1")[Linee Carichi Distribuiti (2024, 14 pp)]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-26-equazioni-differenziali.pdf#page=1")[Equazioni Differenziali (2023, 6 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-27-transitori.pdf#page=1")[Transitori (2023, 54 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-29-linee-aeree-parallele.pdf#page=1")[Linee Aeree Parallele (2023, 15 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-linee-cavo-coassiale.pdf#page=1")[Linee Cavo Coassiale (2023, 9 pp)] ·
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-28-linee-carichi-distribuiti.pdf#page=1")[Linee Carichi Distribuiti (2024, 14 pp)]
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=68")[Sofia Gregorio pp. 68–85] ·
@@ -270,7 +270,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
 
 = Exam-Readiness Metrics & Registro Lacune
 
-Per dichiararsi pronti alla prova scritta e orale (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=3")[report ELETTROTECNICA.pdf, p. 3]: scritto in `/30` + orale su tutto il programma che fa media), tracciare con continuità i 4 indicatori seguenti:
+Per dichiararsi pronti alla prova scritta e orale (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=3")[report ELETTROTECNICA.pdf, p. 3]: scritto `0–27/30` con soglia `>= 15/30` + orale `-4 / +4` sommato allo scritto, lode `>= 30/30`), tracciare con continuità i 4 indicatori seguenti:
 
 #v(3pt)
 
@@ -287,7 +287,7 @@ Per dichiararsi pronti alla prova scritta e orale (#link("file:///Users/giuseppe
     text(fill: white, weight: "bold")[Come si verifica],
   ),
   [*Copertura Archetipi Pareto 80/20*], [100% (5/5 core + controllati)], [Mappati], [Almeno 2 esercizi svolti e verificati per archetipo in `02) Esercizi svolti/`],
-  [*Simulazioni Scritte Cronometrate (2024–2026)*], [`>= 5` prove, media `>= 24/30`], [`0 / 5`], [Tabella simulazioni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[lacune.md] con `solve_circuit.py`],
+  [*Simulazioni Scritte Cronometrate (2024–2026)*], [`>= 5` prove, media `>= 22/27`], [`0 / 5`], [Tabella simulazioni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[lacune.md] con `solve_circuit.py`],
   [*Checklist Programma Orale (10 Moduli)*], [`10 / 10` (100%)], [`0 / 10`], [Tabella Sezione 2 esposta ad alta voce senza appunti],
   [*Errori Ricorrenti Chiusi*], [0 lacune aperte pre-esame], [Inizializzato], [Log aggiornato dopo ogni correzione `/30` in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[lacune.md]],
 )

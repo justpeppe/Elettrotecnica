@@ -1,6 +1,8 @@
-# `[1945]` Elettrotecnica — Prof. Bruno Azzerboni
+# `[1945]` Elettrotecnica — Prof. Bruno Azzerboni & Anna Giordano
 
-Repository per lo studio, il tutoring interattivo e la preparazione dell'esame di **Elettrotecnica** (`9 CFU`, `ING-IND/31`, Università degli Studi di Messina — Prof. Bruno Azzerboni).
+Repository per lo studio, il tutoring interattivo e la preparazione dell'esame di **Elettrotecnica** (`9 CFU`, `ING-IND/31`, Università degli Studi di Messina — A.A. 2026/2027, Prof. Bruno Azzerboni & Anna Giordano).
+
+> **Modalità Esame 2026/2027**: Scritto max **`27/30`** (soglia di ammissione all'orale **`15/30`**) + Orale **`-4 / +4`** sommato al voto dello scritto (lode per `>= 30/30` con preparazione eccezionale in entrambe le prove).
 
 > **Programma d'Esame (SOLO MONOFASE / NO TRIFASE)**: Il piano di studi copre esclusivamente circuiti **monofase** (`Trifase_Cap-*`, Sistemi Elettrici e Antincendio sono esclusi). All'esame il Prof. Azzerboni chiede esplicitamente se i sistemi trifase rientrano nel proprio piano di studi.
 
@@ -28,7 +30,7 @@ Repository per lo studio, il tutoring interattivo e la preparazione dell'esame d
   - `unittest` (`test_tools.py`) -> **`100%`** pass su benchmark circuitali (`< 1e-6`), fixture link/hook e pre-commit.
 - **Exam-Readiness Metrics** (tracciati in [`00_Mappa_Master_Argomenti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/00_Mappa_Master_Argomenti.pdf#page=3) e [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md)):
   - **Pareto 80/20 (44 appelli 2021–2026, 37 testuali + 7 scansionati)**: Potenza AC/Boucherot/Rifasamento (`75,7%`), Regime sinusoidale/Fasori (`73,0%`), DC & Teoremi (`51,4%`), Transitori RC/RL/RLC (`45,9%`), Mutui/Trasformatore (`29,7%`).
-  - **Scritto**: media **`>= 24/30`** su almeno **`5`** prove cronometrate 2024–2026 verificate con `solve_circuit.py`.
+  - **Scritto**: media **`>= 22/27`** (ammissione `>= 15/30`, orale `-4/+4` sommato) su almeno **`5`** prove cronometrate 2024–2026 verificate con `solve_circuit.py`.
   - **Orale**: **`10/10`** moduli del syllabus ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)) coperti e registro [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md) azzerato.
 
 ---

@@ -24,7 +24,7 @@ Copre la sezione 8 di [report ELETTROTECNICA.pdf](file:///Users/giuseppetrimarch
 ---
 
 ## 2. Teorema di Boucherot (Edizione Dicembre 2025)
-- **Enunciato** ([Teorema di Boucherot](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=2), pp. 2–6):
+- **Enunciato** ([Teorema di Boucherot](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=2), pp. 2–6):
   - In una rete lineare in regime sinusoidale alla stessa frequenza, le potenze attive e reattive si sommano **separatamente** (algebricamente per $Q$):
     $$P_{\text{tot}} = \sum_k P_k, \qquad Q_{\text{tot}} = \sum_k Q_k, \qquad S_{\text{tot}} = \sqrt{P_{\text{tot}}^2 + Q_{\text{tot}}^2} \le \sum_k S_k$$
   - **Casi trattati dal docente**: Caso 1) carichi R-L (p. 3), Caso 2) carichi R-L e R-C con compensazione parziale di $Q$ (p. 4), Caso 3) carichi con lo stesso angolo caratteristico $\varphi_k = \varphi$ in cui eccezionalmente $S_{\text{tot}} = \sum S_k$ (p. 5).
@@ -33,12 +33,12 @@ Copre la sezione 8 di [report ELETTROTECNICA.pdf](file:///Users/giuseppetrimarch
 ---
 
 ## 3. Rifasamento Monofase (Edizione Ottobre 2025)
-- **Obiettivo**: ridurre la corrente di linea $I = \frac{P}{V\cos\varphi}$ (e quindi le perdite $R_{\text{linea}} I^2$ e la caduta di tensione) ponendo in **parallelo** al carico induttivo ($P, Q_1 = P\tan\varphi_1$) un condensatore $C$ che eroga potenza reattiva $Q_C = -\omega C V^2$ ([Rifasamento Monofase](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=2), pp. 2–7; vedi anche [Sofia Gregorio](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=121), pp. 121–128).
+- **Obiettivo**: ridurre la corrente di linea $I = \frac{P}{V\cos\varphi}$ (e quindi le perdite $R_{\text{linea}} I^2$ e la caduta di tensione) ponendo in **parallelo** al carico induttivo ($P, Q_1 = P\tan\varphi_1$) un condensatore $C$ che eroga potenza reattiva $Q_C = -\omega C V^2$ ([Rifasamento Monofase](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2), pp. 2–7; vedi anche [Sofia Gregorio](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=121), pp. 121–128).
 - **Formule operative (tensione $V$ ai morsetti del carico costante)**:
   - Rifasamento **parziale** da $\cos\varphi_1$ a $\cos\varphi_2$ ($\varphi_2 < \varphi_1$):
     $$Q_C = P(\tan\varphi_1 - \tan\varphi_2) \implies C = \frac{P(\tan\varphi_1 - \tan\varphi_2)}{\omega V^2}$$
   - Rifasamento **totale** ($\cos\varphi_2 = 1 \implies \tan\varphi_2 = 0$): $C = \frac{P\tan\varphi_1}{\omega V^2} = \frac{Q_1}{\omega V^2}$.
-  - **Criteri pratici e vincoli tariffari**: evitare sovrarifasamento (sfasamento in anticipo); soglie dell'Ente elettrico italiano $\cos\varphi \ge 0.90\text{–}0.95$ ([Rifasamento Monofase](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=8), p. 8).
+  - **Criteri pratici e vincoli tariffari**: evitare sovrarifasamento (sfasamento in anticipo); soglie dell'Ente elettrico italiano $\cos\varphi \ge 0.90\text{–}0.95$ ([Rifasamento Monofase](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=8), p. 8).
   - **Attenzione se c'è un'impedenza di linea a monte**: se la tensione fissata è quella del generatore $E$ a monte della linea $\bar{Z}_{\ell}$ (e non $V$ sul carico), dopo aver inserito $C$ cambia la corrente di linea e quindi anche la tensione $V$ sul carico!
 
 ---

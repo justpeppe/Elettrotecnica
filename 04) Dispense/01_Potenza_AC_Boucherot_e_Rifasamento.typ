@@ -109,8 +109,8 @@
     [*Fase / Sezione*], [*Oggetto della Dimostrazione e Passaggi Chiave*], [*Fonti Ufficiali*], [*Tempo Reale*],
     [Fase 0: Impostazione], [Convenzione utilizzatore, valori efficaci $V, I$, fasori $dot(V), dot(I)$], [teoria-22 pp. 11–16], [2.0 min],
     [Punto 1: Potenze AC], [Derivazione $p(t) = p_a + p_r$, $P, Q, S, macron(A)$, triangoli, max potenza], [teoria-22 pp. 11–18], [7.5 min],
-    [Punto 2: Boucherot], [Bilancio $P_"tot", Q_"tot", S_"tot"$, 3 casi (RL, RL+RC, stesso $phi$)], [teoria-30 pp. 2–6], [5.0 min],
-    [Punto 3: Rifasamento], [Schema $C$ parallelo, $C_"tot"$ e $C_"parz"$, effetto linea, criteri ENEL], [teoria-23 pp. 2–8], [7.0 min],
+    [Punto 2: Boucherot], [Bilancio $P_"tot", Q_"tot", S_"tot"$, 3 casi (RL, RL+RC, stesso $phi$)], [teoria-23 pp. 2–6], [5.0 min],
+    [Punto 3: Rifasamento], [Schema $C$ parallelo, $C_"tot"$ e $C_"parz"$, effetto linea, criteri ENEL], [teoria-24 pp. 2–8], [7.0 min],
     [Punto 4: Esempio], [Impianto 3 carichi (RL+RL+RC), rif. $0.95$ vs $1.00$, $Delta I, Delta P_l$], [`solve_circuit.py`], [6.0 min],
     [*Totale d'Esame*], [*Trattazione analitica completa e verifica numerica (Solo Monofase)*], [*Sofia G. pp. 111–128*], [*27.5 min*]
   )
@@ -137,7 +137,7 @@ La potenza istantanea oscilla a frequenza *doppia* ($2 f$) attorno al valor medi
 
 #figure(
   image("figures/01_potenza_rifasamento/fig01_triangoli_potenze.png", width: 74%),
-  caption: [Passaggio dal triangolo delle impedenze a quello delle tensioni (×I) e delle potenze (×I) per carico RL (Fonte: teoria-30-teorema-di-boucherot.pdf p. 2).]
+  caption: [Passaggio dal triangolo delle impedenze a quello delle tensioni (×I) e delle potenze (×I) per carico RL (Fonte: teoria-23-teorema-di-boucherot.pdf p. 2).]
 )
 
 #pagebreak()
@@ -163,21 +163,21 @@ $ I = E / abs(macron(Z)_i + macron(Z)_c) = E / sqrt((R_i + R_c)^2 + (X_i + X_c)^
 
 = 2. Il Teorema di Boucherot (Conservazione delle Potenze)
 
-In qualunque rete elettrica lineare in regime permanente sinusoidale isofrequenziale composta da $n$ bipoli (connessi in serie, parallelo o topologia arbitraria), la potenza attiva e la potenza reattiva si conservano separatamente (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=2")[teoria-30 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=117")[Sofia Gregorio p. 117]):
+In qualunque rete elettrica lineare in regime permanente sinusoidale isofrequenziale composta da $n$ bipoli (connessi in serie, parallelo o topologia arbitraria), la potenza attiva e la potenza reattiva si conservano separatamente (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=2")[teoria-23 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=117")[Sofia Gregorio p. 117]):
 $ P_"tot" = sum_(k=1)^n P_k ["W"], quad Q_"tot" = sum_(k=1)^n plus.minus Q_k ["var"], quad macron(A)_"tot" = sum_(k=1)^n macron(A)_k = P_"tot" + j Q_"tot", quad S_"tot" = sqrt(P_"tot"^2 + Q_"tot"^2) ["VA"] $
 - *Somma aritmetica per $P$*: per bipoli passivi $P_k >= 0$, quindi le potenze attive si sommano sempre positivamente.
 - *Somma algebrica per $Q$*: gli induttori assorbono potenza reattiva ($+Q_L > 0$), i condensatori la erogano / assorbono con segno negativo ($-Q_C < 0$).
 - *Non additività scalare di $S$*: in generale $S_"tot" <= sum_(k=1)^n S_k$ (disuguaglianza triangolare sui vettori potenza complessa $macron(A)_k$).
 
-== I Tre Casi Canonici del Prof. Azzerboni (`teoria-30` pp. 3–6)
+== I Tre Casi Canonici del Prof. Azzerboni (`teoria-23` pp. 3–6)
 
-1. *Caso 1 — Carichi tutti ohmico-induttivi (R-L)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=3")[teoria-30 p. 3]): tutti i cateti verticali $Q_k > 0$ sono concordi verso l'alto; $Q_"tot" = Q_1 + Q_2 + Q_3$, ma con angoli $phi_k$ diversi la spezzata dei vettori $S_k$ non è allineata, quindi $S_"tot" < S_1 + S_2 + S_3$.
-2. *Caso 2 — Carichi misti R-L e R-C* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=4")[teoria-30 p. 4]): un carico capacitivo ($macron(Z)_3 = R_3 - j X_3$) ha $Q_3 < 0$ e compensa parzialmente la potenza reattiva induttiva: $Q_"tot" = Q_1 + Q_2 - |Q_3|$ (principio fisico alla base del rifasamento!).
-3. *Caso 3 — Carichi con lo stesso angolo caratteristico $phi$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-30-teorema-di-boucherot.pdf#page=5")[teoria-30 pp. 5–6]): se tutti i bipoli hanno lo *stesso* $phi$ (stesso modulo *e stesso segno*, es. tutti RL con $phi_1 = phi_2 = phi_3$), i vettori $macron(A)_k$ sono collineari e *solo in questo caso* vale $S_"tot" = sum_(k=1)^n S_k$.
+1. *Caso 1 — Carichi tutti ohmico-induttivi (R-L)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=3")[teoria-23 p. 3]): tutti i cateti verticali $Q_k > 0$ sono concordi verso l'alto; $Q_"tot" = Q_1 + Q_2 + Q_3$, ma con angoli $phi_k$ diversi la spezzata dei vettori $S_k$ non è allineata, quindi $S_"tot" < S_1 + S_2 + S_3$.
+2. *Caso 2 — Carichi misti R-L e R-C* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=4")[teoria-23 p. 4]): un carico capacitivo ($macron(Z)_3 = R_3 - j X_3$) ha $Q_3 < 0$ e compensa parzialmente la potenza reattiva induttiva: $Q_"tot" = Q_1 + Q_2 - |Q_3|$ (principio fisico alla base del rifasamento!).
+3. *Caso 3 — Carichi con lo stesso angolo caratteristico $phi$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=5")[teoria-23 pp. 5–6]): se tutti i bipoli hanno lo *stesso* $phi$ (stesso modulo *e stesso segno*, es. tutti RL con $phi_1 = phi_2 = phi_3$), i vettori $macron(A)_k$ sono collineari e *solo in questo caso* vale $S_"tot" = sum_(k=1)^n S_k$.
 
 #figure(
   image("figures/01_potenza_rifasamento/fig02_boucherot_rl_rc.png", width: 62%),
-  caption: [Composizione grafica di Boucherot per due carichi RL e un carico RC: $P_"tot" = P_1+P_2+P_3$, $Q_"tot" = Q_1+Q_2-Q_3$ (Fonte: teoria-30-teorema-di-boucherot.pdf p. 4).]
+  caption: [Composizione grafica di Boucherot per due carichi RL e un carico RC: $P_"tot" = P_1+P_2+P_3$, $Q_"tot" = Q_1+Q_2-Q_3$ (Fonte: teoria-23-teorema-di-boucherot.pdf p. 4).]
 )
 
 #pagebreak()
@@ -188,14 +188,14 @@ $ P_"tot" = sum_(k=1)^n P_k ["W"], quad Q_"tot" = sum_(k=1)^n plus.minus Q_k ["v
 
 = 3. Rifasamento Monofase: Principio, Formule e Criteri di Progetto
 
-La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di natura *ohmico-induttiva* ($macron(Z) = R + j omega L$, $cos phi < 1$). A parità di potenza attiva utile $P$ e tensione $V$, un basso fattore di potenza $cos phi$ impone una corrente di linea elevata $I = P / (V cos phi)$, causando maggiori perdite Joule $P_l = R_l I^2 prop 1 / (cos^2 phi)$, maggiori cadute di tensione in linea $Delta V$ e sovradimensionamento di generatori e cavi (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=2")[teoria-23 pp. 2, 5]).
+La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di natura *ohmico-induttiva* ($macron(Z) = R + j omega L$, $cos phi < 1$). A parità di potenza attiva utile $P$ e tensione $V$, un basso fattore di potenza $cos phi$ impone una corrente di linea elevata $I = P / (V cos phi)$, causando maggiori perdite Joule $P_l = R_l I^2 prop 1 / (cos^2 phi)$, maggiori cadute di tensione in linea $Delta V$ e sovradimensionamento di generatori e cavi (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2")[teoria-24 pp. 2, 5]).
 
 #grid(
   columns: (1.05fr, 1.0fr),
   gutter: 8pt,
   [
     == Circuito di Rifasamento in Parallelo
-    Si inserisce ai morsetti del carico (tensione efficace $dot(V)_("CA")$) un condensatore $C$ in *parallelo* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=2")[teoria-23 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=125")[Sofia Gregorio pp. 125–128]):
+    Si inserisce ai morsetti del carico (tensione efficace $dot(V)_("CA")$) un condensatore $C$ in *parallelo* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2")[teoria-24 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=125")[Sofia Gregorio pp. 125–128]):
     - La corrente nel condensatore $dot(I)_C = j omega C dot(V)_("CA")$ è in *quadratura in anticipo* ($+90 degree$) rispetto a $dot(V)_("CA")$.
     - La corrente di linea a monte diventa:
       $ dot(I) = dot(I)_L + dot(I)_C = dot(V)_("CA") / (R + j omega L) + j omega C dot(V)_("CA") $
@@ -204,28 +204,28 @@ La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di
   [
     #figure(
       image("figures/01_potenza_rifasamento/fig03_circuito_rifasamento.png", width: 96%),
-      caption: [Circuito di rifasamento monofase con linea $macron(Z)_l$ e condensatore $C$ in parallelo al carico $R$–$L$ (Fonte: teoria-23-rifasamento-monofase.pdf p. 2).]
+      caption: [Circuito di rifasamento monofase con linea $macron(Z)_l$ e condensatore $C$ in parallelo al carico $R$–$L$ (Fonte: teoria-24-rifasamento-monofase.pdf p. 2).]
     )
   ]
 )
 
 == Derivazione Analitica della Capacità $C$ (Metodo Correnti e Metodo Potenze)
 
-1. *Rifasamento Totale ($cos phi_r = 1 ==> tan phi_r = 0$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=3")[teoria-23 pp. 3, 6]):
+1. *Rifasamento Totale ($cos phi_r = 1 ==> tan phi_r = 0$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=3")[teoria-24 pp. 3, 6]):
    Si impone che $I_C = omega C V_("CA")$ annulli interamente la componente reattiva $I_("Lr") = I_L sin phi = (V_("CA") / Z)(X / Z) = V_("CA") X / Z^2$ (ovvero, via Boucherot, $Q_C = Q_"carico"$):
    $ omega C V_("CA") = V_("CA") X / Z^2 quad ==> quad C_"tot" = X / (omega Z^2) = (omega L) / (omega (R^2 + omega^2 L^2)) = L / Z^2 = Q / (omega V_("CA")^2) ["F"] $
    In questa condizione il parallelo carico–condensatore è in *risonanza* (puramente ohmico) e la corrente di linea raggiunge il *minimo valore efficace* $I_"min" = P / V_("CA")$.
 
-2. *Rifasamento Parziale ($phi_r < phi$, $cos phi_r > cos phi$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=3")[teoria-23 pp. 3–4, 6]):
+2. *Rifasamento Parziale ($phi_r < phi$, $cos phi_r > cos phi$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=3")[teoria-24 pp. 3–4, 6]):
    Dal triangolo delle correnti (o equivalentemente dal bilancio di Boucherot $Q_"dopo" = Q - Q_C = P tan phi_r$):
    $ tan phi_r = (I_L sin phi - I_C) / (I_L cos phi) = X / R - (omega C Z^2) / R quad <==> quad Q_C = Q - Q_"dopo" = P (tan phi - tan phi_r) $
    Ricavando la capacità di rifasamento (con $V = V_("CA")$ valore *efficace* ai morsetti di $C$):
    $ C = Q_C / (omega V^2) = (P (tan phi - tan phi_r)) / (omega V^2) = (X - R tan phi_r) / (omega Z^2) ["F"] $
 
-== Effetto dell'Impedenza di Linea e Criteri Pratici/ENEL (`teoria-23` pp. 7–8)
+== Effetto dell'Impedenza di Linea e Criteri Pratici/ENEL (`teoria-24` pp. 7–8)
 
-- *Invarianza del fattore di potenza al variare di $V_("CA")$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=7")[teoria-23 p. 7]): inserendo $C$, la corrente di linea $I$ diminuisce, quindi la caduta su $macron(Z)_S + macron(Z)_l$ cala e la tensione sul carico sale ($V_("CA")^* > V_("CA")$). Di conseguenza sia $Q^* = X (I_L^*)^2$ sia $Q_C^* = omega C (V_("CA")^*)^2$ crescono *entrambe* come $(V_("CA")^*)^2$: il loro rapporto rimane identico e il grado di rifasamento $cos phi_r$ *non si altera* (la formula $C = (X - R tan phi_r)/(omega Z^2)$ non dipende da $V$!).
-- *Perché in pratica si preferisce il rifasamento parziale ($cos phi_r approx 0.90 - 0.95$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-rifasamento-monofase.pdf#page=8")[teoria-23 p. 8]):
+- *Invarianza del fattore di potenza al variare di $V_("CA")$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=7")[teoria-24 p. 7]): inserendo $C$, la corrente di linea $I$ diminuisce, quindi la caduta su $macron(Z)_S + macron(Z)_l$ cala e la tensione sul carico sale ($V_("CA")^* > V_("CA")$). Di conseguenza sia $Q^* = X (I_L^*)^2$ sia $Q_C^* = omega C (V_("CA")^*)^2$ crescono *entrambe* come $(V_("CA")^*)^2$: il loro rapporto rimane identico e il grado di rifasamento $cos phi_r$ *non si altera* (la formula $C = (X - R tan phi_r)/(omega Z^2)$ non dipende da $V$!).
+- *Perché in pratica si preferisce il rifasamento parziale ($cos phi_r approx 0.90 - 0.95$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=8")[teoria-24 p. 8]):
   1. *Costo del banco*: passare da $0.95$ a $1.00$ quasi raddoppia $C$ a fronte di un beneficio marginale minimo su $I$ e $P_l$.
   2. *Rischio di sovrarifasamento*: a carico ridotto, un $C$ dimensionato per $cos phi = 1$ rende la rete *capacitiva*, causando pericolose *sovratensioni* di linea (effetto Ferranti) e penali dell'Ente distributore.
   3. *Tolleranze costruttive*: i condensatori commerciali non consentono una compensazione esatta al $100\%$.
@@ -237,7 +237,7 @@ La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di
     stroke: 0.4pt + rgb("cbd5e0"),
     inset: 2.8pt,
     align: (center, center, left),
-    [*Energia Reattiva Mensile $E_Q$*], [*$cos phi$ medio*], [*Regime Tariffario Ente Elettrico Italiano (`teoria-23` p. 8, BT $> 10$ kW)*],
+    [*Energia Reattiva Mensile $E_Q$*], [*$cos phi$ medio*], [*Regime Tariffario Ente Elettrico Italiano (`teoria-24` p. 8, BT $> 10$ kW)*],
     [$E_Q <= 0.5 E$], [$approx 0.90$], [Nessun addebito per energia reattiva (fascia ottimale)],
     [$0.5 E < E_Q <= 0.75 E$], [$approx 0.80$], [Addebito a tariffa $c_1$ sull'eccedenza $E_("add") = E_Q - 0.5 E$],
     [$0.75 E < E_Q <= E$], [$approx 0.70$], [Addebito a tariffa maggiorata $c_2 > c_1$ sull'eccedenza $E_("add") = E_Q - 0.5 E$],
@@ -369,7 +369,7 @@ Nelle prove scritte del Prof. Bruno Azzerboni, il rifasamento monofase costituis
 1. *"Posso calcolare la potenza attiva totale su un resistore col Principio di Sovrapposizione degli Effetti, oppure sommare $S_1 + S_2$?"*
    *Risposta*: No in entrambi i casi! La potenza è una grandezza *quadratica* ($P = R I^2$), non lineare: con due generatori isofrequenziali si sovrappongono prima i fasori $dot(I) = dot(I)' + dot(I)''$ e solo alla fine si calcola $P = R |dot(I)|^2$. Analogamente, per Boucherot $S_"tot" = sum S_k$ vale *solo* se tutti i bipoli hanno lo stesso angolo caratteristico $phi$ (modulo e segno).
 2. *"Se inserisco il condensatore di rifasamento con una linea reale $macron(Z)_l$ a monte, la tensione sul carico aumenta: cambia il fattore di potenza rifasato $cos phi_r$?"*
-   *Risposta*: No (`teoria-23` p. 7). Al crescere di $V_("CA")$ aumentano proporzionalmente a $V_("CA")^2$ sia $Q_"carico"$ sia $Q_C = omega C V_("CA")^2$: il fattore di potenza del complesso carico+condensatore dipende solo da $R, X, omega, C$ e rimane esattamente $cos phi_r$.
+   *Risposta*: No (`teoria-24` p. 7). Al crescere di $V_("CA")$ aumentano proporzionalmente a $V_("CA")^2$ sia $Q_"carico"$ sia $Q_C = omega C V_("CA")^2$: il fattore di potenza del complesso carico+condensatore dipende solo da $R, X, omega, C$ e rimane esattamente $cos phi_r$.
 3. *"Nel teorema del massimo trasferimento di potenza ($macron(Z)_c = macron(Z)_i^*$), stiamo anche massimizzando il rendimento del sistema?"*
    *Risposta*: No (`teoria-22` p. 17). Con $R_c = R_i$ metà della potenza attiva erogata dal generatore viene dissipata nella resistenza interna $R_i$, quindi il rendimento è esattamente $50\%$. Per massimizzare il rendimento occorre invece $R_c >> R_i$.
 4. *"Il suo piano di studi include i sistemi trifase?"*

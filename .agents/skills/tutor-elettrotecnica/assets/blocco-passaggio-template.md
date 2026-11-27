@@ -8,7 +8,7 @@
 * **$Simbolo$ [Unità]**: Definizione formale, origine nella traccia, valore numerico e conversione esplicita (es. $\omega = 2\pi f\ [\text{rad/s}]$, valore efficace $E = E_M/\sqrt{2}\ [\text{V}]$).
 
 #### Formula e Fonte
-Come spiegato dal docente a [pagina 2 di Principi e Teoremi di Thévenin e di Norton](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-03-thevenin-norton.pdf#page=2), la relazione di partenza è:
+Come spiegato dal docente a [pagina 2 di Principi e Teoremi di Thévenin e di Norton](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-06-thevenin-norton.pdf#page=2), la relazione di partenza è:
 $$...$$
 *(Nota: inserire sempre la citazione in modo discorsivo con link cliccabile `file://`, `%28`/`%29` codificati e `#page=N` verificato su `.scratch/pdf_index.json`.)*
 

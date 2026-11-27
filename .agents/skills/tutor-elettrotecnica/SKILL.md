@@ -29,10 +29,10 @@ Esercitatore a tu per tu sul metodo del docente: prima l'idea fisica semplice po
 ### A) Chiarimento teorico al volo in chat / Simulazione orale
 Rispondi direttamente in chat con spiegazione chiara, passaggi completi e citazione discorsiva `file://` verso `01) Materiale/` (nessun PDF e nessun template a 7 blocchi). Per simulazioni o domande d'orale carica [orale-protocollo.md](references/orale-protocollo.md). Se serve un diagramma fasoriale o uno schema passo-passo, crea un widget `.html` con `generative_ui` partendo da [canvas-passo-passo-template.html](assets/canvas-passo-passo-template.html) e salvalo in `02) Esercizi/YYYY-MM-DD/<nome>.html` (gitignored).
 
-### B) Valutazione in 30esimi (`/30`) di uno svolgimento
+### B) Valutazione prova scritta (`0–27/30`, ammissione `>= 15/30`)
 1. **Ispezione e controllo errata**: Ritaglia lo schema della traccia (`crop-first`) e verifica se l'appello compare in [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) e in [RELAZIONI.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md).
 2. **Verifica numerica obbligatoria (`verify-math`)**: Esegui `python3 "03) Tools/solve_circuit.py"` (`dc`, `ac`, `thevenin`, `norton`, `millman`, `rifasamento` o `transient`) sui parametri esatti della traccia prima di giudicare i risultati dello studente.
-3. **Voto `/30` e indizio mirato**: Assegna il punteggio `/30` sui soli punti svolti, segnala l'errore con il link `file://` preciso e fornisci un **indizio mirato (hint)** sui punti errati o mancanti prima di mostrare la soluzione completa (effortful retrieval).
+3. **Voto scritto `/27` (scala 2026/27) e indizio mirato**: Assegna il punteggio in **`0–27/30`** (scheda 2026/27: max `27/30`, soglia ammissione orale **`15/30`**, orale **`-4 / +4`** sommato allo scritto, lode `>= 30/30`), segnala l'errore con il link `file://` preciso e fornisci un **indizio mirato (hint)** sui punti errati o mancanti prima di mostrare la soluzione completa (effortful retrieval).
 4. **Aggiorna il registro lacune**: Appendi gli errori ricorrenti in `02) Esercizi svolti/lacune.md`.
 
 ### C) Risoluzione guidata d'esame (Fase 0 -> Fase 1)

@@ -1,22 +1,22 @@
 # Registro Simulazioni e Lacune Ricorrenti — `[1945] ELETTROTECNICA`
 
-Tracker operativo per monitorare la preparazione allo scritto e all'orale di **Elettrotecnica** (UniME, Prof. Bruno Azzerboni — programma **solo monofase**, no Trifase).
+Tracker operativo per monitorare la preparazione allo scritto e all'orale di **Elettrotecnica** (UniME, A.A. 2026/2027 — Prof. Bruno Azzerboni & Anna Giordano — programma **solo monofase**, no Trifase).
 
-> **Obiettivo Exam-Readiness**: media **`>= 24/30`** su almeno **`5` prove scritte cronometrate (2024–2026)** verificate deterministicamente con `03) Tools/solve_circuit.py`, copertura **`100%`** dei 10 moduli orali in [00_Mappa_Master_Argomenti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/00_Mappa_Master_Argomenti.pdf#page=1) e azzeramento degli errori ricorrenti.
+> **Regola Esame 2026/2027 & Obiettivo Exam-Readiness**: scritto **`0–27/30`** (ammissione orale **`>= 15/30`**) + orale **`-4/+4`** sommato allo scritto (lode `>= 30/30`). Obiettivo: media scritta **`>= 22/27`** (target finale `>= 24–26/30`) su almeno **`5` prove scritte cronometrate (2024–2026)** verificate con `03) Tools/solve_circuit.py`, copertura **`100%`** dei 10 moduli orali in [00_Mappa_Master_Argomenti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/00_Mappa_Master_Argomenti.pdf#page=1) e azzeramento degli errori ricorrenti.
 
 ---
 
-## 1. Simulazioni Cronometrate (Target `>= 5` appelli 2024–2026, media `>= 24/30`)
+## 1. Simulazioni Cronometrate (Target `>= 5` appelli 2024–2026, media `>= 22/27`)
 
-| # | Data | Traccia / Soluzione (`01) Materiale/Soluzioni/`) | Tempo | Voto `/30` | Verifica `solve_circuit.py` | Esito | Note / Riferimento svolgimento |
+| # | Data | Traccia / Soluzione (`01) Materiale/Soluzioni/`) | Tempo | Voto Scritto `/27` | Verifica `solve_circuit.py` | Esito | Note / Riferimento svolgimento |
 |---:|---|---|---:|---:|---|---|---|
-| 1 | `YYYY-MM-DD` | *[es. soluzione-2025-01-23.pdf]* | `— min` | `—/30` | `pending` | `[ ]` | Inserire link allo svolgimento in `02) Esercizi svolti/<modulo>/` |
-| 2 | `YYYY-MM-DD` | *[es. soluzione-2024-09-04.pdf]* | `— min` | `—/30` | `pending` | `[ ]` | — |
-| 3 | `YYYY-MM-DD` | *[es. soluzione-2025-05-06.pdf]* | `— min` | `—/30` | `pending` | `[ ]` | — |
-| 4 | `YYYY-MM-DD` | *[es. soluzione-2025-09-09.pdf]* | `— min` | `—/30` | `pending` | `[ ]` | — |
-| 5 | `YYYY-MM-DD` | *[es. soluzione-2026-07-09.pdf]* | `— min` | `—/30` | `pending` | `[ ]` | — |
+| 1 | `YYYY-MM-DD` | *[es. soluzione-2025-01-23.pdf]* | `— min` | `—/27` | `pending` | `[ ]` | Inserire link allo svolgimento in `02) Esercizi svolti/<modulo>/` |
+| 2 | `YYYY-MM-DD` | *[es. soluzione-2024-09-04.pdf]* | `— min` | `—/27` | `pending` | `[ ]` | — |
+| 3 | `YYYY-MM-DD` | *[es. soluzione-2025-05-06.pdf]* | `— min` | `—/27` | `pending` | `[ ]` | — |
+| 4 | `YYYY-MM-DD` | *[es. soluzione-2025-09-09.pdf]* | `— min` | `—/27` | `pending` | `[ ]` | — |
+| 5 | `YYYY-MM-DD` | *[es. soluzione-2026-07-09.pdf]* | `— min` | `—/27` | `pending` | `[ ]` | — |
 
-**Riepilogo corrente**: `0 / 5` simulazioni completate · Media attuale: `N/D` (target `>= 24/30`).
+**Riepilogo corrente**: `0 / 5` simulazioni completate · Media attuale: `N/D` (target `>= 22/27`, ammissione `>= 15/30`).
 
 ---
 

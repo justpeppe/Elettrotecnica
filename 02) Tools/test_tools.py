@@ -318,11 +318,21 @@ class TestCheckLinksFixtures(unittest.TestCase):
 
             bad_typ = os.path.join(disp_dir, "02 - Test.typ")
             with open(bad_typ, "w", encoding="utf-8") as f_out:
-                f_out.write('#set text(size: 8pt)\n#table(\n  inset: 2pt,\n  [A], [B],\n)\n')
+                f_out.write('#set text(size: 8pt)\n#table(\n  inset: 2pt,\n  [A], [B],\n)\n#note("Bad")[*bold*]\n')
             b_errs: list[str] = []
             check_links.validate_file(bad_typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, b_errs)
-            self.assertEqual(len(b_errs), 2)
-            self.assertTrue(all("Override tipografico vietato" in err for err in b_errs))
+            self.assertTrue(any("Override tipografico vietato" in err for err in b_errs))
+            self.assertTrue(any("Box #note/#important/#attention vietato" in err for err in b_errs))
+            self.assertTrue(any("Grassetto *...* vietato" in err for err in b_errs))
+
+            packs_dir = os.path.join(disp_dir, "packs", "W00")
+            os.makedirs(packs_dir)
+            bad_tts = os.path.join(packs_dir, "notebooklm-tts.md")
+            with open(bad_tts, "w", encoding="utf-8") as f_out:
+                f_out.write("Formula $V = R I$ e \\frac{1}{2}\n")
+            t_errs: list[str] = []
+            check_links.validate_file(bad_tts, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, t_errs)
+            self.assertEqual(len(t_errs), 2)
 
     def test_hook_empty_payload_missing_index_and_broken_link(self) -> None:
         script = os.path.join(TOOLS_DIR, "check_links.py")

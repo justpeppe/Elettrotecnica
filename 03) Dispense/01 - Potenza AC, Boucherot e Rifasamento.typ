@@ -1,6 +1,6 @@
 // Dispensa d'Esame Ufficiale di [1945] Elettrotecnica — Prof. Bruno Azzerboni & Anna Giordano (UniME)
 // Modulo 08: Potenza in Regime Sinusoidale Monofase, Teorema di Boucherot e Rifasamento Monofase
-// Template @preview/non-boring-notes:0.3.1 bloccato via _stile.typ (Budget KLM-GOMS: 27.5 min) — SOLO MONOFASE
+// Stile Unico Clean Blu Reale (#0038a8) per tablet via _stile.typ (Budget KLM-GOMS: 27.5 min) — SOLO MONOFASE
 
 #import "_stile.typ": *
 
@@ -10,8 +10,8 @@
   subtitle: "Prof. Bruno Azzerboni & Anna Giordano · Solo Monofase · Budget KLM-GOMS: 27.5 min",
 )
 
-#note(name: "Traccia d'Esame — Modulo 08 (Solo Monofase)")[
-  *Golden Template (SOLO MONOFASE / NO TRIFASE)* · Archetipo n. 1 Pareto 80/20 (`75,7%` delle prove 2021–2026) · *Traccia d'esame*: ricavare $p(t)$ e definire $P, Q, S, macron(A)$ e massimo trasferimento di potenza attiva; enunciare Boucherot (carichi RL, RL+RC, stesso $phi$); ricavare la capacità di rifasamento $C$ e applicarla a un impianto a 3 carichi calcolando riduzione di corrente e perdite di linea.
+#analogia-box("Traccia d'Esame e Idea in Parole Semplici — Modulo 08 (Solo Monofase)")[
+  Immagina un impianto elettrico come una linea di trasporto idraulico: la potenza attiva P è il lavoro utile che arriva davvero a destinazione e scalda o muove i motori; la potenza reattiva Q è energia che rimbalza avanti e indietro tra generatore e campi magnetici senza produrre lavoro utile, ma ingombra i cavi aumentando la corrente I e le perdite per effetto Joule. Rifasare significa mettere un condensatore in parallelo al carico per fornire in loco questa energia di rimbalzo, alleggerendo la linea a monte. (Archetipo n. 1 Pareto 80/20: 75,7% delle prove testuali 2021–2026; solo monofase.)
 ]
 
 == Mappa di Svolgimento su Foglio Protocollo (Budget KLM-GOMS: 27.5 Minuti)
@@ -38,7 +38,7 @@
 
 = 1. Potenza Istantanea, Attiva, Reattiva e Apparente (Regime Monofase)
 
-In un bipolo lineare passivo $macron(Z) = R + j X = Z e^(j phi)$ in regime permanente sinusoidale (convenzione dell'*utilizzatore*: corrente entrante nel morsetto $+$), tensione e corrente istantanee espresse tramite i valori efficaci $V = V_M / sqrt(2)$ e $I = I_M / sqrt(2)$ sono (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=11")[teoria-22 p. 11], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=113")[Sofia Gregorio pp. 113–116]):
+In un bipolo lineare passivo $macron(Z) = R + j X = Z e^(j phi)$ in regime permanente sinusoidale (convenzione dell'utilizzatore: corrente entrante nel morsetto $+$), tensione e corrente istantanee espresse tramite i valori efficaci $V = V_M / sqrt(2)$ e $I = I_M / sqrt(2)$ sono (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=11")[teoria-22 p. 11], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=113")[Sofia Gregorio pp. 113–116]):
 $ v(t) = sqrt(2) V sin(omega t + phi), quad i(t) = sqrt(2) I sin(omega t) $
 dove $phi = phi_V - phi_I$ è lo sfasamento tensione–corrente ($phi > 0$ per carichi RL, $phi < 0$ per carichi RC).
 
@@ -47,11 +47,11 @@ dove $phi = phi_V - phi_I$ è lo sfasamento tensione–corrente ($phi > 0$ per c
 Applicando le formule di Werner ($2 sin alpha sin beta = cos(alpha - beta) - cos(alpha + beta)$) e sviluppando $cos(2 omega t + phi)$ (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=12")[teoria-22 p. 12]):
 $ p(t) = v(t) i(t) = 2 V I sin(omega t + phi) sin(omega t) = V I [ cos phi - cos(2 omega t + phi) ] $
 $ p(t) = underbrace(V I cos phi (1 - cos 2 omega t), p_a (t) >= 0 " (attiva istantanea)") + underbrace(V I sin phi sin 2 omega t, p_r (t) " (reattiva istantanea)") $
-La potenza istantanea oscilla a frequenza *doppia* ($2 f$) attorno al valor medio $P$, con ampiezza di oscillazione $S = V I$:
-- *$p_a (t)$ (Potenza attiva istantanea)*: flusso *unidirezionale* ($p_a >= 0$) dissipato per effetto Joule nel resistore $R$; il suo valor medio nel periodo $T$ è la *potenza attiva* $P = V I cos phi = R I^2$ $["W"]$.
-- *$p_r (t)$ (Potenza reattiva istantanea)*: flusso *alternativo a valor medio nullo* scambiato fra generatore e campi elettrico/magnetico; la sua ampiezza (con segno) è la *potenza reattiva* $Q = V I sin phi = X I^2$ $["var"]$ ($Q > 0$ induttiva, $Q < 0$ capacitiva).
-- *Potenza apparente $S$ e potenza complessa $macron(A)$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=16")[teoria-22 p. 16], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=117")[Sofia Gregorio p. 117]):
-  $ macron(A) = dot(V) dot(I)^* = V e^(j phi_V) dot I e^(-j phi_I) = V I e^(j phi) = P + j Q, quad S = |macron(A)| = V I = sqrt(P^2 + Q^2) ["VA"], quad cos phi = P / S $
+La potenza istantanea oscilla a frequenza doppia ($2 f$) attorno al valor medio $P$, con ampiezza di oscillazione $S = V I$:
+1. $p_a (t)$ (Potenza attiva istantanea): flusso unidirezionale ($p_a >= 0$) dissipato per effetto Joule nel resistore $R$; il suo valor medio nel periodo $T$ è la potenza attiva $P = V I cos phi = R I^2$ $["W"]$.
+2. $p_r (t)$ (Potenza reattiva istantanea): flusso alternativo a valor medio nullo scambiato fra generatore e campi elettrico/magnetico; la sua ampiezza (con segno) è la potenza reattiva $Q = V I sin phi = X I^2$ $["var"]$ ($Q > 0$ induttiva, $Q < 0$ capacitiva).
+3. Potenza apparente $S$ e potenza complessa $macron(A)$ (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=16")[teoria-22 p. 16], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=117")[Sofia Gregorio p. 117]):
+$ macron(A) = dot(V) dot(I)^* = V e^(j phi_V) dot I e^(-j phi_I) = V I e^(j phi) = P + j Q, quad S = |macron(A)| = V I = sqrt(P^2 + Q^2) ["VA"], quad cos phi = P / S $
 
 #figure(
   image("figures/01_potenza_rifasamento/fig01_triangoli_potenze.png", width: 58%),
@@ -63,25 +63,26 @@ La potenza istantanea oscilla a frequenza *doppia* ($2 f$) attorno al valor medi
 Consideriamo un generatore reale di tensione alternata di f.e.m. efficace $dot(E)$ e impedenza interna $macron(Z)_i = R_i + j X_i$ che alimenta un carico variabile $macron(Z)_c = R_c + j X_c$ (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=17")[teoria-22 pp. 17–18]). La corrente efficace nella maglia e la potenza attiva dissipata sul carico valgono:
 $ I = E / abs(macron(Z)_i + macron(Z)_c) = E / sqrt((R_i + R_c)^2 + (X_i + X_c)^2) quad ==> quad P_c = R_c I^2 = R_c dot E^2 / ((R_i + R_c)^2 + (X_i + X_c)^2) $
 
-1. *Annullamento della reattanza totale*: poiché $(X_i + X_c)^2 >= 0$ compare solo al denominatore, per massimizzare $P_c$ si impone $X_i + X_c = 0 ==> X_c = -X_i$ (risonanza della maglia).
-2. *Ottimizzazione della resistenza $R_c$*: con $X_c = -X_i$ si ottiene $P_c (R_c) = E^2 R_c / (R_i + R_c)^2$. Derivando rispetto a $R_c$:
+1. Annullamento della reattanza totale: poiché $(X_i + X_c)^2 >= 0$ compare solo al denominatore, per massimizzare $P_c$ si impone $X_i + X_c = 0 ==> X_c = -X_i$ (risonanza della maglia).
+2. Ottimizzazione della resistenza $R_c$: con $X_c = -X_i$ si ottiene $P_c (R_c) = E^2 R_c / (R_i + R_c)^2$. Derivando rispetto a $R_c$:
    $ (d P_c) / (d R_c) = E^2 dot ((R_i + R_c)^2 - 2 R_c (R_i + R_c)) / (R_i + R_c)^4 = E^2 dot (R_i - R_c) / (R_i + R_c)^3 = 0 quad ==> quad R_c = R_i $
-   Poiché $(R_i + R_c)^3 > 0$, la derivata è positiva per $R_c < R_i$ e negativa per $R_c > R_i$: il punto $R_c = R_i$ è un *massimo assoluto*.
-3. *Condizione di adattamento coniugato e potenza massima*:
+   Poiché $(R_i + R_c)^3 > 0$, la derivata è positiva per $R_c < R_i$ e negativa per $R_c > R_i$: il punto $R_c = R_i$ è un massimo assoluto.
+3. Condizione di adattamento coniugato e potenza massima:
    $ macron(Z)_c = macron(Z)_i^* quad (R_c = R_i, quad X_c = -X_i) quad ==> quad P_(c, max) = E^2 / (4 R_i) ["W"] $
-- *Attenzione al rendimento* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=17")[teoria-22 p. 17]): in condizione di massimo trasferimento metà della potenza attiva è dissipata internamente su $R_i$, quindi $eta = P_c / (P_c + P_i) = 50\%$. *Massima potenza $eq.not$ massimo rendimento* (negli impianti si opera con $R_i << R_c$ per avere $eta -> 100\%$).
+
+Attenzione al rendimento (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=17")[teoria-22 p. 17]): in condizione di massimo trasferimento metà della potenza attiva è dissipata internamente su $R_i$, quindi $eta = P_c / (P_c + P_i) = 50\%$. Massima potenza non equivale a massimo rendimento: negli impianti si opera con $R_i << R_c$ per ottenere $eta -> 100\%$.
 
 = 2. Il Teorema di Boucherot (Conservazione delle Potenze)
 
 In qualunque rete elettrica lineare in regime permanente sinusoidale isofrequenziale composta da $n$ bipoli (connessi in serie, parallelo o topologia arbitraria), la potenza attiva e la potenza reattiva si conservano separatamente (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=2")[teoria-23 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=117")[Sofia Gregorio p. 117]):
 $ P_"tot" = sum_(k=1)^n P_k ["W"], quad Q_"tot" = sum_(k=1)^n plus.minus Q_k ["var"], quad macron(A)_"tot" = sum_(k=1)^n macron(A)_k = P_"tot" + j Q_"tot", quad S_"tot" = sqrt(P_"tot"^2 + Q_"tot"^2) ["VA"] $
-- *Somma aritmetica per $P$* ($P_k >= 0$ per bipoli passivi) · *Somma algebrica per $Q$* ($+Q_L > 0$, $-Q_C < 0$) · *Non additività scalare di $S$*: $S_"tot" <= sum_(k=1)^n S_k$.
+Vale dunque la somma aritmetica per $P$ ($P_k >= 0$ per bipoli passivi), la somma algebrica per $Q$ ($+Q_L > 0$, $-Q_C < 0$) e la disuguaglianza triangolare per $S$: $S_"tot" <= sum_(k=1)^n S_k$.
 
 == I Tre Casi Canonici del Prof. Azzerboni (`teoria-23` pp. 3–6)
 
-1. *Caso 1 — Carichi tutti R-L* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=3")[teoria-23 p. 3]): tutti i cateti $Q_k > 0$ sono concordi verso l'alto; con angoli $phi_k$ diversi vale $S_"tot" < S_1 + S_2 + S_3$.
-2. *Caso 2 — Carichi misti R-L e R-C* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=4")[teoria-23 p. 4]): un carico capacitivo ($Q_3 < 0$) compensa parzialmente la potenza reattiva induttiva: $Q_"tot" = Q_1 + Q_2 - |Q_3|$.
-3. *Caso 3 — Carichi con lo stesso angolo $phi$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=5")[teoria-23 pp. 5–6]): se tutti i bipoli hanno stesso modulo *e stesso segno* di $phi$, i vettori $macron(A)_k$ sono collineari e *solo qui* vale $S_"tot" = sum_(k=1)^n S_k$.
+1. Caso 1 — Carichi tutti R-L (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=3")[teoria-23 p. 3]): tutti i cateti $Q_k > 0$ sono concordi verso l'alto; con angoli $phi_k$ diversi vale $S_"tot" < S_1 + S_2 + S_3$.
+2. Caso 2 — Carichi misti R-L e R-C (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=4")[teoria-23 p. 4]): un carico capacitivo ($Q_3 < 0$) compensa parzialmente la potenza reattiva induttiva: $Q_"tot" = Q_1 + Q_2 - |Q_3|$.
+3. Caso 3 — Carichi con lo stesso angolo $phi$ (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=5")[teoria-23 pp. 5–6]): se tutti i bipoli hanno stesso modulo e stesso segno di $phi$, i vettori $macron(A)_k$ sono collineari e solo qui vale $S_"tot" = sum_(k=1)^n S_k$.
 
 #figure(
   image("figures/01_potenza_rifasamento/fig02_boucherot_rl_rc.png", width: 45%),
@@ -90,17 +91,17 @@ $ P_"tot" = sum_(k=1)^n P_k ["W"], quad Q_"tot" = sum_(k=1)^n plus.minus Q_k ["v
 
 = 3. Rifasamento Monofase: Principio, Formule e Criteri di Progetto
 
-La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di natura *ohmico-induttiva* ($macron(Z) = R + j omega L$, $cos phi < 1$). A parità di potenza attiva utile $P$ e tensione $V$, un basso fattore di potenza $cos phi$ impone una corrente di linea elevata $I = P / (V cos phi)$, causando maggiori perdite Joule $P_l = R_l I^2 prop 1 / (cos^2 phi)$, maggiori cadute $Delta V$ e sovradimensionamento delle linee (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2")[teoria-24 pp. 2, 5]).
+La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di natura ohmico-induttiva ($macron(Z) = R + j omega L$, $cos phi < 1$). A parità di potenza attiva utile $P$ e tensione $V$, un basso fattore di potenza $cos phi$ impone una corrente di linea elevata $I = P / (V cos phi)$, causando maggiori perdite Joule $P_l = R_l I^2 prop 1 / (cos^2 phi)$, maggiori cadute $Delta V$ e sovradimensionamento delle linee (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2")[teoria-24 pp. 2, 5]).
 
 #grid(
   columns: (1.05fr, 1.0fr),
   gutter: 10pt,
   [
     == Circuito di Rifasamento in Parallelo
-    Si inserisce ai morsetti del carico (tensione efficace $dot(V)_("CA")$) un condensatore $C$ in *parallelo* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2")[teoria-24 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=125")[Sofia Gregorio pp. 125–128]):
-    - $dot(I)_C = j omega C dot(V)_("CA")$ è in *quadratura in anticipo* ($+90 degree$) rispetto a $dot(V)_("CA")$.
+    Si inserisce ai morsetti del carico (tensione efficace $dot(V)_("CA")$) un condensatore $C$ in parallelo (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=2")[teoria-24 p. 2], #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=125")[Sofia Gregorio pp. 125–128]):
+    - $dot(I)_C = j omega C dot(V)_("CA")$ è in quadratura in anticipo ($+90 degree$) rispetto a $dot(V)_("CA")$.
     - Corrente a monte: $dot(I) = dot(I)_L + dot(I)_C = dot(V)_("CA") / (R + j omega L) + j omega C dot(V)_("CA")$.
-    - Il condensatore *fornisce in loco* la potenza reattiva $Q_C = omega C V_("CA")^2$, scaricando linea e generatore.
+    - Il condensatore fornisce in loco la potenza reattiva $Q_C = omega C V_("CA")^2$, scaricando linea e generatore.
   ],
   [
     #figure(
@@ -112,20 +113,20 @@ La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di
 
 == Derivazione Analitica della Capacità $C$ (Metodo Correnti e Metodo Potenze)
 
-1. *Rifasamento Totale ($cos phi_r = 1 ==> tan phi_r = 0$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=3")[teoria-24 pp. 3, 6]):
+1. Rifasamento Totale ($cos phi_r = 1 ==> tan phi_r = 0$) (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=3")[teoria-24 pp. 3, 6]):
    Si impone che $I_C = omega C V_("CA")$ annulli la componente reattiva $I_("Lr") = I_L sin phi = V_("CA") X / Z^2$ (ovvero $Q_C = Q_"carico"$):
    $ omega C V_("CA") = V_("CA") X / Z^2 quad ==> quad C_"tot" = X / (omega Z^2) = (omega L) / (omega (R^2 + omega^2 L^2)) = L / Z^2 = Q / (omega V_("CA")^2) ["F"] $
-   In questa condizione il parallelo carico–condensatore è in *risonanza* e la corrente di linea è minima ($I_"min" = P / V_("CA")$).
+   In questa condizione il parallelo carico–condensatore è in risonanza e la corrente di linea è minima ($I_"min" = P / V_("CA")$).
 
-2. *Rifasamento Parziale ($phi_r < phi$, $cos phi_r > cos phi$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=3")[teoria-24 pp. 3–4, 6]):
+2. Rifasamento Parziale ($phi_r < phi$, $cos phi_r > cos phi$) (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=3")[teoria-24 pp. 3–4, 6]):
    Dal triangolo delle correnti (o dal bilancio $Q_"dopo" = Q - Q_C = P tan phi_r$):
    $ tan phi_r = (I_L sin phi - I_C) / (I_L cos phi) = X / R - (omega C Z^2) / R quad <==> quad Q_C = Q - Q_"dopo" = P (tan phi - tan phi_r) $
    $ C = Q_C / (omega V^2) = (P (tan phi - tan phi_r)) / (omega V^2) = (X - R tan phi_r) / (omega Z^2) ["F"] $
 
 == Effetto dell'Impedenza di Linea e Criteri Pratici/ENEL (`teoria-24` pp. 7–8)
 
-- *Invarianza del fattore di potenza al variare di $V_("CA")$* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=7")[teoria-24 p. 7]): riducendo $I$, cala la caduta su $macron(Z)_S + macron(Z)_l$ e $V_("CA")^*$ sale. Poiché sia $Q^* = X (I_L^*)^2$ sia $Q_C^* = omega C (V_("CA")^*)^2$ scalano come $(V_("CA")^*)^2$, il rapporto rimane identico e $cos phi_r$ *non varia*.
-- *Perché in pratica si preferisce il rifasamento parziale ($cos phi_r approx 0.90 - 0.95$)* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=8")[teoria-24 p. 8]): (1) passare da $0.95$ a $1.00$ quasi raddoppia $C$ e costi; (2) a carico ridotto un $C$ dimensionato per $cos phi = 1$ rende la rete capacitiva (sovratensioni / effetto Ferranti); (3) tolleranze dei banchi commerciali.
+- Invarianza del fattore di potenza al variare di $V_("CA")$ (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=7")[teoria-24 p. 7]): riducendo $I$, cala la caduta su $macron(Z)_S + macron(Z)_l$ e $V_("CA")^*$ sale. Poiché sia $Q^* = X (I_L^*)^2$ sia $Q_C^* = omega C (V_("CA")^*)^2$ scalano come $(V_("CA")^*)^2$, il rapporto rimane identico e $cos phi_r$ non varia.
+- Perché in pratica si preferisce il rifasamento parziale ($cos phi_r approx 0.90 - 0.95$) (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=8")[teoria-24 p. 8]): (1) passare da $0.95$ a $1.00$ quasi raddoppia $C$ e costi; (2) a carico ridotto un $C$ dimensionato per $cos phi = 1$ rende la rete capacitiva (sovratensioni / effetto Ferranti); (3) tolleranze dei banchi commerciali.
 
 #table(
   columns: (1.5fr, 0.9fr, 2.9fr),
@@ -146,17 +147,19 @@ La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di
 
 = 4. Esempio Numerico d'Esame Verificato (`solve_circuit.py`)
 
-*Traccia*: Una linea monofase di resistenza complessiva $R_l = 0.25 Omega$ alimenta, alla tensione efficace costante ai morsetti del carico $V = 230 "V"$ e frequenza $f = 50 "Hz"$ ($omega = 2 pi f = 100 pi approx 314.159 "rad/s"$), tre carichi collegati in parallelo alla sezione A–B:
-- *Carico 1 (Motore RL)*: $P_1 = 6000 "W"$, $cos phi_1 = 0.60$ (induttivo); *Carico 2 (Utenza RL)*: $P_2 = 4000 "W"$, $cos phi_2 = 0.80$ (induttivo); *Carico 3 (Utenza RC)*: $P_3 = 2000 "W"$, $Q_3 = -2000 "var"$ (capacitivo).
+Traccia: una linea monofase di resistenza complessiva $R_l = 0.25 Omega$ alimenta, alla tensione efficace costante ai morsetti del carico $V = 230 "V"$ e frequenza $f = 50 "Hz"$ ($omega = 2 pi f = 100 pi approx 314.159 "rad/s"$), tre carichi collegati in parallelo alla sezione A–B:
+- Carico 1 (Motore RL): $P_1 = 6000 "W"$, $cos phi_1 = 0.60$ (induttivo);
+- Carico 2 (Utenza RL): $P_2 = 4000 "W"$, $cos phi_2 = 0.80$ (induttivo);
+- Carico 3 (Utenza RC): $P_3 = 2000 "W"$, $Q_3 = -2000 "var"$ (capacitivo).
 
 Determinare: (a) $P_"tot", Q_"tot", S_"tot", cos phi_"prima"$, corrente $I_"prima"$ e perdite $P_(l,"prima")$; (b) $C_"parz", I_"parz", P_(l,"parz")$ per $cos phi_r = 0.95$; (c) $C_"tot"$ per $cos phi_r = 1.00$ e confronto energetico.
 
 == Passo 1 — Bilancio di Boucherot Prima del Rifasamento
 
 Calcoliamo le potenze reattive dei carichi RL usando $Q_k = P_k tan(arccos(cos phi_k))$ (segno $+$ perché induttivi):
-- *Carico 1*: $cos phi_1 = 0.60 ==> tan phi_1 = 4/3 ==> Q_1 = 6000 dot 4/3 = +8000.00 "var"$.
-- *Carico 2*: $cos phi_2 = 0.80 ==> tan phi_2 = 3/4 ==> Q_2 = 4000 dot 3/4 = +3000.00 "var"$.
-- *Carico 3*: $Q_3 = -2000.00 "var"$ (capacitivo, quindi *sottrae* potenza reattiva al bilancio totale).
+1. Carico 1: $cos phi_1 = 0.60 ==> tan phi_1 = 4/3 ==> Q_1 = 6000 dot 4/3 = +8000.00 "var"$.
+2. Carico 2: $cos phi_2 = 0.80 ==> tan phi_2 = 3/4 ==> Q_2 = 4000 dot 3/4 = +3000.00 "var"$.
+3. Carico 3: $Q_3 = -2000.00 "var"$ (capacitivo, quindi sottrae potenza reattiva al bilancio totale).
 
 Applicando il Teorema di Boucherot alla sezione A–B:
 $ P_"tot" = P_1 + P_2 + P_3 = 6000 + 4000 + 2000 = 12000.00 "W" = 12.00 "kW" $
@@ -203,22 +206,23 @@ $ P_(l,"tot") = R_l I_"tot"^2 = 680.53 "W" quad (-36.00\%) $
   hrule-bot,
 )
 
-- *Lettura fisica*: passando da $0.95$ a $1.00$ la capacità aumenta del *$+78\%$* ($304.22 -> 541.55 mu"F"$), ma le perdite calano solo di un ulteriore $6.9\%$. Il rifasamento a $0.95$ cattura oltre l'*$80\%$* del risparmio massimo evitando penali ENEL. *(Valori verificati con `solve_circuit.py rifasamento`, tolleranza $< 10^(-6)$).*
+Lettura fisica: passando da $0.95$ a $1.00$ la capacità aumenta del $+78\%$ ($304.22 -> 541.55 mu"F"$), ma le perdite calano solo di un ulteriore $6.9\%$. Il rifasamento a $0.95$ cattura oltre l'$80\%$ del risparmio massimo evitando penali ENEL. (Valori verificati con `solve_circuit.py rifasamento`, tolleranza $< 10^(-6)$.)
 
 = 5. Riscontro sulle Prove d'Esame Reali (2021–2026) & Errata
 
-Nelle prove scritte del Prof. Bruno Azzerboni, il rifasamento monofase costituisce quasi sempre la domanda conclusiva dell'*Esercizio 2* (AC con mutui accoppiamenti o nucleo magnetico). Schema ricorrente: (1) calcolare $macron(Z)_("AB")$ o $(P, Q)$ e la tensione efficace $V_("AB")$; (2) applicare $C = Q / (omega V_("AB")^2)$ oppure $C = P(tan phi - tan phi_r)/(omega V_("AB")^2)$; (3) ricavare $i(t)$ o $i_C (t)$ post-rifasamento.
+Nelle prove scritte del Prof. Bruno Azzerboni, il rifasamento monofase costituisce quasi sempre la domanda conclusiva dell'Esercizio 2 (AC con mutui accoppiamenti o nucleo magnetico). Schema ricorrente: (1) calcolare $macron(Z)_("AB")$ o $(P, Q)$ e la tensione efficace $V_("AB")$; (2) applicare $C = Q / (omega V_("AB")^2)$ oppure $C = P(tan phi - tan phi_r)/(omega V_("AB")^2)$; (3) ricavare $i(t)$ o $i_C (t)$ post-rifasamento.
 
-- *Appelli rappresentativi* (mappa completa in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md")[RELAZIONI.md]):
-  - #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1")[soluzione-2026-07-09.pdf (Es. 2)]: rifasamento totale alla sezione A–B + calcolo di $i_C (t)$.
-  - #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-07-02.pdf#page=1")[soluzione-2025-07-02.pdf (Es. 2)]: rifasamento parziale a $cos phi = 0.95$.
-  - #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-11-27.pdf#page=1")[soluzione-2024-11-27.pdf (Es. 2)]: nucleo magnetico + rifasamento parziale ($cos phi = 0.92$) + corrente $i(t)$.
-  - #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2023-07-04.pdf#page=1")[soluzione-2023-07-04.pdf (Es. 2)]: rifasamento totale con impedenza di linea a monte.
-- *Controllo errata* (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1")[errata-compiti.pdf, p. 1]): negli appelli #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2022-07-06.pdf#page=1")[2022-07-06] ($dot(V)_("CD") = dot(I)_C macron(Z)_C$) e #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2022-11-22.pdf#page=1")[2022-11-22] ($dot(E) = sqrt(2)/2 + j sqrt(2)/2$) sono presenti refusi corretti dal docente.
+Appelli rappresentativi (mappa completa in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md")[RELAZIONI.md]):
+- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1")[soluzione-2026-07-09.pdf (Es. 2)]: rifasamento totale alla sezione A–B + calcolo di $i_C (t)$.
+- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-07-02.pdf#page=1")[soluzione-2025-07-02.pdf (Es. 2)]: rifasamento parziale a $cos phi = 0.95$.
+- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-11-27.pdf#page=1")[soluzione-2024-11-27.pdf (Es. 2)]: nucleo magnetico + rifasamento parziale ($cos phi = 0.92$) + corrente $i(t)$.
+- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2023-07-04.pdf#page=1")[soluzione-2023-07-04.pdf (Es. 2)]: rifasamento totale con impedenza di linea a monte.
 
-#important(name: "Regola d'Oro del Rifasamento Monofase")[
+Controllo errata (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1")[errata-compiti.pdf, p. 1]): negli appelli #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2022-07-06.pdf#page=1")[2022-07-06] ($dot(V)_("CD") = dot(I)_C macron(Z)_C$) e #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2022-11-22.pdf#page=1")[2022-11-22] ($dot(E) = sqrt(2)/2 + j sqrt(2)/2$) sono presenti refusi corretti dal docente.
+
+#attenzione-box("Regola d'Oro del Rifasamento Monofase")[
   $ Q_C = P (tan phi - tan phi_r) ["var"] quad ==> quad C = Q_C / (omega V_("eff")^2) = (P (tan phi - tan phi_r)) / (omega V_("eff")^2) ["F"] $
-  Usare *sempre* il valore efficace $V_("eff") = V_M / sqrt(2)$ ai morsetti del condensatore (mai $V_M$) e $Q_k > 0$ per RL, $Q_k < 0$ per RC.
+  Usare sempre il valore efficace $V_("eff") = V_M / sqrt(2)$ ai morsetti del condensatore (mai $V_M$) e $Q_k > 0$ per RL, $Q_k < 0$ per RC.
 ]
 
 == Quadro Sinottico Globale (Modulo 08 — Solo Monofase)
@@ -245,7 +249,7 @@ Nelle prove scritte del Prof. Bruno Azzerboni, il rifasamento monofase costituis
 
 == Domande Trabocchetto Orale (Prof. Bruno Azzerboni)
 
-1. *"Posso applicare il PSE alle potenze oppure sommare $S_1 + S_2$?"* — *No*: $P = R I^2$ è quadratica (si sommano i fasori prima); per Boucherot $S_"tot" = sum S_k$ vale *solo* a uguale angolo $phi$ (modulo e segno).
-2. *"Con una linea $macron(Z)_l$ a monte, inserendo $C$ la tensione $V_("CA")$ sale: cambia $cos phi_r$?"* — *No* (`teoria-24` p. 7): sia $Q^*$ sia $Q_C^*$ crescono come $(V_("CA")^*)^2$, quindi $cos phi_r$ è invariante.
-3. *"Nel massimo trasferimento di potenza ($macron(Z)_c = macron(Z)_i^*$) si massimizza il rendimento?"* — *No* (`teoria-22` p. 17): $eta = 50\%$; per $eta -> 100\%$ serve $R_c >> R_i$.
-4. *"Il suo piano di studi include i sistemi trifase?"* — *No*: programma esclusivamente *monofase* (esclusi `Trifase_Cap-*`, Sistemi Elettrici e Antincendio).
+1. "Posso applicare il PSE alle potenze oppure sommare $S_1 + S_2$?" — No: $P = R I^2$ è quadratica (si sommano i fasori prima); per Boucherot $S_"tot" = sum S_k$ vale solo a uguale angolo $phi$ (modulo e segno).
+2. "Con una linea $macron(Z)_l$ a monte, inserendo $C$ la tensione $V_("CA")$ sale: cambia $cos phi_r$?" — No (`teoria-24` p. 7): sia $Q^*$ sia $Q_C^*$ crescono come $(V_("CA")^*)^2$, quindi $cos phi_r$ è invariante.
+3. "Nel massimo trasferimento di potenza ($macron(Z)_c = macron(Z)_i^*$) si massimizza il rendimento?" — No (`teoria-22` p. 17): $eta = 50\%$; per $eta -> 100\%$ serve $R_c >> R_i$.
+4. "Il suo piano di studi include i sistemi trifase?" — No: programma esclusivamente monofase (esclusi `Trifase_Cap-*`, Sistemi Elettrici e Antincendio).

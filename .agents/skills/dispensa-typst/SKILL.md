@@ -1,18 +1,19 @@
 ---
 name: dispensa-typst
 disable-model-invocation: true
-description: Crea, compila e valida dispense Typst (4-8 pp. A4 naturali) e mappe master per [1945] Elettrotecnica.
+description: Crea, compila e valida dispense Typst (4-8 pp. A4 naturali, stile clean Blu Reale per tablet) e mappe master per [1945] Elettrotecnica.
 ---
 
-# Dispensa Typst d'Esame — Typst Universe Bloccato & Budget 26–28 Minuti
+# Dispensa Typst d'Esame — Stile Unico Blu Reale (`#0038a8`) & Budget 26–28 Minuti
 
-Segui `AGENTS.md` (`grounded`, `crop-first`, `verify-math`, solo monofase). Lo stile è bloccato in [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/_stile.typ) sopra i pacchetti ufficiali Typst Universe (`@preview/non-boring-notes:0.3.1` per dispense/mappe e `@preview/cram-snap:0.2.2` per il formulario), prendendo a riferimento [`01 - Potenza AC, Boucherot e Rifasamento.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.typ).
+Segui `AGENTS.md` (`grounded`, `crop-first`, `verify-math`, solo monofase). Lo stile unico è bloccato in [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/_stile.typ) sopra Typst Universe (`@preview/non-boring-notes:0.3.1` per dispense/mappe e `@preview/cram-snap:0.2.2` per il formulario).
 
-## Divieto Assoluto di Override Tipografici
+## Stile Tablet Clean & Divieto Assoluto di Override Tipografici
 Nei file `.typ` di `03) Dispense/` (escluso `_stile.typ`) è **vietato**:
 - scrivere `#set text(size: ...)`, `#set par(leading/spacing: ...)`, `#set page(margin: ...)`, `#set list/enum(spacing: ...)` o `text(size: ...)`;
 - passare `size`, `leading`, `spacing`, `margin`, `margin-x`, `margin-y` nei parametri di `#show:`;
-- impostare `inset:` personalizzati nei `#table(...)` o inserire `#pagebreak()` artificiali per schiacciare il contenuto.
+- impostare `inset:` personalizzati nei `#table(...)` o inserire `#pagebreak()` artificiali per schiacciare il contenuto;
+- **nelle dispense d'esame (`XX - <Argomento>.typ`)**: usare `#note`, `#important`, `#attention` (usare esclusivamente `#analogia-box("Titolo")[...]` e `#attenzione-box("Titolo")[...]`) o inserire grassetti `*...*` nel corpo della prosa (testo pulito per evidenziare sul tablet; grassetti ammessi solo nei titoli e nelle intestazioni/Totale di `#table`). *(Le master map `Mappa argomenti.typ` e `Formulario monofase.typ` sono esenti dal divieto di grassetti.)*
 
 Se una dispensa risulta troppo lunga, **asciuga la prosa**, non rimpicciolire mai i font. `check_links.py` blocca automaticamente ogni violazione.
 
@@ -27,11 +28,11 @@ Se una dispensa risulta troppo lunga, **asciuga la prosa**, non rimpicciolire ma
 - Verifica ogni esempio numerico o tabella con `python3 "02) Tools/solve_circuit.py" <subcommand> ...` (`< 1e-6`).
 *Done when*: tutti i valori stampati in dispensa coincidono con l'output reale di `solve_circuit.py`.
 
-### 3. Stesura in Typst (`_stile.typ` & KLM-GOMS)
-- **Dispense d'esame (`03) Dispense/XX - <Argomento>.typ`)**: importa `#import "_stile.typ": *` e `#show: dispensa-doc.with(...)`; flusso naturale di **`4–8` pagine A4** (`10.5pt`, nessun `#pagebreak()` forzato) e apri subito dopo `#note(...)` con `#table(...)` `Mappa di Svolgimento` calibrata su **`26–28 min`** reali (`<= 30 min`, riga `Totale` coerente).
-- **Mappe e Formulario (`Mappa argomenti.typ`, `Formulario monofase.typ`)**: usa rispettivamente `dispensa-doc` (`@preview/non-boring-notes:0.3.1`) e `formulario-doc` (`@preview/cram-snap:0.2.2`, A4 verticale a 2 colonne); entrambi sono esenti dal limite `4–8` pp. / `30 min`.
+### 3. Stesura in Typst (`_stile.typ` & Granularità)
+- **Dispense d'esame (`03) Dispense/XX - <Argomento>.typ`)**: importa `#import "_stile.typ": *` e `#show: dispensa-doc.with(...)`; flusso naturale di **`4–8` pagine A4**, zero grassetti nel corpo, `#analogia-box("Idea in parole semplici")[...]` per l'intuizione, dimostrazioni numerate granulari passo-passo, e `#table(...)` `Mappa di Svolgimento` calibrata su **`26–28 min`** reali (`<= 30 min`, riga `Totale` coerente).
+- **Mappe e Formulario (`Mappa argomenti.typ`, `Formulario monofase.typ`)**: usano rispettivamente `dispensa-doc` e `formulario-doc` (esenti dal limite `4–8` pp. / `30 min`).
 - Cita sempre con `#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/...#page=N")[...]` (`%28`/`%29` e `%20` codificati).
-*Done when*: file `.typ` salvato con `#import "_stile.typ": *`, zero override e link codificati.
+*Done when*: file `.typ` salvato con `#import "_stile.typ": *`, zero override, zero grassetti in prosa e link codificati.
 
 ### 4. Stadio 1 — Compilazione, Link, No-Override & Respiro Verticale
 ```bash
@@ -43,5 +44,5 @@ python3 "02) Tools/check_layout.py" "03) Dispense/<file>.pdf"
 *Done when*: `typst compile` (zero font warning), `check_links.py` e `check_layout.py` escono tutti con `0` errori.
 
 ### 5. Stadio 2 — Contrarian Indipendente (`Model: "flash"`, sola lettura)
-Lancia 1 subagente Contrarian indipendente che verifichi: (a) fedeltà a `teoria-01..30` e assenza di contenuti trifase, (b) valori numerici su `solve_circuit.py`, (c) realismo KLM-GOMS `<= 28 min`, (d) ispezione visiva PNG di tutte le pagine (`render_page.py` + `read_file`: zero overflow, zero tabelle compresse, crop puliti).
+Lancia 1 subagente Contrarian indipendente che verifichi: (a) fedeltà a `teoria-01..30` e assenza di contenuti trifase, (b) valori numerici su `solve_circuit.py`, (c) realismo KLM-GOMS `<= 28 min`, (d) ispezione visiva PNG di tutte le pagine (`render_page.py` + `read_file`: stile Blu Reale `#0038a8`, zero grassetti in prosa, zero overflow, zero tabelle compresse, crop puliti).
 *Done when*: il Contrarian restituisce `0 BLOCKER` su tutti e 4 i punti.

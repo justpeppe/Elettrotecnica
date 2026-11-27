@@ -6,7 +6,7 @@
   subtitle: "Ing. Elettronica e Informatica (9 CFU, ING-IND/31) · Prof. B. Azzerboni & A. Giordano",
 )
 
-#attention(name: "Solo Monofase (No Trifase)")[
+#attenzione-box("Solo Monofase (No Trifase)")[
   I *sistemi trifase* (`Trifase_Cap-*`), *Sistemi Elettrici* e *Antincendio* *non* facevano parte del programma svolto nell'anno di corso dello studente e sono esclusi da questo repository. *All'esame il Prof. Azzerboni chiede esplicitamente se i sistemi trifase rientrano nel proprio piano di studi*: rispondere chiaramente che il proprio programma copre esclusivamente i circuiti *monofase* (cfr. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2")[report ELETTROTECNICA.pdf, p. 2]).
 ]
 
@@ -38,7 +38,7 @@ L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filt
   hrule-bot,
 )
 
-#note(name: "Lettura Strategica 80/20 & Modalità d'Appello (2026/2027)")[
+#analogia-box("Lettura Strategica 80/20 & Modalità d'Appello (2026/2027)")[
   I primi *5 archetipi* coprono quasi integralmente le prove scritte del 2021–2026 (con i *generatori controllati* ricomparsi in 3 appelli del 2025): padroneggiare nucleo 80% + controllati mette in sicurezza lo scritto (`>= 22/27`, soglia `15/30`), mentre Fourier e Linee completano l'orale (`-4/+4` sommato allo scritto). Strumenti rapidi in `03) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Formulario%20monofase.pdf#page=1")[Formulario Monofase] e #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1")[Dispensa 01: Potenza AC, Boucherot e Rifasamento].
   - *Strategia 2 Appelli*: *Appello 1 = 100% Scritto* (triade operativa *Millman + Thévenin + Kirchhoff* + *Potenze/Rifasamento*), *Appello 2 = 100% Orale*.
   - *Top 3 Domande Orali "Garantite"* (perimetro stretto sugli appunti): *(1) Potenze AC / Boucherot / Rifasamento*, *(2) Teorema di Millman*, *(3) Carica/scarica RC e RL* (vedi `orale-domande-reali.md` per i 25 quesiti e gli 8 trabocchetti secchi).
@@ -224,7 +224,7 @@ Per dichiararsi pronti alla prova scritta e orale (#link("file:///Users/giuseppe
 
 = 4. Avviso Critico — Errata nelle Soluzioni
 
-#important(name: "Verificare Sempre gli Errata (errata-compiti.pdf)")[
+#attenzione-box("Verificare Sempre gli Errata (errata-compiti.pdf)")[
   Alcune soluzioni ufficiali pubblicate in `compiti_update/` contengono refusi documentati dallo stesso Prof. Azzerboni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1")[errata-compiti.pdf, p. 1]. Impatto diretto sugli appelli 2021–2026:
   - *30/06/2021 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2021-06-30.pdf#page=1")[soluzione-2021-06-30.pdf]: $macron(Z)_(R_3 C_1) = R_3 slash (1 + j omega C R_3)$.
   - *15/11/2021 (Es. 1)* — #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2021-11-15.pdf#page=1")[soluzione-2021-11-15.pdf]: $E_4 = E_1$.

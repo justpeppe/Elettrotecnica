@@ -146,6 +146,58 @@ def _validate_link_target(
             errors.append(f"{rel}:{line_no} Pagina PDF non valida (< 1): {cp} in {base_pdf}")
 
 
+def _extract_typst_tables(text: str) -> list[str]:
+    """Extracts top-level #table(...) body strings using parenthesis balancing."""
+    tables: list[str] = []
+    for m in re.finditer(r"#table\s*\(", text):
+        start = m.end()
+        depth = 1
+        i = start
+        in_str = False
+        while i < len(text) and depth > 0:
+            ch = text[i]
+            if ch == '"' and (i == 0 or text[i - 1] != "\\"):
+                in_str = not in_str
+            elif not in_str:
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+            i += 1
+        if depth == 0:
+            tables.append(text[start : i - 1])
+    return tables
+
+
+def _strip_allowed_typst_bold(text: str) -> str:
+    """Masks comments, headings, math, code spans, URLs, and #table(...) blocks before bold checks."""
+    out = list(text)
+    for tbl_m in re.finditer(r"#table\s*\(", text):
+        depth = 1
+        i = tbl_m.end()
+        in_str = False
+        while i < len(text) and depth > 0:
+            ch = text[i]
+            if ch == '"' and (i == 0 or text[i - 1] != "\\"):
+                in_str = not in_str
+            elif not in_str:
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+            i += 1
+        for k in range(tbl_m.start(), i):
+            if out[k] != "\n":
+                out[k] = " "
+    cleaned = "".join(out)
+    cleaned = re.sub(r"//[^\n]*", "", cleaned)
+    cleaned = re.sub(r"^\s*=+[^\n]*", "", cleaned, flags=re.M)
+    cleaned = re.sub(r"`[^`\n]*`", "", cleaned)
+    cleaned = re.sub(r"file://[^\s)\"]+", "", cleaned)
+    cleaned = re.sub(r"\$[^$\n]*\$", "", cleaned)
+    return cleaned
+
+
 def validate_file(
     file_path: str,
     repo_root: str,
@@ -160,6 +212,7 @@ def validate_file(
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
             lines = f_obj.readlines()
         in_raw_svg = False
+        is_tts_pack = "packs" in pathlib.Path(os.path.abspath(file_path)).parts and os.path.basename(low).endswith("-tts.md")
         for i, line in enumerate(lines):
             if re.match(r"^\s*```(svg|xml)\b", line, re.IGNORECASE):
                 in_raw_svg = True
@@ -167,6 +220,12 @@ def validate_file(
                 in_raw_svg = False
             elif in_raw_svg and "<svg" in line.lower():
                 errors.append(f"{rel}:{i+1} Blocco <svg> grezzo in Markdown vietato (usare .html con generative_ui)")
+
+            if is_tts_pack:
+                if re.search(r"\\(?:frac|omega|cdot|int|sum|sqrt|varphi|tau|implies|le\b|ge\b|times|text\{)", line):
+                    errors.append(f"{rel}:{i+1} Comando LaTeX grezzo vietato in sorgente TTS NotebookLM")
+                if re.search(r"\$[^$\n]+\$", line) or "$$" in line:
+                    errors.append(f"{rel}:{i+1} Delimitatore $...$ vietato in sorgente TTS NotebookLM")
 
             matches = list(re.finditer(r"\[([^\]]+)\]\((file://[^\s)]+)\)", line))
             for idx, m in enumerate(matches):
@@ -186,13 +245,21 @@ def validate_file(
 
     elif low.endswith(".typ"):
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
-            lines = f_obj.readlines()
+            content = f_obj.read()
+        lines = content.splitlines()
         base_dir = os.path.dirname(file_path)
         in_dispense = "03) Dispense" in pathlib.Path(os.path.abspath(file_path)).parts and os.path.basename(file_path) != "_stile.typ"
+        is_handout = in_dispense and not is_master_map(file_path)
         override_msg = (
             "Override tipografico vietato fuori da _stile.typ "
             "(usa il template bloccato senza modificare size/leading/spacing/margin/inset)"
         )
+        for lm in re.finditer(r'#link\(\s*"(file://[^"]+)"\s*\)\[([^\]]*)\]', content, re.S):
+            url, label = lm.groups()
+            line_no = content.count("\n", 0, lm.start()) + 1
+            ctx = content[lm.end() : lm.end() + 35]
+            _validate_link_target(rel, line_no, label, url, ctx, repo_root, pdf_lookup, stats, errors)
+
         block_kind = ""
         paren_depth = 0
         for i, line in enumerate(lines):
@@ -202,15 +269,14 @@ def validate_file(
                 if not os.path.exists(img_path):
                     errors.append(f"{rel}:{i+1} Immagine Typst inesistente: {img_rel}")
 
-            for lm in re.finditer(r'#link\(\s*"(file://[^"]+)"\s*\)\[([^\]]*)\]', line):
-                url, label = lm.groups()
-                _validate_link_target(rel, i + 1, label, url, "", repo_root, pdf_lookup, stats, errors)
-
             if not in_dispense:
                 continue
             code = re.sub(r"//.*", "", line)
             if not code.strip():
                 continue
+
+            if is_handout and re.search(r"#(?:note|important|attention)\s*(?:\(|\[)", code):
+                errors.append(f"{rel}:{i+1} Box #note/#important/#attention vietato nelle dispense: usare analogia-box o attenzione-box")
 
             # Track single- and multi-line #set / #show / #table parameter blocks via paren balance.
             if not block_kind:
@@ -239,6 +305,12 @@ def validate_file(
                 if paren_depth <= 0:
                     block_kind = ""
                     paren_depth = 0
+
+        if is_handout:
+            prose_only = _strip_allowed_typst_bold(content)
+            for i, line in enumerate(prose_only.splitlines()):
+                if re.search(r"(?<![A-Za-z0-9\\])\*([^*\n]+?)\*(?![A-Za-z0-9])", line):
+                    errors.append(f"{rel}:{i+1} Grassetto *...* vietato nel corpo delle dispense (stile tablet Blu Reale)")
 
     elif low.endswith(".html"):
         stats["html"] += 1
@@ -326,12 +398,12 @@ def validate_dispensa(
 
     with open(typ_path, encoding="utf-8", errors="ignore") as f_in:
         text = f_in.read()
-    m_table = re.search(r"#table\((.*?)\n\s*\)", text, re.S)
-    if m_table:
+    found_budget_table = False
+    for tbl_body in _extract_typst_tables(text):
         partial_sum = 0.0
         has_rows = False
         declared_total = None
-        for row_line in m_table.group(1).splitlines():
+        for row_line in tbl_body.splitlines():
             mins = re.findall(r"\[\s*\*?\s*(\d+(?:\.\d+)?)\s*min\s*\*?\s*\]", row_line, re.I)
             if not mins:
                 continue
@@ -341,12 +413,16 @@ def validate_dispensa(
             else:
                 partial_sum += val
                 has_rows = True
-        if has_rows and partial_sum > 30.0:
-            errors.append(f"{rel_typ}: somma Mappa di Svolgimento = {partial_sum:.1f} min (> 30.0 min consentiti)")
-        if declared_total is not None and (declared_total > 30.0 or (has_rows and abs(partial_sum - declared_total) > 0.15)):
-            errors.append(
-                f"{rel_typ}: totale Mappa di Svolgimento incoerente (somma righe = {partial_sum:.1f} min, totale dichiarato = {declared_total:.1f} min)"
-            )
+        if has_rows or declared_total is not None:
+            found_budget_table = True
+            if has_rows and partial_sum > 30.0:
+                errors.append(f"{rel_typ}: somma Mappa di Svolgimento = {partial_sum:.1f} min (> 30.0 min consentiti)")
+            if declared_total is not None and (declared_total > 30.0 or (has_rows and abs(partial_sum - declared_total) > 0.15)):
+                errors.append(
+                    f"{rel_typ}: totale Mappa di Svolgimento incoerente (somma righe = {partial_sum:.1f} min, totale dichiarato = {declared_total:.1f} min)"
+                )
+    if not found_budget_table:
+        errors.append(f"{rel_typ}: Mappa di Svolgimento con tempi 'min' mancante.")
 
 
 def _extract_hook_target(repo_root: str) -> str:

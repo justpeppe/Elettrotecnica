@@ -1,0 +1,41 @@
+# Sorgente Audio TTS-Ready — Weekend 0 (Moduli 01–04: Reti DC, Teoremi e Generatori Controllati)
+
+> Nota per NotebookLM: questo testo è ancorato esclusivamente alle dispense ufficiali del Prof. Bruno Azzerboni (`teoria-01` fino a `teoria-08`, più `errata-compiti.pdf`) e sostituisce le formule simboliche con la loro lettura fisica naturale.
+
+## 1. L'Intuizione: perché in Elettrotecnica cambiamo metodo rispetto a Fisica 2
+
+Se hai studiato Fisica 2 un anno fa, sei abituato a risolvere i circuiti in corrente continua scrivendo tutte le leggi di Kirchhoff sulle singole maglie e i singoli nodi, partendo dai campi e dalle forze elettromotrici ideali. All'esame di Elettrotecnica con il professor Azzerboni questo approccio diretto funziona solo su reti minuscole: nei compiti scritti hai poco tempo e reti con cinque o sei rami, generatori di corrente, trasformazioni stella-triangolo e generatori controllati. Per questo l'obiettivo dei primi quattro moduli è imparare a semplificare la rete prima di fare i conti, scegliendo il teorema che taglia di più il numero di equazioni.
+
+## 2. L'Analogia del Sistema Idraulico
+
+Immagina la rete elettrica come un impianto idraulico a pressione stazionaria. I generatori ideali di tensione sono pompe che mantengono fissa la differenza di quota tra due punti, qualunque sia la portata richiesta. I generatori ideali di corrente sono pompe volumetriche che spingono sempre la stessa portata d'acqua lungo il proprio tubo, costi quel che costi in pressione. I resistori sono strozzature del tubo: più è grande la resistenza, più pressione si perde per farci passare la stessa corrente.
+
+## 3. Reset dei Falsi Amici rispetto a Fisica 2
+
+Prima di applicare qualsiasi formula, fai attenzione a tre differenze di convenzione fondamentali tra Fisica 2 ed Elettrotecnica.
+
+Primo: la convenzione dell'utilizzatore e del generatore. Su ogni bipolo passivo come il resistore, la corrente entra sempre nel morsetto positivo della tensione, così la potenza assorbita vale il prodotto tra tensione e corrente ed è sempre positiva nei resistori. Sui generatori invece usiamo di norma la convenzione del generatore, dove la corrente esce dal morsetto positivo: se il prodotto tra forza elettromotrice e corrente è positivo il generatore eroga potenza, ma se in una rete con più sorgenti quel prodotto viene negativo significa che il generatore sta assorbendo potenza.
+
+Secondo: in Fisica 2 incontravi quasi soltanto il generatore ideale di tensione. In Elettrotecnica compaiono spesso i generatori ideali di corrente e i generatori reali, cioè un generatore ideale di tensione con una resistenza interna in serie, che è perfettamente equivalente dall'esterno a un generatore ideale di corrente pari alla forza elettromotrice divisa per la resistenza interna, posto in parallelo alla stessa resistenza. Attenzione al generatore prevalente: se un generatore ideale di tensione è in parallelo con un resistore o con un ramo contenente un generatore di corrente, ai morsetti comuni comanda sempre la tensione imposta dal generatore ideale di tensione.
+
+Terzo: i condensatori e gli induttori in corrente continua a regime. Un condensatore a regime continuo è un circuito aperto con corrente nulla, mentre un induttore non accoppiato è un cortocircuito con tensione nulla. Nell'Esercizio 1 dello scritto quasi sempre ti viene chiesto di calcolare prima il circuito in continua e poi l'energia immagazzinata, cioè metà della capacità per il quadrato della tensione sul condensatore, oppure metà dell'induttanza per il quadrato della corrente nell'induttore.
+
+## 4. I Metodi Sistematici: Nodi, Anelli e Spostamento dei Generatori
+
+Quando non puoi ridurre la rete con semplici serie, paralleli o trasformazioni da triangolo a stella e viceversa, hai due vie sistematiche. Nell'analisi nodale scegli un nodo di riferimento a potenziale zero e scrivi il bilancio delle correnti ai nodi restanti: se tra due nodi c'è un generatore ideale di tensione li fondi in un supernodo. Nell'analisi agli anelli assegni una corrente fittizia a ogni anello chiuso: se un lato interno contiene un generatore ideale di corrente, formi una supermaglia aggirando quel ramo e aggiungi la relazione tra le due correnti di anello. In alternativa, puoi usare le regole di spostamento: un generatore ideale di tensione si può spostare attraverso un nodo replicandolo su tutti i rami adiacenti, mentre un generatore ideale di corrente si può spostare lungo una maglia chiusa.
+
+## 5. Il Cuore Operativo dello Scritto: Sovrapposizione, Thévenin, Norton e Millman
+
+Il principio di sovrapposizione degli effetti afferma che in una rete lineare la tensione o la corrente in un ramo è la somma degli effetti prodotti da ciascun generatore indipendente acceso da solo, dopo aver spento gli altri: un generatore ideale di tensione spento diventa un cortocircuito, mentre un generatore ideale di corrente spento diventa un circuito aperto. Ricorda la trappola d'esame classica: il principio di sovrapposizione non vale mai per le potenze, perché la potenza dipende dal quadrato della corrente o della tensione, che non è lineare.
+
+I teoremi di Thévenin e Norton permettono di sostituire un'intera rete lineare vista da due morsetti A e B con un solo generatore reale. Per Thévenin trovi la tensione a vuoto ai morsetti staccando il carico e la resistenza equivalente vista dai morsetti a generatori indipendenti spenti. Per Norton trovi la corrente di cortocircuito tra A e B in parallelo alla stessa resistenza equivalente, legata dalla legge di Ohm: la tensione a vuoto è uguale al prodotto tra la resistenza equivalente e la corrente di cortocircuito.
+
+Il teorema di Millman è lo strumento più veloce quando la rete ha due soli nodi principali A e B e tanti rami in parallelo. Al numeratore sommi i rapporti tra ciascuna forza elettromotrice e la sua resistenza di ramo, più le correnti dei generatori ideali di corrente (con segno positivo se puntano verso il nodo A e negativo se puntano verso B). Al denominatore sommi le conduttanze, cioè gli inversi delle resistenze dei rami che non contengono generatori ideali di corrente. Qui scatta la trappola numero uno segnalata persino nell'errata corrige ufficiale del docente: qualsiasi resistenza posta in serie a un generatore ideale di corrente va completamente ignorata in Millman, sia al numeratore sia al denominatore, perché la corrente di quel ramo è già bloccata dal generatore di corrente.
+
+## 6. Generatori Controllati: La Regola d'Oro per l'Esame
+
+I generatori controllati o dipendenti sono quattro: generatore di tensione pilotato in tensione, generatore di tensione pilotato in corrente, generatore di corrente pilotato in tensione e generatore di corrente pilotato in corrente. Compaiono spesso negli appelli recenti del 2025 e fanno cadere molti studenti su un unico errore fatale: i generatori controllati non si spengono mai, né nella sovrapposizione degli effetti né nel calcolo della resistenza equivalente di Thévenin o Norton. Per trovare la resistenza equivalente quando è presente un generatore controllato devi spegnere soltanto i generatori indipendenti e collegare ai morsetti un generatore di prova esterno, calcolando il rapporto tra la tensione applicata e la corrente assorbita; in alternativa puoi dividere la tensione a vuoto per la corrente di cortocircuito, facendo attenzione ai segni. Attenzione anche al fatto che con generatori dipendenti la resistenza equivalente può risultare negativa.
+
+## 7. Strategia Killer per l'Esame Scritto e Orale
+
+Per lo scritto segui sempre quest'ordine mentale davanti a una rete in continua: prima semplifica eventuali cortocircuiti in parallelo o generatori prevalenti; poi verifica se i nodi ridotti sono solo due per applicare Millman al volo; se ti chiedono un solo ramo o un condensatore/induttore finale, usa Thévenin o Norton. Se è presente un generatore controllato, usa subito il generatore di prova o calcola sia la tensione a vuoto sia la corrente di cortocircuito. Per l'orale, se scegli Thévenin come primo argomento a piacere, ricordati di partire sempre dalla definizione di equivalenza esterna ai morsetti, dall'ipotesi di linearità, dalla dimostrazione tramite il principio di sovrapposizione degli effetti e dal caso particolare con i generatori controllati.

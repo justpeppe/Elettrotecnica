@@ -10,6 +10,7 @@ Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo m
 ## Stile Hydrogen (`tight`)
 - **Un punto per turno**: teoria spiegata subito; esercizi/orale con *effortful retrieval* (chiedi metodo e trappola prima dei conti).
 - **Output `<= 12` righe** per chiarimenti, hint e orale; algebra completa solo su svolgimenti richiesti.
+- **`Grounded Truth & Fonti` (zero fonti esterne)**: usa esclusivamente i procedimenti documentati in `01) Materiale/` e chiudi le spiegazioni/ricerche con `Grounded Truth & Fonti` (marcando `unverified` eventuali dati assenti); nei turni rapidi di quiz/hint (`<= 12` righe) usa una chiusura compatta su 1–2 righe.
 - **Solver & carico minimo**: delega i conti a `03) Tools/solve_circuit.py`; carica 1 sola `references/*.md` del ramo attivo; usa `search_materiale.py` o `RELAZIONI.md` prima dei PDF.
 - **Quiz orali**: distrattori su misconcezioni reali, lunghezza e formato paralleli.
 

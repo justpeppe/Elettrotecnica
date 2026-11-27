@@ -2,7 +2,7 @@
 
 Tracker operativo per monitorare la preparazione allo scritto e all'orale di **Elettrotecnica** (UniME, A.A. 2026/2027 — Prof. Bruno Azzerboni & Anna Giordano — programma **solo monofase**, no Trifase).
 
-> **Regola Esame 2026/2027 & Obiettivo Exam-Readiness**: scritto **`0–27/30`** (ammissione orale **`>= 15/30`**) + orale **`-4/+4`** sommato allo scritto (lode `>= 30/30`). Obiettivo: media scritta **`>= 22/27`** (target finale `>= 24–26/30`) su almeno **`5` prove scritte cronometrate (2024–2026)** verificate con `03) Tools/solve_circuit.py`, copertura **`100%`** dei 10 moduli orali in [Mappa argomenti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Mappa%20argomenti.pdf#page=1) e azzeramento degli errori ricorrenti.
+> **Regola Esame 2026/2027 & Obiettivo Exam-Readiness**: scritto **`0–27/30`** (ammissione orale **`>= 15/30`**) + orale **`-4/+4`** sommato allo scritto (lode `>= 30/30`). Obiettivo: media scritta **`>= 22/27`** (target finale `>= 24–26/30`) su almeno **`5` prove scritte cronometrate (2024–2026)** verificate con `03) Tools/solve_circuit.py`, copertura **`100%`** dei 10 moduli orali in [Mappa argomenti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Mappa%20argomenti.pdf#page=1), calendario in [piano-di-studi.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/piano-di-studi.md) e azzeramento degli errori ricorrenti.
 
 ---
 

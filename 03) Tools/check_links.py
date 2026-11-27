@@ -188,6 +188,13 @@ def validate_file(
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
             lines = f_obj.readlines()
         base_dir = os.path.dirname(file_path)
+        in_dispense = "04) Dispense" in pathlib.Path(os.path.abspath(file_path)).parts and os.path.basename(file_path) != "_stile.typ"
+        override_msg = (
+            "Override tipografico vietato fuori da _stile.typ "
+            "(usa il template bloccato senza modificare size/leading/spacing/margin/inset)"
+        )
+        block_kind = ""
+        paren_depth = 0
         for i, line in enumerate(lines):
             for im in re.finditer(r'\bimage\(\s*"([^"]+)"', line):
                 img_rel = im.group(1)
@@ -198,6 +205,40 @@ def validate_file(
             for lm in re.finditer(r'#link\(\s*"(file://[^"]+)"\s*\)\[([^\]]*)\]', line):
                 url, label = lm.groups()
                 _validate_link_target(rel, i + 1, label, url, "", repo_root, pdf_lookup, stats, errors)
+
+            if not in_dispense:
+                continue
+            code = re.sub(r"//.*", "", line)
+            if not code.strip():
+                continue
+
+            # Track single- and multi-line #set / #show / #table parameter blocks via paren balance.
+            if not block_kind:
+                if re.search(r"#set\s+(?:text|par|page|list|enum)\s*\(", code):
+                    block_kind = "set"
+                    paren_depth = 0
+                elif re.search(r"#show\b[^:\n]*:\s*[^(\n]*\(", code):
+                    block_kind = "show"
+                    paren_depth = 0
+                elif re.search(r"#table\s*\(", code):
+                    block_kind = "table"
+                    paren_depth = 0
+
+            bad = bool(re.search(r"(?<![A-Za-z0-9_-])#?text\s*\([^)]*\bsize\s*:", code))
+            if block_kind == "set" and re.search(r"\b(?:size|leading|spacing|margin)\b", code):
+                bad = True
+            elif block_kind == "show" and re.search(r"\b(?:size|leading|spacing|margin-x|margin-y|margin)\s*:", code):
+                bad = True
+            elif block_kind == "table" and re.search(r"\binset\s*:", code):
+                bad = True
+            if bad:
+                errors.append(f"{rel}:{i+1} {override_msg}")
+
+            if block_kind:
+                paren_depth += code.count("(") - code.count(")")
+                if paren_depth <= 0:
+                    block_kind = ""
+                    paren_depth = 0
 
     elif low.endswith(".html"):
         stats["html"] += 1
@@ -223,7 +264,8 @@ def validate_file(
 
 
 def is_master_map(typ_path: str) -> bool:
-    return os.path.basename(typ_path).startswith("00_Mappa_Master")
+    name = os.path.basename(typ_path)
+    return name in {"Mappa argomenti.typ", "Formulario monofase.typ"} or name.startswith(("00_Mappa_Master", "Formulario_"))
 
 
 def validate_master(
@@ -277,8 +319,8 @@ def validate_dispensa(
             from pypdf import PdfReader
 
             n_pages = len(PdfReader(pdf_path).pages)
-            if not (4 <= n_pages <= 5):
-                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste esattamente 4-5 pagine chiuse).")
+            if not (4 <= n_pages <= 8):
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste 4-8 pagine naturali).")
         except Exception as exc:
             errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare pagine PDF ({exc})")
 
@@ -332,7 +374,7 @@ def _extract_hook_target(repo_root: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validatore deterministico link PDF, HTML/SVG e dispense/mappe Typst.")
     parser.add_argument("--hook", action="store_true", help="Modalita PostToolUse: valida solo il file ricevuto da stdin JSON")
-    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 4-5 pp, budget <= 30 min)")
+    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 4-8 pp, budget <= 30 min)")
     parser.add_argument("--master", metavar="FILE_TYP", default=None, help="Verifica una mappa master .typ (link, immagini, PDF compilato)")
     args = parser.parse_args()
 

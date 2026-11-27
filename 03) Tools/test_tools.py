@@ -14,6 +14,7 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(TOOLS_DIR)
 sys.path.insert(0, TOOLS_DIR)
 
+import check_layout
 import check_links
 import circuit_mna
 import circuit_transients
@@ -295,14 +296,33 @@ class TestCheckLinksFixtures(unittest.TestCase):
             check_links.validate_dispensa(disp_typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, d_errs)
             self.assertGreaterEqual(len(d_errs), 2)
 
-            master_typ = os.path.join(tmp, "00_Mappa_Master_Argomenti.typ")
+            master_typ = os.path.join(tmp, "Mappa argomenti.typ")
             with open(master_typ, "w", encoding="utf-8") as f_out:
                 f_out.write("#table(\n  [Modulo 1], [45 min],\n)\n")
-            _make_blank_pdf(os.path.join(tmp, "00_Mappa_Master_Argomenti.pdf"), 2)
+            _make_blank_pdf(os.path.join(tmp, "Mappa argomenti.pdf"), 2)
 
             m_errs: list[str] = []
             check_links.validate_dispensa(master_typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, m_errs)
             self.assertEqual(m_errs, [])
+
+    def test_no_typst_overrides_outside_stile(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            disp_dir = os.path.join(tmp, "04) Dispense")
+            os.makedirs(disp_dir)
+            stile = os.path.join(disp_dir, "_stile.typ")
+            with open(stile, "w", encoding="utf-8") as f_out:
+                f_out.write("#set text(size: 10.5pt)\n")
+            s_errs: list[str] = []
+            check_links.validate_file(stile, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, s_errs)
+            self.assertEqual(s_errs, [])
+
+            bad_typ = os.path.join(disp_dir, "02 - Test.typ")
+            with open(bad_typ, "w", encoding="utf-8") as f_out:
+                f_out.write('#set text(size: 8pt)\n#table(\n  inset: 2pt,\n  [A], [B],\n)\n')
+            b_errs: list[str] = []
+            check_links.validate_file(bad_typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, b_errs)
+            self.assertEqual(len(b_errs), 2)
+            self.assertTrue(all("Override tipografico vietato" in err for err in b_errs))
 
     def test_hook_empty_payload_missing_index_and_broken_link(self) -> None:
         script = os.path.join(TOOLS_DIR, "check_links.py")
@@ -389,6 +409,30 @@ class TestSearchAndSyncHelpers(unittest.TestCase):
             by_filename["Elenco-Errori-Compiti_20231121.pdf"],
             "01) Materiale/Riferimenti/errata-compiti.pdf",
         )
+
+
+class TestLayoutValidator(unittest.TestCase):
+    def test_real_dispense_pass_and_cramped_pdf_fails(self) -> None:
+        disp_pdf = os.path.join(REPO_ROOT, "04) Dispense", "01 - Potenza AC, Boucherot e Rifasamento.pdf")
+        form_pdf = os.path.join(REPO_ROOT, "04) Dispense", "Formulario monofase.pdf")
+        _, d_errs = check_layout.check_pdf_layout(disp_pdf, profile="handout")
+        self.assertEqual(d_errs, [])
+        _, f_errs = check_layout.check_pdf_layout(form_pdf, profile="formulario")
+        self.assertEqual(f_errs, [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cramped_typ = os.path.join(tmp, "cramped.typ")
+            cramped_pdf = os.path.join(tmp, "cramped.pdf")
+            with open(cramped_typ, "w", encoding="utf-8") as f_out:
+                f_out.write(
+                    '#set page(paper: "a4", margin: 1cm)\n'
+                    '#set text(size: 9pt)\n'
+                    '#set par(leading: 0.25em, spacing: 0.25em)\n'
+                    + "\n".join(f"Riga compressa numero {i} con testo continuo per testare il rilevamento.\n" for i in range(1, 20))
+                )
+            subprocess.run(["typst", "compile", cramped_typ, cramped_pdf], check=True, capture_output=True)
+            _, bad_errs = check_layout.check_pdf_layout(cramped_pdf, profile="handout")
+            self.assertGreater(len(bad_errs), 0)
 
 
 if __name__ == "__main__":

@@ -13,11 +13,11 @@
 - `01) Materiale/` — Fonti (`Teoria/` `teoria-01..30`, `Appunti/`, `Riferimenti/` con `RELAZIONI.md` e `errata-compiti.pdf`, `Soluzioni/`).
 - `02) Esercizi/` — Sessioni temporanee e widget `.html` (`02) Esercizi/YYYY-MM-DD/<nome>.html`, gitignored); archivio verificato in `02) Esercizi svolti/<modulo>/`.
 - `03) Tools/` — Script CLI Python (sync, ricerca, render, solver, check link).
-- `04) Dispense/` — `00_Mappa_Master_Argomenti.typ`, dispense Typst `4–5` pagine e `figures/`.
+- `04) Dispense/` — `Mappa argomenti.typ`, `Formulario monofase.typ`, dispense con `@preview/non-boring-notes` e formulario con `@preview/cram-snap` via `_stile.typ` e `figures/`.
 
 ## Skill Locali
 - Esercizi, voto `/30`, guida tracce e dubbi -> [tutor-elettrotecnica](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/tutor-elettrotecnica/SKILL.md)
-- Dispense Typst `4–5` pagine -> [dispensa-typst](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/dispensa-typst/SKILL.md)
+- Dispense Typst `4–8` pagine -> [dispensa-typst](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/dispensa-typst/SKILL.md)
 
 ## Strumenti CLI (`03) Tools/`)
 - `python3 "03) Tools/check_env.py"`

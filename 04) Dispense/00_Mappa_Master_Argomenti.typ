@@ -107,7 +107,7 @@ L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filt
   info-bg,
   info-border,
   [
-    I primi *5 archetipi* (Potenza AC/Boucherot/Rifasamento, Fasori AC, DC/Teoremi, Transitori RC/RL/RLC e Mutui/Trasformatore) coprono quasi integralmente le prove scritte del 2021–2026. Nel 2025 sono ricomparsi i *generatori controllati* (3 appelli) e la *risonanza* (1 appello): padroneggiare il nucleo 80% + i controllati mette in sicurezza lo scritto (`>= 24/30`), mentre Fourier e Linee completano il programma per l'orale.
+    I primi *5 archetipi* (Potenza AC/Boucherot/Rifasamento, Fasori AC, DC/Teoremi, Transitori RC/RL/RLC e Mutui/Trasformatore) coprono quasi integralmente le prove scritte del 2021–2026. Nel 2025 sono ricomparsi i *generatori controllati* (3 appelli) e la *risonanza* (1 appello): padroneggiare il nucleo 80% + i controllati mette in sicurezza lo scritto (`>= 24/30`), mentre Fourier e Linee completano il programma per l'orale. Strumenti rapidi in `04) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Formulario_Monofase_Cheatsheet.pdf#page=1")[Formulario Monofase (2 pp.)] e Golden Template #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.pdf#page=1")[01: Potenza AC, Boucherot e Rifasamento].
   ],
 )
 
@@ -232,6 +232,7 @@ Mappatura completa delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Us
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=111")[Sofia Gregorio pp. 111–128]\
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.pdf#page=1")[Dispensa 01 (5 pp. chiuse)]\
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/08_Potenza_AC_Boucherot_Rifasamento/")[Esercizi 08: Potenza & Rifasamento]
   ],
   [`[ ]`],

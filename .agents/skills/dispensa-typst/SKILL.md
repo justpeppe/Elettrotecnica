@@ -5,7 +5,7 @@ description: Genera, compila e valida dispense teoriche d'esame in Typst per [19
 
 # Dispensa Typst d'Esame — Elettrotecnica (Budget 30 Minuti)
 
-Protocollo per creare, compilare e validare le dispense in `04) Dispense/` sul materiale ufficiale del Prof. Bruno Azzerboni (`01) Materiale/`). Golden Template di riferimento per stile, density e impaginazione: `04) Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.typ`.
+Protocollo per creare, compilare e validare le dispense in `04) Dispense/` sul materiale ufficiale del Prof. Bruno Azzerboni (`01) Materiale/`). Golden Template di riferimento per stile, density e impaginazione: [01_Potenza_AC_Boucherot_e_Rifasamento.typ](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01_Potenza_AC_Boucherot_e_Rifasamento.typ).
 
 > **Nota di Programma (SOLO MONOFASE / NO TRIFASE)**: Escludi sempre argomenti trifase (`Trifase_Cap-*`), Sistemi Elettrici e Antincendio.
 

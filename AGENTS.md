@@ -1,7 +1,7 @@
 # Agent Guidelines — [1945] ELETTROTECNICA
 
-> **Scope**: Repo universitario `[1945] ELETTROTECNICA` (UniME, Prof. Bruno Azzerboni). Nello studio ordinario ignora ticket/`.scratch/<lavoro>/issues/` e `docs/` Mintlify di `flow.md` e usa le skill locali.
-> **Programma (SOLO MONOFASE / NO TRIFASE)**: Esame esclusivamente **monofase** (niente Trifase; il prof. chiede all'esame se i sistemi trifase sono nel piano di studi). Escludi `Trifase_Cap-*`, Sistemi Elettrici e Antincendio.
+> **Scope**: Repo `[1945] ELETTROTECNICA` (UniME, Prof. B. Azzerboni). Nello studio ignora ticket/Mintlify di `flow.md` e usa le skill locali.
+> **Programma (SOLO MONOFASE / NO TRIFASE)**: Esame solo **monofase** (niente Trifase; il prof. lo chiede all'esame). Escludi `Trifase_Cap-*`, Sistemi Elettrici e Antincendio.
 
 ## Invarianti Universali
 - **`grounded`**: Usa solo definizioni, convenzioni e formule di `01) Materiale/`. Cita file e pagina con `file://` verso `/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/...` (`%28`/`%29` codificati, `1 <= N <= N_max` da `.scratch/pdf_index.json`). Verifica gli errata in [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1); dichiara subito eventuali dati assenti.
@@ -11,7 +11,7 @@
 
 ## Percorsi
 - `01) Materiale/` — Fonti (`Teoria/` `teoria-01..30`, `Appunti/`, `Riferimenti/` con `RELAZIONI.md` e `errata-compiti.pdf`, `Tracce/`, `Soluzioni/`).
-- `02) Esercizi svolti/` — Esercizi svolti tracciati nei 10 moduli (`02) Esercizi/` è temporanea e ignorata).
+- `02) Esercizi/` — Sessioni temporanee e widget `.html` (`02) Esercizi/YYYY-MM-DD/<nome>.html`, gitignored); archivio verificato in `02) Esercizi svolti/<modulo>/`.
 - `03) Tools/` — Script CLI Python (sync, ricerca, render, solver, check link).
 - `04) Dispense/` — `00_Mappa_Master_Argomenti.typ`, dispense Typst `4–5` pagine e `figures/`.
 

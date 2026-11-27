@@ -26,11 +26,11 @@ Esercitatore a tu per tu sul metodo del docente: prima l'idea fisica semplice po
 
 ## 1. Scegli il Flusso
 
-### A) Chiarimento teorico al volo in chat
-Rispondi direttamente in chat con spiegazione chiara, passaggi completi e citazione discorsiva `file://` verso `01) Materiale/` (nessun PDF e nessun template a 7 blocchi). Se serve un diagramma fasoriale o uno schema passo-passo, crea un widget `.html` con `generative_ui` partendo da [canvas-passo-passo-template.html](assets/canvas-passo-passo-template.html).
+### A) Chiarimento teorico al volo in chat / Simulazione orale
+Rispondi direttamente in chat con spiegazione chiara, passaggi completi e citazione discorsiva `file://` verso `01) Materiale/` (nessun PDF e nessun template a 7 blocchi). Per simulazioni o domande d'orale carica [orale-protocollo.md](references/orale-protocollo.md). Se serve un diagramma fasoriale o uno schema passo-passo, crea un widget `.html` con `generative_ui` partendo da [canvas-passo-passo-template.html](assets/canvas-passo-passo-template.html) e salvalo in `02) Esercizi/YYYY-MM-DD/<nome>.html` (gitignored).
 
 ### B) Valutazione in 30esimi (`/30`) di uno svolgimento
-1. **Ispezione e controllo errata**: Ritaglia lo schema della traccia (`crop-first`) e verifica se l'appello compare in [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1).
+1. **Ispezione e controllo errata**: Ritaglia lo schema della traccia (`crop-first`) e verifica se l'appello compare in [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) e in [RELAZIONI.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md).
 2. **Verifica numerica obbligatoria (`verify-math`)**: Esegui `python3 "03) Tools/solve_circuit.py"` (`dc`, `ac`, `thevenin`, `norton`, `millman`, `rifasamento` o `transient`) sui parametri esatti della traccia prima di giudicare i risultati dello studente.
 3. **Voto `/30` e indizio mirato**: Assegna il punteggio `/30` sui soli punti svolti, segnala l'errore con il link `file://` preciso e fornisci un **indizio mirato (hint)** sui punti errati o mancanti prima di mostrare la soluzione completa (effortful retrieval).
 4. **Aggiorna il registro lacune**: Appendi gli errori ricorrenti in `02) Esercizi svolti/lacune.md`.
@@ -38,12 +38,12 @@ Rispondi direttamente in chat con spiegazione chiara, passaggi completi e citazi
 ### C) Risoluzione guidata d'esame (Fase 0 -> Fase 1)
 - **Fase 0 (Lettura critica — zero calcoli)**:
   1. Estrai il testo con `python3 "03) Tools/search_materiale.py" --read "<traccia>" <pag>` e ritaglia (`render_page.py --grid` -> `--crop ... --pad 0.05` + `read_file`) tutti gli schemi (topologia, pallini mutui, versi controllati, posizione interruttori per $t<0$ e $t>0$).
-  2. Controlla [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) e mappa le fonti canoniche da [fonti-mappatura.md](references/fonti-mappatura.md).
-  3. Elenca dati di targa, grandezze richieste e chiede allo studente quale metodo/teorema applicherebbe e quale trappola individua; attendi conferma sul punto da svolgere.
+  2. Controlla [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1), [RELAZIONI.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md) e mappa le fonti canoniche da [fonti-mappatura.md](references/fonti-mappatura.md).
+  3. Elenca dati di targa, grandezze richieste e chiedi allo studente quale metodo/teorema applicherebbe e quale trappola individua; attendi conferma sul punto da svolgere.
 - **Fase 1 (Svolgimento punto intero)**:
   1. Carica la sola scheda `references/` pertinente; imposta ogni passaggio con [blocco-passaggio-template.md](assets/blocco-passaggio-template.md).
   2. Verifica i numeri con `python3 "03) Tools/solve_circuit.py"` e chiudi con [tabella-confronto-template.md](assets/tabella-confronto-template.md).
-  3. Se crei o aggiorni file Markdown/HTML, valida con `python3 "03) Tools/check_links.py"`.
+  3. Salva le bozze di lavoro e i widget `.html` in `02) Esercizi/YYYY-MM-DD/<nome>.html` (gitignored); archivia le soluzioni verificate definitive in `02) Esercizi svolti/<modulo>/` e valida con `python3 "03) Tools/check_links.py"`.
 
 ---
 
@@ -54,6 +54,7 @@ Carica **solo** la scheda necessaria al punto corrente:
 | Modulo / Tipologia | Argomenti coperti | Scheda |
 |---|---|---|
 | Mappatura Fonti & Errata | Corpus `01) Materiale/`, nota Monofase, `errata-compiti.pdf`, `RELAZIONI.md`, CLI | [fonti-mappatura.md](references/fonti-mappatura.md) |
+| Protocollo Esame Orale | Struttura canonica a 5 passi, regola anti-tema, 14 domande ad alta frequenza | [orale-protocollo.md](references/orale-protocollo.md) |
 | DC, Metodi & Teoremi | Bipoli, Kirchhoff, grafi, nodi/anelli, PSE, Thévenin/Norton, Millman, reciprocità | [01-dc-metodi-teoremi.md](references/01-dc-metodi-teoremi.md) |
 | Controllati, Mutui & Magnetismo | VCVS/VCCS/CCVS/CCCS, C/L, circuiti magnetici, $L/M$, T/$\Pi$, trasformatore, Maxwell | [02-controllati-mutui-magnetismo.md](references/02-controllati-mutui-magnetismo.md) |
 | AC, Fasori, Risonanza & Filtri | Numeri complessi, fasori, impedenza, stelle-stelle, risonanza serie/parallelo, filtri | [03-ac-fasori-risonanza-filtri.md](references/03-ac-fasori-risonanza-filtri.md) |

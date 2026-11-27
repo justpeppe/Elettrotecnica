@@ -42,4 +42,4 @@ Copre le sezioni 9–10 di [report ELETTROTECNICA.pdf](file:///Users/giuseppetri
 ---
 
 ## 4. Verifica Rapida (`solve_circuit.py`)
-- Transitori RC, RL, RLC serie e RLC parallelo (risposta nel tempo e poli): `python3 "03) Tools/solve_circuit.py" transient ...`
+- Transitori RC, RL, RLC serie e RLC parallelo (risposta nel tempo e poli): `python3 "02) Tools/solve_circuit.py" transient ...`

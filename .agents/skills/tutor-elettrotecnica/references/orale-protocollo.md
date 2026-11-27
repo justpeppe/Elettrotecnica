@@ -35,7 +35,7 @@ Ogni risposta orale va impostata come una dimostrazione tecnica sintetica e comp
 
 - **Divieto di discorsi generici ("temi")**: Il docente valuta rigore formale, padronanza delle ipotesi e capacità di scrivere equazioni coerenti con lo schema. Evita preamboli qualitativi privi di simboli e convenzioni.
 - **Notazione ufficiale**: Usa esclusivamente definizioni, simboli e convenzioni di `01) Materiale/Teoria/teoria-01..30` (es. $\bar{A} = \bar{V}\bar{I}^* = P + jQ$, fasori a valore efficace, $Q_L > 0$ e $Q_C < 0$, $\tau_{RL} = L/R_{th}$).
-- **Simulazione attiva (`effortful retrieval`)**: Durante il ripasso orale in chat, il tutor pone la domanda + una controdomanda mirata e attende lo schema di risposta dello studente prima di mostrare la traccia completa a 5 passi, aggiornando poi `02) Esercizi svolti/lacune.md`.
+- **Simulazione attiva (`effortful retrieval`)**: Durante il ripasso orale in chat, il tutor pone la domanda + una controdomanda mirata e attende lo schema di risposta dello studente prima di mostrare la traccia completa a 5 passi, aggiornando poi `lacune.md`.
 
 ---
 

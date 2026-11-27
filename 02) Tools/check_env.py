@@ -31,7 +31,7 @@ def main() -> None:
             missing_required.append(label)
 
     if missing_required:
-        print('\nPer installare i pacchetti Python mancanti: pip install -r "03) Tools/requirements.txt"')
+        print('\nPer installare i pacchetti Python mancanti: pip install -r "02) Tools/requirements.txt"')
         sys.exit(1)
     print("\nPASS: Ambiente verificato.")
 

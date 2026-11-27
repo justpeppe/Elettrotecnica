@@ -41,5 +41,5 @@ Copre le sezioni 1–4 di [report ELETTROTECNICA.pdf](file:///Users/giuseppetrim
 ---
 
 ## 4. Verifica Rapida (`solve_circuit.py`)
-- Analisi nodale DC completa: `python3 "03) Tools/solve_circuit.py" dc ...`
-- Equivalenti e Millman: `python3 "03) Tools/solve_circuit.py" thevenin|norton|millman ...`
+- Analisi nodale DC completa: `python3 "02) Tools/solve_circuit.py" dc ...`
+- Equivalenti e Millman: `python3 "02) Tools/solve_circuit.py" thevenin|norton|millman ...`

@@ -3,4 +3,4 @@ __pycache__/
 *.pyc
 .scratch/*
 !.scratch/pdf_index.json
-02) Esercizi/
+04) Esercizi/

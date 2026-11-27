@@ -307,7 +307,7 @@ class TestCheckLinksFixtures(unittest.TestCase):
 
     def test_no_typst_overrides_outside_stile(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            disp_dir = os.path.join(tmp, "04) Dispense")
+            disp_dir = os.path.join(tmp, "03) Dispense")
             os.makedirs(disp_dir)
             stile = os.path.join(disp_dir, "_stile.typ")
             with open(stile, "w", encoding="utf-8") as f_out:
@@ -347,7 +347,7 @@ class TestCheckLinksFixtures(unittest.TestCase):
 
         # Missing pdf_index.json during bootstrap -> hook returns 0 on valid file
         with tempfile.TemporaryDirectory() as tmp:
-            tools_sub = os.path.join(tmp, "03) Tools")
+            tools_sub = os.path.join(tmp, "02) Tools")
             os.makedirs(tools_sub)
             hook_copy = os.path.join(tools_sub, "check_links.py")
             with open(script, "r", encoding="utf-8") as src, open(hook_copy, "w", encoding="utf-8") as dst:
@@ -413,8 +413,8 @@ class TestSearchAndSyncHelpers(unittest.TestCase):
 
 class TestLayoutValidator(unittest.TestCase):
     def test_real_dispense_pass_and_cramped_pdf_fails(self) -> None:
-        disp_pdf = os.path.join(REPO_ROOT, "04) Dispense", "01 - Potenza AC, Boucherot e Rifasamento.pdf")
-        form_pdf = os.path.join(REPO_ROOT, "04) Dispense", "Formulario monofase.pdf")
+        disp_pdf = os.path.join(REPO_ROOT, "03) Dispense", "01 - Potenza AC, Boucherot e Rifasamento.pdf")
+        form_pdf = os.path.join(REPO_ROOT, "03) Dispense", "Formulario monofase.pdf")
         _, d_errs = check_layout.check_pdf_layout(disp_pdf, profile="handout")
         self.assertEqual(d_errs, [])
         _, f_errs = check_layout.check_pdf_layout(form_pdf, profile="formulario")
@@ -433,6 +433,14 @@ class TestLayoutValidator(unittest.TestCase):
             subprocess.run(["typst", "compile", cramped_typ, cramped_pdf], check=True, capture_output=True)
             _, bad_errs = check_layout.check_pdf_layout(cramped_pdf, profile="handout")
             self.assertGreater(len(bad_errs), 0)
+
+    def test_pre_commit_exempts_renamed_dispense_dir(self) -> None:
+        hook_path = os.path.join(REPO_ROOT, ".git", "hooks", "pre-commit")
+        if os.path.isfile(hook_path):
+            with open(hook_path, "r", encoding="utf-8") as f_in:
+                hook_txt = f_in.read()
+            self.assertIn('"03) Dispense/"*', hook_txt)
+            self.assertNotIn('"04) Dispense/"*', hook_txt)
 
 
 if __name__ == "__main__":

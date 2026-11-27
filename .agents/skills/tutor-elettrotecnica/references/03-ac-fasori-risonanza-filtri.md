@@ -39,5 +39,5 @@ Copre le sezioni 6–7 di [report ELETTROTECNICA.pdf](file:///Users/giuseppetrim
 ---
 
 ## 4. Verifica Rapida (`solve_circuit.py`)
-- Circuiti AC fasoriali e risonanza: `python3 "03) Tools/solve_circuit.py" ac ...`
-- Equivalenti AC: `python3 "03) Tools/solve_circuit.py" thevenin|norton|millman ...`
+- Circuiti AC fasoriali e risonanza: `python3 "02) Tools/solve_circuit.py" ac ...`
+- Equivalenti AC: `python3 "02) Tools/solve_circuit.py" thevenin|norton|millman ...`

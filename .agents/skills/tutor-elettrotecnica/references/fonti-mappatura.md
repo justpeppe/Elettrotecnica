@@ -43,10 +43,10 @@ Errori noti nelle soluzioni ufficiali del portale ([errata-compiti.pdf](file:///
 
 ---
 
-## 3. Regole Link e Strumenti CLI (`03) Tools/`)
+## 3. Regole Link e Strumenti CLI (`02) Tools/`)
 
 - **Codifica obbligatoria**: ogni URL `file://` punta a `/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/...` con `%28` e `%29` codificati e `#page=N` con `1 <= N <= N_max`.
-- **Ricerca testuale**: `python3 "03) Tools/search_materiale.py" "<query>"` o `--read "<pdf>" <pag>` o `--inventory`.
-- **Ispezione visiva (`crop-first`)**: `python3 "03) Tools/render_page.py" "<pdf>" <pag> --grid`, poi `--crop x0,y0,x1,y1 --pad 0.05` + `read_file`.
-- **Verifica matematica (`verify-math`)**: `python3 "03) Tools/solve_circuit.py" {dc,ac,thevenin,norton,millman,rifasamento,transient} ...`.
-- **Controllo link/HTML/Typst**: `python3 "03) Tools/check_links.py"` (`--dispensa` / `--master`).
+- **Ricerca testuale**: `python3 "02) Tools/search_materiale.py" "<query>"` o `--read "<pdf>" <pag>` o `--inventory`.
+- **Ispezione visiva (`crop-first`)**: `python3 "02) Tools/render_page.py" "<pdf>" <pag> --grid`, poi `--crop x0,y0,x1,y1 --pad 0.05` + `read_file`.
+- **Verifica matematica (`verify-math`)**: `python3 "02) Tools/solve_circuit.py" {dc,ac,thevenin,norton,millman,rifasamento,transient} ...`.
+- **Controllo link/HTML/Typst**: `python3 "02) Tools/check_links.py"` (`--dispensa` / `--master`).

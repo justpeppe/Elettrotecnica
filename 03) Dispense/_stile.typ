@@ -1,4 +1,4 @@
-// Single source of truth per 04) Dispense/ — Wrapper bloccato su Typst Universe
+// Single source of truth per 03) Dispense/ — Wrapper bloccato su Typst Universe
 // Dispense e mappe: @preview/non-boring-notes:0.3.1 | Formulario: @preview/cram-snap:0.2.2
 
 #import "@preview/non-boring-notes:0.3.1": *

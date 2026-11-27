@@ -65,7 +65,7 @@ class MathMLAndSVGChecker(HTMLParser):
 def load_pdf_index(repo_root: str) -> tuple[dict[str, int], str | None]:
     idx_path = os.path.join(repo_root, ".scratch", "pdf_index.json")
     if not os.path.exists(idx_path):
-        return {}, "Indice PDF mancante (.scratch/pdf_index.json): eseguire 'python3 \"03) Tools/search_materiale.py\" --rebuild'."
+        return {}, "Indice PDF mancante (.scratch/pdf_index.json): eseguire 'python3 \"02) Tools/search_materiale.py\" --rebuild'."
     try:
         with open(idx_path, "r", encoding="utf-8") as f_in:
             raw = json.load(f_in)
@@ -188,7 +188,7 @@ def validate_file(
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
             lines = f_obj.readlines()
         base_dir = os.path.dirname(file_path)
-        in_dispense = "04) Dispense" in pathlib.Path(os.path.abspath(file_path)).parts and os.path.basename(file_path) != "_stile.typ"
+        in_dispense = "03) Dispense" in pathlib.Path(os.path.abspath(file_path)).parts and os.path.basename(file_path) != "_stile.typ"
         override_msg = (
             "Override tipografico vietato fuori da _stile.typ "
             "(usa il template bloccato senza modificare size/leading/spacing/margin/inset)"

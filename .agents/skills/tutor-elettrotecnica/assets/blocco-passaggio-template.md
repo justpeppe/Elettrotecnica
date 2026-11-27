@@ -18,7 +18,7 @@ $$...$$
 
 #### Verifica (`verify-math`) e controllo ipotesi
 * **Ipotesi / Trappole**: [Es. linearità, validità del regime permanente, assenza di generatori ideali in parallelo a un nodo in Millman, segno del mutuo accoppiamento.]
-* **Verifica con `solve_circuit.py`**: [Confronto tra valore analitico e output deterministico di `python3 "03) Tools/solve_circuit.py" ...` $\implies$ **VERIFICATO**.]
+* **Verifica con `solve_circuit.py`**: [Confronto tra valore analitico e output deterministico di `python3 "02) Tools/solve_circuit.py" ...` $\implies$ **VERIFICATO**.]
 
 #### Confronto con la soluzione ufficiale / Errata *(se presente)*
 * [Eventuale controllo contro [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) e note sulle differenze di convenzione.]

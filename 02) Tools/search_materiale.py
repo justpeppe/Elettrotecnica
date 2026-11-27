@@ -103,7 +103,7 @@ def print_inventory(index: dict, folder_filter: str | None = None) -> None:
         for name, n_pages in items:
             print(f"  - {name} ({n_pages} pp)")
 
-    for top in ("02) Esercizi svolti", "04) Dispense"):
+    for top in ("04) Esercizi svolti", "03) Dispense"):
         top_dir = os.path.join(REPO_ROOT, top)
         if not os.path.isdir(top_dir):
             continue

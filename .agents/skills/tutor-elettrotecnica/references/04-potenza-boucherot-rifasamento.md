@@ -44,4 +44,4 @@ Copre la sezione 8 di [report ELETTROTECNICA.pdf](file:///Users/giuseppetrimarch
 ---
 
 ## 4. Verifica Rapida (`solve_circuit.py`)
-- Boucherot e dimensionamento condensatore di rifasamento monofase: `python3 "03) Tools/solve_circuit.py" rifasamento ...`
+- Boucherot e dimensionamento condensatore di rifasamento monofase: `python3 "02) Tools/solve_circuit.py" rifasamento ...`

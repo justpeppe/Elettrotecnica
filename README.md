@@ -13,9 +13,9 @@ Repository per lo studio, il tutoring interattivo e la preparazione dell'esame d
 | Cartella / File | Contenuto e Finalità |
 |---|---|
 | [`01) Materiale/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/) | Corpus ufficiale sincronizzato via `portale_manifest.json`: 30 PDF monofase `teoria-01..30` in `Teoria/`, 3 PDF in `Appunti/` (`Sofia Gregorio`, `Docsity`, `Impianti`), `Riferimenti/` (`report ELETTROTECNICA.pdf`, `Argomenti.md`, [`RELAZIONI.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md), [`errata-compiti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1)) e 44 appelli risolti 2021–2026 (`soluzione-YYYY-MM-DD.pdf`) in `Soluzioni/` |
-| [`02) Esercizi svolti/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/) | Svolgimenti tracciati nei 10 moduli del syllabus (`01_Concetti_Base_Bipoli` .. `10_Transitori_Laplace_Linee`) e registro simulazioni/errori ricorrenti [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md) |
-| [`03) Tools/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Tools/) | CLI Python per sync portale (`sync_portale.py`), ricerca PDF (`search_materiale.py`), ritagli 300 DPI (`render_page.py`), solver simbolico/numerico (`solve_circuit.py`), validatore link/Typst (`check_links.py`), check ambiente (`check_env.py`) e test (`test_tools.py`) |
-| [`04) Dispense/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/) | Mappa argomenti [`Mappa argomenti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Mappa%20argomenti.pdf#page=1) (Pareto 80/20 + checklist 10 moduli), [`Formulario monofase.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Formulario%20monofase.pdf#page=1) (A4 verticale IEEE) e Golden Template [`01 - Potenza AC, Boucherot e Rifasamento.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1) (style [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/_stile.typ)) |
+| [`04) Esercizi svolti/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/) | Svolgimenti tracciati nei 10 moduli del syllabus (`01_Concetti_Base_Bipoli` .. `10_Transitori_Laplace_Linee`) e registro simulazioni/errori ricorrenti [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) |
+| [`02) Tools/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Tools/) | CLI Python per sync portale (`sync_portale.py`), ricerca PDF (`search_materiale.py`), ritagli 300 DPI (`render_page.py`), solver simbolico/numerico (`solve_circuit.py`), validatore link/Typst (`check_links.py`), check ambiente (`check_env.py`) e test (`test_tools.py`) |
+| [`03) Dispense/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/) | Mappa argomenti [`Mappa argomenti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Mappa%20argomenti.pdf#page=1) (Pareto 80/20 + checklist 10 moduli), [`Formulario monofase.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Formulario%20monofase.pdf#page=1) (A4 verticale IEEE) e Golden Template [`01 - Potenza AC, Boucherot e Rifasamento.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1) (style [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/_stile.typ)) |
 | [`.agents/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/) | Skill locali ([`tutor-elettrotecnica`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/tutor-elettrotecnica/SKILL.md), [`dispensa-typst`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/dispensa-typst/SKILL.md)) e hook `PostToolUse` ([`hooks.json`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/hooks.json)) |
 | [`AGENTS.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/AGENTS.md) | Regole operative vincolanti, invarianti universali, percorsi canonici e comandi CLI |
 
@@ -28,10 +28,10 @@ Repository per lo studio, il tutoring interattivo e la preparazione dell'esame d
   - Indice `.scratch/pdf_index.json` -> **`100%`** pulito via `pdftotext` (inclusa `Elettrotecnica - Sofia Gregorio.pdf` senza corruzione CMap).
   - `check_links.py` -> **`0`** link `file://`, citazioni pagina PDF, widget HTML/SVG o file Typst non conformi.
   - `unittest` (`test_tools.py`) -> **`100%`** pass su benchmark circuitali (`< 1e-6`), fixture link/hook e pre-commit.
-- **Exam-Readiness Metrics** (tracciati in [`Mappa argomenti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Mappa%20argomenti.pdf#page=3) e [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md)):
+- **Exam-Readiness Metrics** (tracciati in [`Mappa argomenti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Mappa%20argomenti.pdf#page=3) e [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md)):
   - **Pareto 80/20 (44 appelli 2021–2026, 37 testuali + 7 scansionati)**: Potenza AC/Boucherot/Rifasamento (`75,7%`), Regime sinusoidale/Fasori (`73,0%`), DC & Teoremi (`51,4%`), Transitori RC/RL/RLC (`45,9%`), Mutui/Trasformatore (`29,7%`).
   - **Scritto**: media **`>= 22/27`** (ammissione `>= 15/30`, orale `-4/+4` sommato) su almeno **`5`** prove cronometrate 2024–2026 verificate con `solve_circuit.py`.
-  - **Orale**: **`10/10`** moduli del syllabus ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)) coperti e registro [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md) azzerato.
+  - **Orale**: **`10/10`** moduli del syllabus ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)) coperti e registro [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) azzerato.
 
 ---
 
@@ -40,7 +40,7 @@ Repository per lo studio, il tutoring interattivo e la preparazione dell'esame d
 1. **`grounded`**: usare solo definizioni, convenzioni e formule di `01) Materiale/`, citando sempre file e pagina con `file://` (`%28`/`%29` codificati) e verificando [`errata-compiti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1).
 2. **`crop-first`**: prima di leggere schemi, pallini mutui, versi controllati o grafici nei PDF, ritagliare con `render_page.py --crop x0,y0,x1,y1 --pad 0.05` (300 DPI) e ispezionare l'immagine. Nei widget `.html` usare solo MathML Core (`<math style="font-family: math;">`) e `<tspan>` SVG.
 3. **`zero-skips`**: esplicitare convenzione (utilizzatore/generatore), trasformazioni fasoriali/Laplace, ogni passaggio algebrico e ogni unità di misura.
-4. **`verify-math`**: verificare numericamente/simbolicamente ogni circuito (DC, AC, Thévenin/Norton, Millman, controllati, mutui, Boucherot/rifasamento monofase, transitori RC/RL/RLC) con `03) Tools/solve_circuit.py` prima di consegnare soluzioni o voti `/30`.
+4. **`verify-math`**: verificare numericamente/simbolicamente ogni circuito (DC, AC, Thévenin/Norton, Millman, controllati, mutui, Boucherot/rifasamento monofase, transitori RC/RL/RLC) con `02) Tools/solve_circuit.py` prima di consegnare soluzioni o voti `/30`.
 
 ---
 
@@ -48,26 +48,26 @@ Repository per lo studio, il tutoring interattivo e la preparazione dell'esame d
 
 ```bash
 # 1. Verifica dipendenze Python, Typst, Poppler e indice PDF
-python3 "03) Tools/check_env.py"
+python3 "02) Tools/check_env.py"
 
 # 2. Controllo aggiornamenti sul portale docente (solo monofase, 2021-2026)
-python3 "03) Tools/sync_portale.py" --check
+python3 "02) Tools/sync_portale.py" --check
 
 # 3. Ricerca istantanea e inventario del corpus PDF
-python3 "03) Tools/search_materiale.py" --inventory
-python3 "03) Tools/search_materiale.py" "Boucherot"
+python3 "02) Tools/search_materiale.py" --inventory
+python3 "02) Tools/search_materiale.py" "Boucherot"
 
 # 4. Rendering griglia (150 DPI) e ritaglio isolato (300 DPI) di una pagina PDF
-python3 "03) Tools/render_page.py" "01) Materiale/Riferimenti/report ELETTROTECNICA.pdf" 1 --grid
+python3 "02) Tools/render_page.py" "01) Materiale/Riferimenti/report ELETTROTECNICA.pdf" 1 --grid
 
 # 5. Verifica simbolica/numerica di circuiti (DC, AC, Thevenin/Norton, Millman, Rifasamento, Transitori)
-python3 "03) Tools/solve_circuit.py" --help
+python3 "02) Tools/solve_circuit.py" --help
 
 # 6. Compilazione e validazione Mappa argomenti / Dispense Typst e di tutti i link del repository
-typst compile "04) Dispense/Mappa argomenti.typ"
-python3 "03) Tools/check_links.py" --master "04) Dispense/Mappa argomenti.typ"
-python3 "03) Tools/check_links.py"
+typst compile "03) Dispense/Mappa argomenti.typ"
+python3 "02) Tools/check_links.py" --master "03) Dispense/Mappa argomenti.typ"
+python3 "02) Tools/check_links.py"
 
 # 7. Suite automatica di test (solver < 1e-6, link/hook, indice PDF, pre-commit)
-python3 -m unittest discover -s "03) Tools" -p "test_*.py" -v
+python3 -m unittest discover -s "02) Tools" -p "test_*.py" -v
 ```

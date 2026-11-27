@@ -39,7 +39,7 @@ L'analisi è stata eseguita programmaticamente su `.scratch/pdf_index.json` filt
 )
 
 #note(name: "Lettura Strategica 80/20 & Modalità d'Appello (2026/2027)")[
-  I primi *5 archetipi* coprono quasi integralmente le prove scritte del 2021–2026 (con i *generatori controllati* ricomparsi in 3 appelli del 2025): padroneggiare nucleo 80% + controllati mette in sicurezza lo scritto (`>= 22/27`, soglia `15/30`), mentre Fourier e Linee completano l'orale (`-4/+4` sommato allo scritto). Strumenti rapidi in `04) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/Formulario%20monofase.pdf#page=1")[Formulario Monofase] e #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1")[Dispensa 01: Potenza AC, Boucherot e Rifasamento].
+  I primi *5 archetipi* coprono quasi integralmente le prove scritte del 2021–2026 (con i *generatori controllati* ricomparsi in 3 appelli del 2025): padroneggiare nucleo 80% + controllati mette in sicurezza lo scritto (`>= 22/27`, soglia `15/30`), mentre Fourier e Linee completano l'orale (`-4/+4` sommato allo scritto). Strumenti rapidi in `03) Dispense/`: #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Formulario%20monofase.pdf#page=1")[Formulario Monofase] e #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1")[Dispensa 01: Potenza AC, Boucherot e Rifasamento].
   - *Strategia 2 Appelli*: *Appello 1 = 100% Scritto* (triade operativa *Millman + Thévenin + Kirchhoff* + *Potenze/Rifasamento*), *Appello 2 = 100% Orale*.
   - *Top 3 Domande Orali "Garantite"* (perimetro stretto sugli appunti): *(1) Potenze AC / Boucherot / Rifasamento*, *(2) Teorema di Millman*, *(3) Carica/scarica RC e RL* (vedi `orale-domande-reali.md` per i 25 quesiti e gli 8 trabocchetti secchi).
 ]
@@ -67,7 +67,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=1")[Sofia Gregorio pp. 1–18]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/01_Concetti_Base_Bipoli/")[Esercizi 01: Concetti Base]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/01_Concetti_Base_Bipoli/")[Esercizi 01: Concetti Base]
   ],
   [`[ ]`],
 
@@ -79,7 +79,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=6")[Sofia Gregorio pp. 6–31]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/02_Circuiti_Resistivi_DC/")[Esercizi 02: Resistivi DC]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/02_Circuiti_Resistivi_DC/")[Esercizi 02: Resistivi DC]
   ],
   [`[ ]`],
 
@@ -90,7 +90,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=23")[Sofia Gregorio pp. 23–27]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/03_Analisi_Reti_Grafi/")[Esercizi 03: Reti & Grafi]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/03_Analisi_Reti_Grafi/")[Esercizi 03: Reti & Grafi]
   ],
   [`[ ]`],
 
@@ -104,7 +104,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=28")[Sofia Gregorio pp. 28–49]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/04_Teoremi_Reti_Controllati/")[Esercizi 04: Teoremi & Controllati]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/04_Teoremi_Reti_Controllati/")[Esercizi 04: Teoremi & Controllati]
   ],
   [`[ ]`],
 
@@ -121,7 +121,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=50")[Sofia Gregorio pp. 50–67, 129–142]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/05_Condensatori_Induttori_Mutui/")[Esercizi 05: C, L & Mutui]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/05_Condensatori_Induttori_Mutui/")[Esercizi 05: C, L & Mutui]
   ],
   [`[ ]`],
 
@@ -135,7 +135,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=86")[Sofia Gregorio pp. 86–109]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/06_Regime_Sinusoidale_Fasori/")[Esercizi 06: Fasori AC]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/06_Regime_Sinusoidale_Fasori/")[Esercizi 06: Fasori AC]
   ],
   [`[ ]`],
 
@@ -147,7 +147,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Docsity.pdf#page=1")[Docsity (91 pp, integrazione)]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/07_Risposta_Frequenza_Risonanza_Filtri/")[Esercizi 07: Risonanza & Filtri]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/07_Risposta_Frequenza_Risonanza_Filtri/")[Esercizi 07: Risonanza & Filtri]
   ],
   [`[ ]`],
 
@@ -160,8 +160,8 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   ],
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=111")[Sofia Gregorio pp. 111–128]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1")[Dispensa 01]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/08_Potenza_AC_Boucherot_Rifasamento/")[Esercizi 08: Potenza & Rifasamento]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/01%20-%20Potenza%20AC%2C%20Boucherot%20e%20Rifasamento.pdf#page=1")[Dispensa 01]\
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/08_Potenza_AC_Boucherot_Rifasamento/")[Esercizi 08: Potenza & Rifasamento]
   ],
   [`[ ]`],
 
@@ -171,7 +171,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-25-regime-periodico-non-sinusoidale.pdf#page=1")[teoria-25: Regime Periodico non Sinusoidale (2025, 11 pp)]
   ],
   [
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/09_Regime_Non_Sinusoidale_Fourier/")[Esercizi 09: Fourier]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/09_Regime_Non_Sinusoidale_Fourier/")[Esercizi 09: Fourier]
   ],
   [`[ ]`],
 
@@ -187,7 +187,7 @@ Mappatura delle 10 sezioni ufficiali dei `Contenuti` (#link("file:///Users/giuse
   [
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=68")[Sofia Gregorio pp. 68–85] ·
     #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Impianti%20elettrici.pdf#page=1")[Impianti (2 pp)]\
-    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/10_Transitori_Laplace_Linee/")[Esercizi 10: Transitori & Linee]
+    #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/10_Transitori_Laplace_Linee/")[Esercizi 10: Transitori & Linee]
   ],
   [`[ ]`],
   hrule-bot,
@@ -208,14 +208,14 @@ Per dichiararsi pronti alla prova scritta e orale (#link("file:///Users/giuseppe
     [Come si verifica],
   ),
   hrule-mid,
-  [*Copertura Archetipi Pareto 80/20*], [100% (5/5 core + controllati)], [Mappati], [Almeno 2 esercizi verificati per archetipo in `02) Esercizi svolti/`],
-  [*Simulazioni Scritte Cronometrate (`90 min`)*], [`>= 5` prove, media `>= 22/27`], [`0 / 5`], [Tabella simulazioni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[lacune.md] con `solve_circuit.py`],
+  [*Copertura Archetipi Pareto 80/20*], [100% (5/5 core + controllati)], [Mappati], [Almeno 2 esercizi verificati per archetipo in `04) Esercizi svolti/`],
+  [*Simulazioni Scritte Cronometrate (`90 min`)*], [`>= 5` prove, media `>= 22/27`], [`0 / 5`], [Tabella simulazioni in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md")[lacune.md] con `solve_circuit.py`],
   [*Checklist Programma Orale (10 Moduli)*], [`10 / 10` (100%)], [`0 / 10`], [Tabella Sezione 2 esposta ad alta voce senza appunti],
-  [*Errori Ricorrenti Chiusi*], [0 lacune aperte pre-esame], [Inizializzato], [Log aggiornato dopo ogni correzione in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[lacune.md]],
+  [*Errori Ricorrenti Chiusi*], [0 lacune aperte pre-esame], [Inizializzato], [Log aggiornato dopo ogni correzione in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md")[lacune.md]],
   hrule-bot,
 )
 
-*Piano minimo consigliato di 5 simulazioni 2024–2026* (timer `90 min`, poi correzione con `solve_circuit.py` e log in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Esercizi%20svolti/lacune.md")[lacune.md]):
+*Piano minimo consigliato di 5 simulazioni 2024–2026* (timer `90 min`, poi correzione con `solve_circuit.py` e log in #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md")[lacune.md]):
 1. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-04.pdf#page=1")[soluzione-2024-09-04.pdf] — regime AC/DC e potenze.
 2. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-01-23.pdf#page=1")[soluzione-2025-01-23.pdf] — Norton + generatore controllato + regime AC.
 3. #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-02-06.pdf#page=1")[soluzione-2025-02-06.pdf] — risonanza / risposta in frequenza + AC.

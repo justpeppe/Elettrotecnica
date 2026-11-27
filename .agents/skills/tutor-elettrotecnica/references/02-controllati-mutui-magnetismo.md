@@ -47,4 +47,4 @@ Copre la parte finale della sezione 4 e l'intera sezione 5 di [report ELETTROTEC
 ---
 
 ## 5. Verifica Rapida (`solve_circuit.py`)
-- Controllati DC/AC, mutui accoppiamenti `M` e trasformatori ideali: `python3 "03) Tools/solve_circuit.py" dc|ac ...`
+- Controllati DC/AC, mutui accoppiamenti `M` e trasformatori ideali: `python3 "02) Tools/solve_circuit.py" dc|ac ...`

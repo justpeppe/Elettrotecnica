@@ -253,7 +253,7 @@ def main() -> None:
 
     since = None if args.all_years else args.since
     teoria_dir = os.path.join(REPO_ROOT, "01) Materiale", "Teoria")
-    tracce_dir = os.path.join(REPO_ROOT, "01) Materiale", "Tracce")
+    tracce_dir = os.path.join(REPO_ROOT, "01) Materiale", "Soluzioni")
     rif_dir = os.path.join(REPO_ROOT, "01) Materiale", "Riferimenti")
     materiale_dir = os.path.join(REPO_ROOT, "01) Materiale")
 

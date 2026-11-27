@@ -10,7 +10,7 @@
 - **`verify-math`**: Verifica numericamente/simbolicamente ogni circuito (DC, fasori AC, Thévenin/Norton, Millman, controllati, induttori accoppiati, Boucherot/rifasamento monofase, transitori RC/RL/RLC) con `03) Tools/solve_circuit.py` prima di consegnare soluzioni o voti `/30`.
 
 ## Percorsi
-- `01) Materiale/` — Fonti (`Teoria/` `teoria-01..30`, `Appunti/`, `Riferimenti/` con `RELAZIONI.md` e `errata-compiti.pdf`, `Tracce/`, `Soluzioni/`).
+- `01) Materiale/` — Fonti (`Teoria/` `teoria-01..30`, `Appunti/`, `Riferimenti/` con `RELAZIONI.md` e `errata-compiti.pdf`, `Soluzioni/`).
 - `02) Esercizi/` — Sessioni temporanee e widget `.html` (`02) Esercizi/YYYY-MM-DD/<nome>.html`, gitignored); archivio verificato in `02) Esercizi svolti/<modulo>/`.
 - `03) Tools/` — Script CLI Python (sync, ricerca, render, solver, check link).
 - `04) Dispense/` — `00_Mappa_Master_Argomenti.typ`, dispense Typst `4–5` pagine e `figures/`.

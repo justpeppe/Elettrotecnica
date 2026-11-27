@@ -17,8 +17,8 @@ Guida operativa per consultare, citare e verificare le fonti ufficiali di `[1945
 3. **`01) Materiale/Riferimenti/`**:
    - [report ELETTROTECNICA.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=1) (3 pp): scheda ufficiale A.A. 2026/2027 (9 CFU, B. Azzerboni & A. Giordano), 10 sezioni di `Contenuti` (p. 2) e valutazione scritto `0–27/30` (min `15/30`) + orale `-4/+4` sommato (p. 3).
    - [RELAZIONI.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md) (mappa traccia-per-traccia e 10 moduli orali), [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1), [Argomenti.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/Argomenti.md) e [appelli_2025_2026.md](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/appelli_2025_2026.md).
-4. **`01) Materiale/Soluzioni/` (44 PDF, appelli 2021–2026) & `01) Materiale/Tracce/`**:
-   - Tutti i 44 appelli del portale `compiti_update/` (`--since 2021`) contengono traccia (p. 1) + svolgimento ufficiale (pp. 2+) e risiedono in `Soluzioni/soluzione-YYYY-MM-DD.pdf` (mappati via `portale_manifest.json`); `Tracce/` resta riservata a eventuali tracce spoiler-free. Usare sempre [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) prima di confrontare soluzioni storiche.
+4. **`01) Materiale/Soluzioni/` (44 PDF, appelli 2021–2026)**:
+   - Tutti i 44 appelli del portale `compiti_update/` (`--since 2021`) contengono traccia (p. 1) + svolgimento ufficiale (pp. 2+) e risiedono in `Soluzioni/soluzione-YYYY-MM-DD.pdf` (mappati via `portale_manifest.json`). Usare sempre [errata-compiti.pdf](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1) prima di confrontare soluzioni storiche.
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03) Tools/check_links.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

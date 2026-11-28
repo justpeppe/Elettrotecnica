@@ -7,6 +7,14 @@
       "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
       "docsity_pages": "1-16",
       "min_figures": 12
+    },
+    "01.2 - Generatori Indipendenti, Equivalenza Reale E-J, Generatore Prevalente e Spostamento.typ": {
+      "required_teoria": ["teoria-02", "teoria-03"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "28-35",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "3-14",
+      "min_figures": 36
     }
   },
   "subblocks_plan": {

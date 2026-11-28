@@ -20,10 +20,14 @@ Priorità visiva: preferisci sempre gli schemi puliti di `teoria-XX` quando esis
 - **Livello 3 (Solo se aggiunge intuizione):** confronti visivi chiave (es. casi limite cortocircuito vs circuito aperto).
 - **Livello 4 (Esclusa):** copertine, duplicati identici o puri calcoli senza circuito/grafico.
 
-**Regola di Impaginazione Attiva (scegli il layout per le proporzioni della figura):**
-- Schemi larghi orizzontali → `#figure(image(..., width: 75%..88%), caption: [...])`.
-- Coppie logiche con proporzioni simili (`serie / parallelo`, `prima -> dopo`) → `#coppia-figure(...)`.
-- Schemi verticali, stretti o compatti (es. rami in parallelo verticali, mini-circuiti di un singolo step) → `#testo-figura("...", [...], img-width: 30%..42%)[testo e formula a sinistra]` per evitare di sprecare mezza pagina bianca ai lati dell'immagine.
+**Regola di Impaginazione Attiva (scegli il layout per le proporzioni misurate della figura):**
+Prima di scrivere, misura il rapporto altezza/larghezza `r = h / w` di ogni ritaglio (in un solo comando, ad es. `python3 -B -c` con PIL) e annotalo nel Manifesto. Il layout segue `r`, non il significato logico della coppia:
+- `r <= 0.6` (schemi larghi orizzontali) → `#figure(image(..., width: 50%..88%), caption: [...])`.
+- `0.6 < r <= 1.0` (schemi quasi quadrati) → `#figure(image(..., width: 40%..55%))` oppure `#testo-figura(..., img-width: 34%..44%)`.
+- `r > 1.0` (schemi verticali, stretti, rami in colonna) → sempre `#testo-figura("...", [...], img-width: 18%..30%)[testo e formule a sinistra]`. Mai `#figure` a larghezza piena, mai `#coppia-figure`.
+- `#coppia-figure(...)` solo se **entrambe** le figure hanno `r <= 1.0` e i due rapporti differiscono al massimo di 1.5 volte (`max(r1, r2) / min(r1, r2) <= 1.5`). Se una coppia logica (`serie / parallelo`, `prima -> dopo`) non rispetta il vincolo, separala in due `#testo-figura` consecutivi, ciascuno con il proprio commento.
+
+**Perché (errore già capitato in `01.2`):** `#coppia-figure` divide la riga in due colonne uguali e allarga ogni immagine al 100% della colonna. Uno schema verticale (`r ≈ 2.3`) affiancato a uno orizzontale (`r ≈ 0.5`) diventa alto mezza pagina, mentre l'altro resta basso: sotto quest'ultimo si apre un grande vuoto bianco. Inoltre il blocco è `breakable: false`, quindi se non entra nello spazio residuo salta tutto alla pagina dopo e lascia vuota la fine della pagina precedente.
 
 **Regola del Commento Attivo & Zero Immaginazione:** ogni figura o `#coppia-figure` inserita va spiegata nel paragrafo adiacente (indicare nodi, versi delle frecce, perché due rami sono in serie/parallelo, cosa cambia dallo schema precedente al successivo). **Ogni esempio o esercizio svolto deve mostrare il proprio schema visivo** (ritagliato da `Sofia Gregorio`/`teoria-XX` se presente nelle fonti, oppure riferito esplicitamente allo schema della stessa sezione): lo studente non deve mai immaginare il circuito a mente.
 
@@ -50,14 +54,15 @@ Isola la lettura pesante delle immagini nel subagente: l'agente principale **non
 ### Fase 2 — Verifica Matematica & Ritaglio Batch (`crop-first`)
 1. Verifica in **un solo comando** tutti gli esempi numerici ed esercizi d'aula con `python3 -B "02) Tools/solve_circuit.py"` (`checks.passed == true`) o `python3 -B -c` SymPy/NumPy.
 2. Ritaglia in **un solo comando** tutte le figure Livello 1–2 (e Livello 3 scelte) in `03) Dispense/figures/<XX.Y>/<nome>.png` a 300 DPI con `render_page.py --crop ... --pad 0.02`.
-3. Ispeziona i ritagli generati con `read_file` (batch parallelo) e rifinisci subito eventuali bordi o pedici tagliati.
-*Done when:* tutti i conti sono verificati (`passed == true`) e tutti i ritagli Livello 1–2 sono nitidi e integri.
+3. Ispeziona i ritagli generati con `read_file` (batch parallelo) e rifinisci subito eventuali bordi o pedici tagliati, didascalie originali (`Figura N`, `Fig. N`) e frammenti di testo ai bordi.
+4. Misura in un solo comando il rapporto `r = h / w` di tutti i ritagli e scegli per ciascuno il layout secondo la Regola di Impaginazione Attiva.
+*Done when:* tutti i conti sono verificati (`passed == true`), tutti i ritagli Livello 1–2 sono nitidi e integri e ogni figura ha il layout assegnato in base a `r`.
 
 ### Fase 3 — Stesura Dispensa Pulita + Scheda Operativa (1 Turno Parallelo)
 Scrivi in parallelo:
 1. **Dispensa (`03) Dispense/Typst/<XX.Y> - <Titolo>.typ`):** testo da manuale naturale senza citazioni pagine/PDF fuori da `= Bibliografia`, tutte le figure Livello 1–2 con commento attivo, chiusura con sola **`= Bibliografia`** (link `file://` ai PDF usati).
 2. **Scheda Operativa (`03) Dispense/packs/<XX.Y> - <Titolo>.md`):** strutturata in 3 blocchi ordinati:
-   - `## 1. Pack NotebookLM`: elenco esatto dei PDF da caricare + prompt audio pronto (`<= 1000` caratteri da [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md)) + nota `thea.study`.
+   - `## 1. Pack NotebookLM`: elenco esatto dei PDF da caricare + prompt audio pronto (`<= 5000` caratteri, il massimo del box misurato in app; ricavato dalla versione strutturata con persona, struttura in 4 parti, formule tipiche a voce e regole di pronuncia di [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md)) + nota `thea.study`.
    - `## 2. Percorso Post-Lettura (Esercizi in Ordine)`: scaletta numerata `1 -> 2 -> 3 -> 4` di cosa fare su carta appena finita la dispensa (esercizi guidati d'aula + tracce ufficiali da `01) Materiale/Soluzioni/`).
    - `## 3. Autoverifica (Livello 3/5)`: 3 controlli concreti a libro chiuso prima di passare al sottoblocco successivo.
 3. **Copertura (`03) Dispense/Typst/coverage.json`):** registra la dispensa in `dispense.<file>.typ` con `required_teoria`, `sofia_pages`, `docsity_pages` e `min_figures` pari al numero effettivo di figure Livello 1–2.
@@ -77,8 +82,13 @@ python3 -B "02) Tools/render_page.py" "03) Dispense/<file>.pdf" --all-pages
 L'agente principale **non carica** tutte le PNG finali nel proprio contesto: delega l'ispezione completa a 1 subagente `research` (`Model: "flash"`) con checklist binaria `PASS/FAIL`:
 - **(a) Copertura & Solo Monofase:** 100% di `teoria-XX` + esercizi `Sofia Gregorio` + `Docsity`, zero trifase.
 - **(b) Griglia Figure, Commento Attivo & Zero Immaginazione:** tutte le figure Livello 1–2 del Manifesto sono presenti, nitide e argomentate nel testo accanto; ogni esempio/esercizio svolto ha il proprio schema visivo (nessun circuito lasciato all'immaginazione).
-- **(c) Accessibilità `1/5`, Matematica, Pulizia Manuale & Scheda Operativa:** spiegazioni semplici e complete per livello `1/5` (zero salti logici o gergo non spiegato), conti coerenti con `solve_circuit.py`/SymPy, zero citazioni pagine/PDF fuori da `= Bibliografia`, prompt NotebookLM `<= 1000` caratteri.
-- **(d) Ispezione Visiva PNG (`p1..pN`):** ogni capitolo `=` (dal `2.` in poi) inizia su pagina nuova, nessun punto elenco con testo di continuazione non rientrato, nessuna pagina tagliata, nessuna formula fuori margine, nessun pedice mozzato nelle figure.
+- **(c) Accessibilità `1/5`, Matematica, Pulizia Manuale & Scheda Operativa:** spiegazioni semplici e complete per livello `1/5` (zero salti logici o gergo non spiegato), conti coerenti con `solve_circuit.py`/SymPy, zero citazioni pagine/PDF fuori da `= Bibliografia`, prompt NotebookLM `<= 5000` caratteri con la struttura in 4 parti e le regole di pronuncia 1, 2 e 4 del template.
+- **(d) Ispezione Visiva PNG (`p1..pN`):** ogni capitolo `=` (dal `2.` in poi) inizia su pagina nuova, nessun punto elenco con testo di continuazione non rientrato, nessuna pagina tagliata, nessuna formula fuori margine, nessun pedice mozzato nelle figure, nessuna `#coppia-figure` con altezze visibilmente diverse e nessun vuoto bianco più alto di circa un terzo di pagina accanto o sotto una figura.
 
 Se emergono `FAIL`, l'agente principale apre solo le pagine segnalate, applica i fix (massimo 2 round) e riesegue la Fase 4.
-*Done when:* tutti i 4 punti `(a)–(d)` sono `PASS` e la Fase 4 termina con `exit 0`.
+
+**Segnalazione obbligatoria in chat (vale per ogni agente che usa questa skill, Claude Code o Antigravity):** al termine della review, l'agente principale elenca in chat **tutti** i problemi e le migliorie emersi, in una tabella `# | Pagina/sezione | Problema o miglioria | Proposta | Pro | Contro | Stato`.
+- **Difetti oggettivi** (gate `FAIL`, errore numerico, figura tagliata o illeggibile, capitolo che non parte su pagina nuova): si correggono subito e si riportano in tabella con stato `corretto`, così lo studente sa cosa è cambiato.
+- **Migliorie e scelte discrezionali** (contenuti da aggiungere o togliere, cambi di layout, figure in più, esempi diversi, tono): **non** si applicano in autonomia; si riportano con stato `da decidere` e si attende la scelta dello studente.
+- Prima di compilare la tabella leggi la sezione `Decisioni sulle Dispense` di [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) e non riproporre migliorie già rifiutate; dopo la risposta dello studente registra lì ogni decisione (accettata o rifiutata) con data e motivo.
+*Done when:* tutti i 4 punti `(a)–(d)` sono `PASS`, la Fase 4 termina con `exit 0` e la tabella di segnalazione è stata mostrata in chat.

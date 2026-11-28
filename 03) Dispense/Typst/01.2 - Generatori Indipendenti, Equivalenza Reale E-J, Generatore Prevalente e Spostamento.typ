@@ -152,36 +152,51 @@ Quando due generatori ideali sono collegati in serie o in parallelo, alcuni coll
 
 == 3.1 Generatori ideali di tensione in serie e in parallelo
 
-#coppia-figure(
+#testo-figura(
   "../figures/01.2/serie-tensione-ideali.png",
-  [Serie di due generatori ideali di tensione E1 ed E2 tra i morsetti A, B, C.],
+  [Serie di E1 ed E2 tra A, B, C.],
+  img-width: 24%,
+)[
+  Serie (schema a destra): E1 sta tra A e B, E2 tra B e C, e il nodo B non ha altri rami. Percorrendo il ramo da C ad A le due tensioni si sommano (legge di Kirchhoff alle tensioni):
+  $ V_(A C) = V_(A B) + V_(B C) $
+  Il risultato è un solo generatore ideale equivalente
+  $ E_("eq") = sum_(k) plus.minus E_k $
+  con il segno $+$ per i generatori il cui polo positivo è rivolto nel verso scelto per il generatore equivalente, e $-$ per quelli rivolti al contrario. Nello schema entrambe le frecce puntano verso l'alto, quindi le due tensioni si sommano; se E2 fosse capovolto si sottrarrebbero:
+  $ E_("eq") = E_1 plus.minus E_2 $
+]
+
+#testo-figura(
   "../figures/01.2/parallelo-tensione-ideali.png",
-  [Parallelo di due generatori ideali di tensione E1 ed E2 tra A e B.],
-)
+  [Parallelo di E1 ed E2 tra A e B.],
+  img-width: 36%,
+)[
+  Parallelo (schema a destra): E1 ed E2 sono collegati tra gli stessi due nodi A e B, quindi devono imporre la stessa tensione tra A e B. Ma ciascuno impone la propria: se i due valori sono diversi, la legge di Kirchhoff alle tensioni sulla maglia formata dai due generatori darebbe
+  $ E_1 - E_2 = 0 $
+  che è falso.
+]
 
-Serie (schema a sinistra): $E_1$ sta tra A e B, $E_2$ tra B e C, e il nodo B non ha altri rami. Percorrendo il ramo da C ad A, le due tensioni si sommano (legge di Kirchhoff alle tensioni): $V_(A C) = V_(A B) + V_(B C)$. Il risultato è un solo generatore ideale equivalente
-$ E_("eq") = sum_(k) plus.minus E_k $
-con il segno $+$ per i generatori il cui polo positivo è rivolto nello stesso verso scelto per il generatore equivalente, e $-$ per quelli rivolti al contrario. Nello schema entrambe le frecce puntano verso l'alto, quindi le due tensioni si sommano; se E2 fosse capovolto si sottrarrebbero:
-$ E_("eq") = E_1 + E_2 quad text("(concordi)") , quad E_("eq") = E_1 - E_2 quad text("(discordi)") $
-
-Parallelo (schema a destra): E1 ed E2 sono collegati tra gli stessi due nodi A e B, quindi devono imporre la stessa tensione tra A e B. Ma ciascuno impone la propria: se i due valori sono diversi, la legge di Kirchhoff alle tensioni sulla maglia formata dai due generatori darebbe
-$ E_1 - E_2 = 0 $
-che è falso. Il collegamento in parallelo di due generatori ideali di tensione diversi è quindi impossibile (un assurdo fisico, perché il campo elettrico stazionario è conservativo). È ammesso solo se i due generatori hanno lo stesso valore, e in quel caso equivale a un solo generatore.
+Il collegamento in parallelo di due generatori ideali di tensione diversi è quindi impossibile (un assurdo fisico, perché il campo elettrico stazionario è conservativo). È ammesso solo se i due generatori hanno lo stesso valore, e in quel caso equivale a un solo generatore.
 
 == 3.2 Generatori ideali di corrente in parallelo e in serie
 
-#coppia-figure(
+#testo-figura(
   "../figures/01.2/parallelo-corrente-ideali.png",
-  [Parallelo di due generatori ideali di corrente I01 e I02 che alimentano il morsetto A.],
+  [Parallelo di I01 e I02 verso il morsetto A.],
+  img-width: 36%,
+)[
+  Parallelo (schema a destra): i due generatori portano entrambi corrente al nodo superiore, da cui esce la corrente $I_0$ verso il morsetto A. Per la legge di Kirchhoff alle correnti al nodo:
+  $ J_("eq") = sum_(k) plus.minus J_k $
+  con il segno $+$ per le correnti concordi con il verso scelto e $-$ per quelle discordi. Nello schema entrambe le frecce sono rivolte verso l'alto, quindi:
+  $ I_0 = I_(01) + I_(02) $
+]
+
+#testo-figura(
   "../figures/01.2/serie-corrente-ideali.png",
-  [Serie di due generatori ideali di corrente I01 e I02 lungo il ramo A–B–C.],
-)
-
-Parallelo (schema a sinistra): i due generatori portano entrambi corrente al nodo superiore, da cui esce la corrente $I_0$ verso il morsetto A. Per la legge di Kirchhoff alle correnti al nodo:
-$ J_("eq") = sum_(k) plus.minus J_k $
-con il segno $+$ per le correnti concordi con il verso scelto per $J_("eq")$ e $-$ per quelle discordi. Nello schema entrambe le frecce sono rivolte verso l'alto, quindi $I_0 = I_(01) + I_(02)$.
-
-Serie (schema a destra): il nodo B è attraversato da un solo percorso, quindi la corrente che esce da $I_(02)$ è per forza la stessa che entra in $I_(01)$. Se i due generatori impongono correnti diverse, la legge di Kirchhoff alle correnti al nodo B sarebbe violata: la serie di due generatori ideali di corrente diversi è impossibile. È ammessa solo se $I_(01) = I_(02)$.
+  [Serie di I01 e I02 lungo A–B–C.],
+  img-width: 22%,
+)[
+  Serie (schema a destra): il nodo B è attraversato da un solo percorso, quindi la corrente che esce dal generatore inferiore è per forza la stessa che entra in quello superiore. Se i due generatori impongono correnti diverse, la legge di Kirchhoff alle correnti al nodo B sarebbe violata: la serie di due generatori ideali di corrente diversi è impossibile. È ammessa solo se le due correnti impresse sono uguali.
+]
 
 #attenzione-box("Errore tipico: invertire le due regole")[
   Ricorda la dualità: i generatori di tensione si sommano in serie e non stanno in parallelo; i generatori di corrente si sommano in parallelo e non stanno in serie (salvo valori identici).
@@ -228,40 +243,60 @@ Nello schema a sinistra prendiamo $E_1 = 12 "V"$, $R_1 = 2 Omega$, $E_2 = 4 "V"$
 
 == 4.2 Parallelo di generatori reali di corrente
 
-#coppia-figure(
+#testo-figura(
   "../figures/01.2/parallelo-corrente-reali.png",
   [Due generatori reali di corrente in parallelo tra A e B.],
-  "../figures/01.2/parallelo-corrente-reali-equivalente.png",
-  [Generatore reale di corrente equivalente I0, Ri.],
-)
+  img-width: 42%,
+)[
+  Nello schema a destra i due generatori reali (ciascuno con la sua resistenza interna in parallelo) sono collegati tra gli stessi nodi A e B. Le due correnti impresse arrivano entrambe al nodo superiore e si sommano, mentre le due resistenze interne, che si vedono spegnendo i generatori ideali di corrente (cioè sostituendoli con circuiti aperti), risultano in parallelo.
+]
 
-Nello schema a sinistra i due generatori reali $(I_(01), R_(i 1))$ e $(I_(02), R_(i 2))$ sono collegati tra gli stessi nodi A e B. Le due correnti impresse arrivano entrambe al nodo superiore e si sommano, mentre le due resistenze interne, che si vedono spegnendo i generatori ideali di corrente (cioè sostituendoli con circuiti aperti), risultano in parallelo. Il generatore equivalente a destra ha:
-$ I_0 = sum_k plus.minus I_(0 k) , quad R_i = 1 / (sum_k 1 \/ R_(i k)) , quad text("per 2: ") R_i = (R_(i 1) R_(i 2)) / (R_(i 1) + R_(i 2)) $
+#testo-figura(
+  "../figures/01.2/parallelo-corrente-reali-equivalente.png",
+  [Generatore equivalente I0, Ri.],
+  img-width: 24%,
+)[
+  Il generatore equivalente nello schema a destra ha:
+  $ I_0 = sum_k plus.minus I_(0 k) $
+  $ R_i = 1 / (sum_k 1 \/ R_(i k)) $
+  e, nel caso di due soli generatori:
+  $ R_i = (R_(i 1) R_(i 2)) / (R_(i 1) + R_(i 2)) $
+]
 
 === Esempio svolto 5 — Due generatori reali di corrente in parallelo
 
-Nello schema a sinistra prendiamo $I_(01) = 2 "A"$, $R_(i 1) = 6 Omega$, $I_(02) = 3 "A"$, $R_(i 2) = 3 Omega$, entrambe le correnti verso l'alto.
+Nello schema della sezione 4.2 prendiamo $I_(01) = 2 "A"$, $R_(i 1) = 6 Omega$, $I_(02) = 3 "A"$, $R_(i 2) = 3 Omega$, entrambe le correnti verso l'alto.
 1. Equivalente: $I_0 = 2 + 3 = 5 "A"$, $R_i = (6 dot 3) \/ (6 + 3) = 2 Omega$.
 2. Tensione a vuoto tra A e B: $V_(A B) = R_i I_0 = 2 dot 5 = 10 "V"$.
 3. Con un carico $R_L = 8 Omega$ tra A e B: il parallelo $R_i parallel R_L = (2 dot 8) \/ (2 + 8) = 1.6 Omega$, quindi $V_(A B) = 5 dot 1.6 = 8 "V"$ e la corrente nel carico è $8 \/ 8 = 1 "A"$.
 
 == 4.3 Serie di generatori reali di corrente
 
-#coppia-figure(
+#testo-figura(
   "../figures/01.2/serie-corrente-reali.png",
   [Due generatori reali di corrente in serie tra A e C.],
-  "../figures/01.2/serie-corrente-reali-equivalente.png",
-  [Generatore reale di tensione equivalente E, Ri tra A e C.],
-)
+  img-width: 26%,
+)[
+  Nello schema a destra i due generatori reali di corrente sono in serie lungo il ramo A–B–C. Due generatori di corrente in serie non si combinano direttamente, quindi si trasforma ciascuno nel generatore di tensione equivalente, moltiplicando la sua corrente per la sua resistenza interna:
+  $ E_k = R_(i k) I_(0 k) $
+  e poi si sommano le tensioni e le resistenze come nella sezione 4.1.
+]
 
-Nello schema a sinistra i due generatori reali di corrente sono in serie lungo il ramo A–B–C. Due generatori di corrente in serie non si combinano direttamente, quindi si trasforma ciascuno nel generatore di tensione equivalente ($E_k = R_(i k) I_(0 k)$) e si sommano come nella sezione 4.1. Si ottiene il generatore a destra:
-$ E = V_(A C 0) = R_(i 1) I_(01) + R_(i 2) I_(02) , quad R_i = R_(i 1) + R_(i 2) $
-Se serve la forma di generatore di corrente, si trasforma ancora una volta:
-$ I_0 = E / R_i = (R_(i 1) I_(01) + R_(i 2) I_(02)) / (R_(i 1) + R_(i 2)) $
+#testo-figura(
+  "../figures/01.2/serie-corrente-reali-equivalente.png",
+  [Equivalente di tensione E, Ri tra A e C.],
+  img-width: 24%,
+)[
+  Si ottiene il generatore di tensione equivalente dello schema a destra:
+  $ E = R_(i 1) I_(01) + R_(i 2) I_(02) $
+  $ R_i = R_(i 1) + R_(i 2) $
+  Se serve la forma di generatore di corrente, si trasforma ancora una volta:
+  $ I_0 = E / R_i $
+]
 
 === Esempio svolto 6 — Due generatori reali di corrente in serie
 
-Nello schema a sinistra prendiamo $I_(01) = 2 "A"$, $R_(i 1) = 3 Omega$, $I_(02) = 1 "A"$, $R_(i 2) = 6 Omega$, entrambe le frecce verso l'alto.
+Nello schema della sezione 4.3 prendiamo $I_(01) = 2 "A"$, $R_(i 1) = 3 Omega$, $I_(02) = 1 "A"$, $R_(i 2) = 6 Omega$, entrambe le frecce verso l'alto.
 1. Trasformazioni (6 V e 6 V, concordi) ed equivalente di tensione e di corrente: $E = 3 dot 2 + 6 dot 1 = 12 "V"$, $R_i = 3 + 6 = 9 Omega$, $I_0 = 12 \/ 9 approx 1.33 "A"$.
 2. Con un carico di 3 ohm tra A e C: $I = 12 \/ (9 + 3) = 1 "A"$ e $V_(A C) = 3 dot 1 = 3 "V"$.
 
@@ -347,20 +382,21 @@ Conseguenza pratica per il calcolo delle correnti e delle tensioni del resto del
 
 == 6.1 E e J in serie
 
-#coppia-figure(
+#testo-figura(
   "../figures/01.2/prevalente-serie-ej.png",
-  [Generatore E in serie a un generatore J che alimentano R.],
-  "../figures/01.2/prevalente-parallelo-ej.png",
-  [Generatore E in parallelo a un generatore J che alimentano R.],
-)
-
-Nello schema a sinistra c'è una sola maglia: $J$ (freccia verso l'alto) spinge la corrente verso $E$, che a sua volta la porta al morsetto A; da A la corrente $I$ scende in $R$ e torna da B a $J$. Poiché c'è un solo percorso, la corrente è quella imposta dal generatore di corrente:
-$ I = J , quad V_(A B) = R J $
-La tensione $V_J$ ai capi di $J$ (morsetto superiore rispetto a B) si ricava con la legge di Kirchhoff alle tensioni lungo il ramo di sinistra: $V_(A B) = E + V_J$, quindi $V_J = R J - E$. $E$ non cambia la corrente, cambia solo la tensione ai capi di $J$.
+  [E in serie a J che alimentano R.],
+  img-width: 30%,
+)[
+  Nello schema a destra c'è una sola maglia: $J$ (freccia verso l'alto) spinge la corrente verso $E$, che a sua volta la porta al morsetto A; da A la corrente $I$ scende in $R$ e torna da B a $J$. Poiché c'è un solo percorso, la corrente è quella imposta dal generatore di corrente:
+  $ I = J , quad V_(A B) = R J $
+  La tensione ai capi di $J$ (morsetto superiore rispetto a B) si ricava con la legge di Kirchhoff alle tensioni lungo il ramo di sinistra:
+  $ V_(A B) = E + V_J quad arrow.r.double quad V_J = R J - E $
+  $E$ non cambia la corrente, cambia solo la tensione ai capi di $J$.
+]
 
 === Esempio svolto 8 — E e J in serie
 
-Nello schema a sinistra prendiamo $E = 10 "V"$ (barretta lunga in alto, polo positivo verso A), $J = 2 "A"$ e $R = 3 Omega$.
+Nello schema della sezione 6.1 prendiamo $E = 10 "V"$ (barretta lunga in alto, polo positivo verso A), $J = 2 "A"$ e $R = 3 Omega$.
 1. Corrente: $I = J = 2 "A"$. Tensione sul carico: $V_(A B) = R J = 3 dot 2 = 6 "V"$.
 2. Tensione su $J$: $V_J = V_(A B) - E = 6 - 10 = -4 "V"$.
 3. Potenze in convenzione dell'utilizzatore: $P_R = R J^2 = 3 dot 4 = 12 "W"$ (assorbita). In $E$ la corrente entra dal polo negativo, quindi la corrente entrante nel polo positivo è $-2 "A"$ e $P_E = 10 dot (-2) = -20 "W"$ (erogata). In $J$ la corrente entrante nel morsetto superiore è $-2 "A"$, quindi $P_J = V_J dot (-2) = (-4) dot (-2) = +8 "W"$: il generatore di corrente qui assorbe potenza.
@@ -368,13 +404,22 @@ Nello schema a sinistra prendiamo $E = 10 "V"$ (barretta lunga in alto, polo pos
 
 == 6.2 E e J in parallelo
 
-Nello schema a destra della figura precedente $E$ e $J$ sono collegati tra gli stessi nodi A e B, insieme al carico $R$. La tensione è quella imposta dal generatore di tensione e la corrente nel carico si ottiene con la legge di Kirchhoff alle correnti al nodo A:
-$ V_(A B) = E , quad I = V_(A B) / R = E / R , quad I_E + J = I quad arrow.r.double quad I_E = E / R - J $
+#testo-figura(
+  "../figures/01.2/prevalente-parallelo-ej.png",
+  [E in parallelo a J che alimentano R.],
+  img-width: 44%,
+)[
+  Nello schema a destra $E$ e $J$ sono collegati tra gli stessi nodi A e B, insieme al carico $R$. La tensione è quella imposta dal generatore di tensione:
+  $ V_(A B) = E , quad I = E / R $
+  La corrente del generatore di tensione si ottiene con la legge di Kirchhoff alle correnti al nodo A:
+  $ I_E + J = I quad arrow.r.double quad I_E = E / R - J $
+]
+
 $J$ non cambia la tensione, cambia solo la corrente che deve fornire il generatore di tensione.
 
 === Esempio svolto 9 — E e J in parallelo
 
-Nello schema a destra prendiamo $E = 12 "V"$, $J = 2 "A"$ e $R = 4 Omega$.
+Nello schema della sezione 6.2 prendiamo $E = 12 "V"$, $J = 2 "A"$ e $R = 4 Omega$.
 1. Tensione: $V_(A B) = E = 12 "V"$. Corrente nel carico: $I = 12 \/ 4 = 3 "A"$.
 2. Corrente del generatore di tensione: $I_E = I - J = 3 - 2 = 1 "A"$.
 3. Potenze in convenzione dell'utilizzatore: $P_R = 12 dot 3 = 36 "W"$; $P_E = 12 dot (-1) = -12 "W"$; $P_J = 12 dot (-2) = -24 "W"$. Bilancio: $36 - 12 - 24 = 0 "W"$.

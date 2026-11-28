@@ -70,4 +70,18 @@
 
 ## 6. Template Fisso — Prompt Audio NotebookLM
 
-Impostazioni fisse su NotebookLM: carica la dispensa PDF del sottoblocco + i PDF ufficiali `teoria-XX` + `Sofia Gregorio Blocco 0X` + `Docsity Blocco 0X` (`solo monofase`), poi seleziona **Studio → Audio Overview → Customize → Deep Dive → Italiano**. Il modello pronto (`<= 1000` caratteri) vive in [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md); per ogni sottoblocco salviamo il pack NotebookLM in `03) Dispense/packs/<01.1> - <Titolo>.md`. Per **TheaStudy (`thea.study`)** carichi direttamente il solo PDF della dispensa.
+Impostazioni fisse su NotebookLM: carica la dispensa PDF del sottoblocco + i PDF ufficiali `teoria-XX` + `Sofia Gregorio Blocco 0X` + `Docsity Blocco 0X` (`solo monofase`), poi seleziona **Studio → Audio Overview → Customize → Deep Dive → Italiano**. Il modello pronto, in versione strutturata (fino a `5000` caratteri, il massimo del box misurato in app il 28 novembre 2026) con persona, struttura in 4 parti e regole di pronuncia delle formule, e in versione corta sotto i `500` caratteri come riserva, vive in [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md); per ogni sottoblocco salviamo il pack NotebookLM in `03) Dispense/packs/<01.1> - <Titolo>.md`. Per **TheaStudy (`thea.study`)** carichi direttamente il solo PDF della dispensa.
+
+---
+
+## 7. Decisioni sulle Dispense
+
+Ogni problema o miglioria trovati nella review di una dispensa vengono proposti in chat con pro e contro; qui si registra la scelta, così nessun agente li ripropone.
+
+| Data | Dispensa | Proposta | Scelta | Motivo |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-11-28` | tutte | Layout delle figure scelto in base alle proporzioni misurate; `#coppia-figure` solo con proporzioni simili | Accettata | Evitare mezze pagine bianche accanto agli schemi verticali |
+| `2026-11-28` | tutte | Prompt audio delle Schede Operative fino a `1500` caratteri con le regole di pronuncia delle formule | Accettata | Recuperare le regole di lettura della matematica tolte per stare sotto i `1000` caratteri |
+| `2026-11-28` | tutte | Limite del prompt audio portato a `5000` caratteri con struttura completa (persona, 4 parti, formule tipiche a voce) | Accettata | Il box di NotebookLM accetta `5000` caratteri, misurato dallo studente in app |
+| `2026-11-28` | tutte | Restare intorno ai `3000–4000` caratteri invece di usare tutto il box | Rifiutata | Scelta dello studente: non riproporre |
+| `2026-11-28` | tutte | Far ripetere agli host la regola chiave alla fine di ogni parte | Rifiutata | Scelta dello studente: non riproporre |

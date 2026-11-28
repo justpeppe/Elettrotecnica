@@ -229,8 +229,8 @@ def _check_human_italian(rel: str, text: str, errors: list[str]) -> None:
 def _check_pack_prompt_length(rel: str, text: str, errors: list[str]) -> None:
     for m in re.finditer(r"```text\s*\n(.*?)\n```", text, re.DOTALL):
         prompt_len = len(m.group(1).strip())
-        if prompt_len > 1050:
-            errors.append(f"{rel}: prompt NotebookLM lungo {prompt_len} caratteri (> 1050 caratteri max)")
+        if prompt_len > 5000:
+            errors.append(f"{rel}: prompt NotebookLM lungo {prompt_len} caratteri (> 5000 caratteri max)")
 
 
 def validate_file(

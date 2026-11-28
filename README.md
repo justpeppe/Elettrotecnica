@@ -7,19 +7,18 @@
 
 | Percorso | Contenuto |
 |---|---|
-| [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) | Come lavoriamo (ciclo 4 passi, routine lun–ven, metodo scritto, metriche M1–M4) |
-| [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) | Calendario delle 15 unità sui 30 PDF ufficiali + prove d'esame consigliate |
-| [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) | Registro personale errori `C`/`A` e tabella simulazioni cronometrate (`90 min`) |
+| [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) | Come lavoriamo (ciclo 4 passi, routine lun–ven, metodo scritto e 4 controlli semplici) |
+| [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) | Calendario dei 15 argomenti (`01..15`) sui 30 PDF ufficiali + prove d'esame consigliate |
+| [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) | Registro personale errori (`Concetto` vs `Calcolo`) e tabella simulazioni cronometrate (`90 min`) |
 | [`01) Materiale/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/) | Fonti ufficiali: `Teoria/` (`teoria-01..30`), `Appunti/` (`Sofia Gregorio`, `Docsity`, `Impianti`), `Riferimenti/` ([`errata-compiti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1)), `Soluzioni/` (44 prove 2021–2026) |
 | [`02) Tools/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Tools/) | Script Python per verifica circuiti, ritagli 300 DPI, ricerca PDF e controlli automatici (usare `python3 -B`) |
-| [`03) Dispense/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/) | PDF pronti per tablet ([`Mappa argomenti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Mappa%20argomenti.pdf#page=1), [`Formulario monofase.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Formulario%20monofase.pdf#page=1), dispense), sorgenti in [`Typst/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/), figure e pacchetti NotebookLM/quiz in `packs/` |
-| [`04) Esercizi svolti/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/) | Esercizi risolti verificati (sottocartelle create on-demand per modulo) |
+| [`03) Dispense/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/) | Dispense PDF per tablet (`01..15`), pacchetti NotebookLM/quiz in `packs/` (con [`audio-prompt-template.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/packs/audio-prompt-template.md)), sorgenti Typst in [`Typst/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/) |
+| [`04) Esercizi svolti/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/) | Esercizi risolti verificati (sottocartelle create man mano che svolgi gli esercizi) |
 
 ## Avvio Rapido
 
 ```bash
 python3 -B "02) Tools/check_env.py"
 python3 -B "02) Tools/check_links.py"
-typst compile --root "03) Dispense" "03) Dispense/Typst/Mappa argomenti.typ" "03) Dispense/Mappa argomenti.pdf"
 python3 -B -m unittest discover -s "02) Tools" -p "test_*.py" -v
 ```

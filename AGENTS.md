@@ -9,6 +9,7 @@
 - **`zero-skips`**: Esplicita ogni passaggio algebrico, convenzione (utilizzatore/generatore), fasori/Laplace e unità di misura; confronta altri appelli solo su richiesta.
 - **`verify-math`**: Verifica numericamente/simbolicamente ogni circuito con `02) Tools/solve_circuit.py` (`checks.passed == true`) o con `python3 -B -c` SymPy/NumPy sugli argomenti fuori solver (magnetismo, Fourier, Laplace generico, linee `teoria-28..30`) prima di consegnare soluzioni o voti `/30`.
 - **`persist`**: Salva sempre nei file del repository ([`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md), [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md), [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md)) ogni decisione operativa, avanzamento e prompt riutilizzabile, così nessuna decisione resti confinata alla singola chat.
+- **`human-italian`**: Nei file destinati allo studente (`README.md`, `metodo-di-studio.md`, `piano-di-studi.md`, `lacune.md`, `03) Dispense/Typst/*.typ`, `03) Dispense/packs/*.md`) usa solo italiano naturale accessibile e una sola numerazione `01..15` (niente sigle interne `U01`, `M1..M4`, `W00` o gergo accademico inglese; le parole-chiave dell'agente restano esclusivamente in `AGENTS.md` e `.agents/`).
 
 ## Percorsi
 - `01) Materiale/` — Fonti (`Teoria/` `teoria-01..30`, `Appunti/`, `Riferimenti/` con `RELAZIONI.md` e `errata-compiti.pdf`, `Soluzioni/`).

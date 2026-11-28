@@ -210,6 +210,22 @@ def _resolve_dispense_root(typ_path: str) -> str:
     return os.path.dirname(typ_dir) if os.path.basename(typ_dir) == "Typst" else typ_dir
 
 
+AI_JARGON_RE = re.compile(
+    r"\b(?:U\d{2}|D\d{2}|W\d{2}|M[1-4])\b|"
+    r"(?i:\b(?:KLM-GOMS|Core\s*80%|Backward\s+fading|Pre-training|Interleaving|Idea\s+Units?|Successive\s+Relearning|Effortful\s+retrieval)\b)"
+)
+STUDENT_MD_NAMES = {"readme.md", "metodo-di-studio.md", "piano-di-studi.md", "lacune.md"}
+
+
+def _check_human_italian(rel: str, text: str, errors: list[str]) -> None:
+    for idx, line in enumerate(text.splitlines(), 1):
+        cleaned = re.sub(r"\$[^$\n]*\$", "", line)
+        cleaned = re.sub(r"file://[^\s)\"]+", "", cleaned)
+        m = AI_JARGON_RE.search(cleaned)
+        if m:
+            errors.append(f"{rel}:{idx} Sigla/gergo AI vietato nei file per lo studente ({m.group(0)}): usare italiano naturale 01..15")
+
+
 def validate_file(
     file_path: str,
     repo_root: str,
@@ -224,6 +240,9 @@ def validate_file(
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
             lines = f_obj.readlines()
         in_raw_svg = False
+        parts_low = [p.lower() for p in pathlib.Path(os.path.abspath(file_path)).parts]
+        if os.path.basename(low) in STUDENT_MD_NAMES or ("03) dispense" in parts_low and "packs" in parts_low):
+            _check_human_italian(rel, "".join(lines), errors)
         for i, line in enumerate(lines):
             if re.match(r"^\s*```(svg|xml)\b", line, re.IGNORECASE):
                 in_raw_svg = True
@@ -337,6 +356,7 @@ def validate_file(
             for i, line in enumerate(prose_only.splitlines()):
                 if re.search(r"(?<![A-Za-z0-9\\])\*([^*\n]+?)\*(?![A-Za-z0-9])", line):
                     errors.append(f"{rel}:{i+1} Grassetto *...* vietato nel corpo delle dispense (stile tablet Blu Reale)")
+            _check_human_italian(rel, prose_only, errors)
 
     elif low.endswith(".html"):
         stats["html"] += 1

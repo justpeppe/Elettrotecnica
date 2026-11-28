@@ -1,21 +1,21 @@
 # Registro Lacune & Simulazioni — `[1945]` Elettrotecnica
 
 > Ogni volta che sbagli un esercizio o una domanda orale, aggiungi **1 sola riga** qui sotto.
-> **Etichetta M4:** `C` = errore di **Concetto / Convenzione** (torna `10 min` agli esempi svolti) · `A` = errore **Algebrico / Distrazione** (schema acquisito, basta verifica).
-> **Chiusura M3:** una lacuna si marca `Chiusa` solo dopo **2–3 richiami/esercizi riusciti in settimane diverse** senza guardare la dispensa.
+> **Tipo errore:** `Concetto` (hai sbagliato verso, ipotesi o formula → torna `10 min` agli esempi svolti) · `Calcolo` (metodo giusto, errore di segno o conto → basta verifica).
+> **Stato:** una lacuna si marca `Chiusa` solo dopo **2–3 richiami/esercizi riusciti in settimane diverse** senza guardare la dispensa.
 
 ---
 
-## 1. Errori Ricorrenti (`C` vs `A`)
+## 1. Errori Ricorrenti (`Concetto` vs `Calcolo`)
 
-| Data | Unità | Tag (`C`/`A`) | Errore fatto | Regola per non ripeterlo | Fonte | Stato M3 |
-|---|---|:---:|---|---|---|---|
-| *(esempio)* | `U04` | `C` | Inserita $R$ in serie a generatore ideale $J$ in Millman | Un resistore in serie a $J$ non entra né al numeratore né al denominatore | [`teoria-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-generatori-indipendenti.pdf#page=16) | `Esempio` |
+| Data | Argomento | Tipo errore | Errore fatto | Regola per non ripeterlo | Fonte | Stato |
+|---|---|---|---|---|---|---|
+| *(esempio)* | `04` | `Concetto` | Inserita $R$ in serie a generatore ideale $J$ in Millman | Un resistore in serie a $J$ non entra né al numeratore né al denominatore | [`teoria-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-generatori-indipendenti.pdf#page=16) | `Esempio` |
 
 ---
 
 ## 2. Simulazioni Cronometrate (`90 min`, Scritto `0–27/30`, soglia `>= 15/30`)
 
-| Data | Appello | Es. 1 (`/9`) | Es. 2 (`/9`) | Es. 3 (`/9`) | Totale (`/27`) | Tempo | Errori `C` / `A` |
+| Data | Appello | Es. 1 (`/9`) | Es. 2 (`/9`) | Es. 3 (`/9`) | Totale (`/27`) | Tempo | Errori Concetto / Calcolo |
 |---|---|---:|---:|---:|---:|---|---|
 | *(da compilare)* | — | — | — | — | — | — | — |

@@ -27,8 +27,9 @@ Nelle dispense dentro `03) Dispense/Typst/` usa solo:
 *Done when*: esempi verificati numericamente e tutte le figure ispezionate come PNG puliti.
 
 ### 3. Stesura in Typst (`03) Dispense/Typst/` & Granularità)
-- **Dispense (`03) Dispense/Typst/<codice> - <Argomento>.typ`)**: flusso naturale di **`2–14` pagine A4**, zero grassetti nel corpo (per evidenziare sul tablet), più `#analogia-box(...)` sui nodi concettuali, spiegazioni granulari passo-passo (`1. Spiegazione semplice` -> `formula centrata`), 1–2 esempi svolti completi, zero meta-gergo AI.
-- **Mappe e Formulario (`Mappa argomenti.typ`, `Formulario monofase.typ`)**: usano rispettivamente `dispensa-doc` e `formulario-doc`.
+- **Dispense (`03) Dispense/Typst/<01..15> - <Argomento>.typ`)**: flusso naturale di **`2–14` pagine A4**, zero grassetti nel corpo (per evidenziare sul tablet), più `#analogia-box(...)` sui nodi concettuali, spiegazioni granulari passo-passo (`1. Spiegazione semplice` -> `formula centrata`), 1–2 esempi svolti completi, zero sigle o gergo AI (rispetta `human-italian`).
+- **Pack argomento (`03) Dispense/packs/<01..15> - <Argomento>.md`)**: genera insieme alla dispensa anche il file pack usando [`audio-prompt-template.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/packs/audio-prompt-template.md) (~1000 caratteri) + `6–8` domande e flashcard per TheaStudy (`Domanda 1..`, `Flashcard 1..`).
+- **Formulario (`Formulario monofase.typ`, se presente)**: usa `formulario-doc`.
 - Cita sempre con `#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/...#page=N")[...]` (`%28`/`%29` e `%20` codificati) e immagini con `../figures/...`.
 *Done when*: file `.typ` salvato in `03) Dispense/Typst/` con copertura 100% di `coverage.json`.
 

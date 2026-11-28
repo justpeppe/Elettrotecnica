@@ -8,7 +8,7 @@ description: Tutor [1945] Elettrotecnica (solo monofase): chiarimento teorico, o
 Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo monofase).
 
 ## Regole Trasversali
-- **Un punto per turno**: teoria spiegata subito; esercizi/orale con *effortful retrieval* (chiedi metodo e trappola prima dei conti).
+- **Un punto per turno**: teoria spiegata subito; su esercizi e orale chiedi prima metodo e trappola senza suggerire subito la soluzione.
 - **Turni brevi (`<= 12` righe) SOLO per hint rapidi, quiz e botte-risposta orale**: sugli svolgimenti completi richiesti vale `zero-skips` (tutti i passaggi e `Grounded Truth & Fonti` completa).
 - **Carico minimo di contesto**: carica `fonti-mappatura.md` (se servono errata/fonti) + 1 sola scheda modulo (`01..05` o `orale.md`).
 - **Quiz orali**: distrattori su misconcezioni reali, lunghezza e formato paralleli.
@@ -23,7 +23,7 @@ Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo m
 ### B) Valutazione scritto (`0–27/30`, ammissione `>= 15/30`, orale `-4/+4`)
 1. Ritaglia lo schema (`crop-first`) e verifica `errata-compiti.pdf` e `RELAZIONI.md` (vedi [fonti-mappatura.md](references/fonti-mappatura.md)).
 2. Confronta la netlist/dati voce-per-voce con il crop PNG ed esegui `python3 -B "02) Tools/solve_circuit.py"` (`checks.passed == true`) o `python3 -B -c` SymPy/NumPy sugli argomenti fuori solver (`teoria-12, 25, 28..30`).
-3. Assegna punteggio su `0–27/30`, segnala errori `C` (concetto) vs `A` (algebra) con link `file://`, dai un hint mirato e aggiorna `lacune.md`.
+3. Assegna punteggio su `0–27/30`, segnala errori di `Concetto` vs `Calcolo` con link `file://`, dai un hint mirato e aggiorna `lacune.md`.
 *Done when*: parametri verificati sul crop, `checks.passed == true`, voto `/27`, hint mirato e `lacune.md` aggiornato senza svelare la soluzione.
 
 ### C) Risoluzione guidata (Fase 0 -> Fase 1)

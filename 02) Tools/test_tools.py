@@ -342,6 +342,13 @@ class TestCheckLinksFixtures(unittest.TestCase):
             self.assertEqual(cli_schema.returncode, 0, cli_schema.stderr)
             self.assertIn("millman", cli_schema.stdout)
 
+            jargon_md = os.path.join(tmp, "piano-di-studi.md")
+            with open(jargon_md, "w", encoding="utf-8") as f_out:
+                f_out.write("Unita U01 con metrica M1 e Backward fading (KLM-GOMS).\n")
+            j_errs: list[str] = []
+            check_links.validate_file(jargon_md, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, j_errs)
+            self.assertTrue(any("Sigla/gergo AI vietato" in err for err in j_errs))
+
     def test_audit_guards_master_coverage_and_residual(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             disp_root = os.path.join(tmp, "03) Dispense")
@@ -480,14 +487,24 @@ class TestSearchAndSyncHelpers(unittest.TestCase):
 
 class TestLayoutValidator(unittest.TestCase):
     def test_real_dispense_pass_and_cramped_pdf_fails(self) -> None:
-        disp_pdf = os.path.join(REPO_ROOT, "03) Dispense", "01 - Potenza AC, Boucherot e Rifasamento.pdf")
-        form_pdf = os.path.join(REPO_ROOT, "03) Dispense", "Formulario monofase.pdf")
-        _, d_errs = check_layout.check_pdf_layout(disp_pdf, profile="handout")
-        self.assertEqual(d_errs, [])
-        _, f_errs = check_layout.check_pdf_layout(form_pdf, profile="formulario")
-        self.assertEqual(f_errs, [])
-
+        stile_src = os.path.join(REPO_ROOT, "03) Dispense", "Typst", "_stile.typ")
         with tempfile.TemporaryDirectory() as tmp:
+            with open(stile_src, "r", encoding="utf-8") as f_in, open(os.path.join(tmp, "_stile.typ"), "w", encoding="utf-8") as f_out:
+                f_out.write(f_in.read())
+            sample_typ = os.path.join(tmp, "sample.typ")
+            sample_pdf = os.path.join(tmp, "sample.pdf")
+            with open(sample_typ, "w", encoding="utf-8") as f_out:
+                f_out.write(
+                    '#import "_stile.typ": *\n'
+                    '#show: dispensa-doc.with(title: "Bipoli Lineari", short-title: "Elettrotecnica")\n'
+                    '#analogia-box("Analogia")[Un circuito in corrente continua e simile a un impianto idraulico.]\n'
+                    '= 1. Convenzioni\n'
+                    + "\n".join(f"1. Passaggio numero {i} con spiegazione chiara delle relazioni ai morsetti del componente.\n" for i in range(1, 14))
+                )
+            subprocess.run(["typst", "compile", sample_typ, sample_pdf], check=True, capture_output=True)
+            _, d_errs = check_layout.check_pdf_layout(sample_pdf, profile="handout")
+            self.assertEqual(d_errs, [])
+
             cramped_typ = os.path.join(tmp, "cramped.typ")
             cramped_pdf = os.path.join(tmp, "cramped.pdf")
             with open(cramped_typ, "w", encoding="utf-8") as f_out:

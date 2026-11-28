@@ -130,6 +130,11 @@ def render_page(
         target_path = output_path or f"{out_prefix}_crop.png"
         os.makedirs(os.path.dirname(os.path.abspath(target_path)), exist_ok=True)
         cropped.save(target_path)
+        gray_crop = np.array(cropped.convert("L"))
+        white_frac = float(np.mean(gray_crop >= 250)) if gray_crop.size else 1.0
+        if white_frac > 0.995:
+            cw, ch = cropped.size
+            print(f"WARN: crop quasi vuoto ({white_frac * 100:.1f}% bianco, {cw}x{ch}) -> {target_path}", file=sys.stderr)
         return target_path
 
     if output_path and output_path != expected_png:

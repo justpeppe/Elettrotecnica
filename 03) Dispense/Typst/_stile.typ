@@ -1,21 +1,20 @@
-// Single source of truth per 03) Dispense/ — Stile Unico Clean Blu Reale (#0038a8)
-// Dispense e mappe: @preview/non-boring-notes:0.3.1 | Formulario: @preview/cram-snap:0.2.2
+// Single source of truth per 03) Dispense/ — Stile Unico Clean Blu Reale (#0038a8) stile Fisica II
+// Dispense e mappe: layout classico LaTeX 12pt | Formulario: @preview/cram-snap:0.2.2
 
-#import "@preview/non-boring-notes:0.3.1": *
 #import "@preview/cram-snap:0.2.2": cram-snap, theader
 #import "@preview/showybox:2.0.4": showybox
 
 #let blu-reale = rgb("#0038a8")
 #let navy = blu-reale
-#let ink = rgb("#1e293b")
+#let ink = rgb("#111827")
 #let muted = rgb("#475569")
 #let row-alt = rgb("#f8fafc")
 #let warn-accent = rgb("#991b1b")
 #let err-accent = rgb("#991b1b")
 
-#let hrule-top = table.hline(stroke: 1.1pt + blu-reale)
-#let hrule-mid = table.hline(stroke: 0.55pt + blu-reale)
-#let hrule-bot = table.hline(stroke: 1.1pt + blu-reale)
+#let hrule-top = table.hline(stroke: 1.0pt + blu-reale)
+#let hrule-mid = table.hline(stroke: 0.5pt + blu-reale)
+#let hrule-bot = table.hline(stroke: 1.0pt + blu-reale)
 
 #let analogia-box(title, body) = showybox(
   breakable: false,
@@ -29,12 +28,12 @@
     title-color: blu-reale,
     border-color: blu-reale,
     body-color: white,
-    thickness: 0.9pt,
-    radius: 4pt,
+    thickness: 1.0pt,
+    radius: 5.5pt,
     inset: (x: 10pt, y: 8pt),
   ),
-  above: 0.85em,
-  below: 0.85em,
+  above: 1.0em,
+  below: 1.0em,
 )[#body]
 
 #let attenzione-box(title, body) = showybox(
@@ -49,45 +48,60 @@
     title-color: warn-accent,
     border-color: warn-accent,
     body-color: white,
-    thickness: 0.9pt,
-    radius: 4pt,
+    thickness: 1.0pt,
+    radius: 5.5pt,
     inset: (x: 10pt, y: 8pt),
   ),
-  above: 0.85em,
-  below: 0.85em,
+  above: 1.0em,
+  below: 1.0em,
 )[#body]
 
-// Neutralizza eventuali alias ereditati da non-boring-notes mantenendo la palette pulita
-#let note(name: "Nota", body) = analogia-box(name, body)
-#let attention(name: "Attenzione", body) = attenzione-box(name, body)
-#let important(name: "Regola d'Oro", body) = attenzione-box(name, body)
-
 #let dispensa-doc(title: "", short-title: none, subtitle: none, body) = {
-  set page(margin: (x: 2.2cm, top: 2.35cm, bottom: 2.2cm), header-ascent: 18%)
-
-  show: template.with(
-    title: title,
-    short_title: short-title,
-    subtitle: subtitle,
-    paper_size: "a4",
-    text_lang: "it",
-    toc: false,
-    show_prefix: false,
-    show_numbering: false,
-    fancy_header: true,
-    accent: "#0038a8",
-    paragraph_indent: 0pt,
-    justify: false,
-    updated_date: false,
-    text_font: ("Libertinus Serif", "Georgia"),
-    math_font: "New Computer Modern Math",
-    code_font: ("Menlo", "DejaVu Sans Mono"),
+  set page(
+    paper: "a4",
+    margin: (x: 2.5cm, top: 2.5cm, bottom: 2.5cm),
+    header: none,
+    footer: align(center, context text(size: 10.5pt, fill: ink)[#counter(page).display("1")]),
   )
 
-  show heading.where(level: 1): set heading(numbering: none)
-  set par(leading: 0.98em, spacing: 1.15em, justify: false)
-  set list(tight: false, spacing: 1.05em, indent: 10pt, body-indent: 6pt)
-  set enum(tight: false, spacing: 1.05em, indent: 10pt, body-indent: 6pt)
+  set text(
+    font: ("New Computer Modern", "Libertinus Serif", "Georgia"),
+    size: 12pt,
+    fill: ink,
+    lang: "it",
+  )
+  show math.equation: set text(font: "New Computer Modern Math")
+  set par(leading: 0.82em, spacing: 1.08em, justify: false)
+  set list(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 6pt)
+  set enum(tight: false, spacing: 0.9em, indent: 10pt, body-indent: 6pt)
+
+  set heading(numbering: none)
+  show heading.where(level: 1): it => block(
+    above: 1.25em,
+    below: 0.6em,
+    text(size: 14.5pt, weight: "bold", fill: ink, it),
+  )
+  show heading.where(level: 2): it => block(
+    above: 1.2em,
+    below: 0.55em,
+    text(size: 12.5pt, weight: "bold", fill: blu-reale, it),
+  )
+
+  if title != "" {
+    v(0.4em)
+    align(center)[
+      #if short-title != none [
+        #text(size: 16pt, weight: "bold", fill: ink)[#short-title] \
+        #v(0.25em)
+      ]
+      #text(size: 15.5pt, fill: ink)[#title]
+      #if subtitle != none [
+        \ #v(0.55em)
+        #text(size: 11.5pt, fill: muted)[#subtitle]
+      ]
+    ]
+    v(1.3em)
+  }
 
   set table(
     inset: (x: 6pt, y: 5.5pt),
@@ -95,7 +109,7 @@
     align: left + horizon,
     fill: (_, y) => if y > 0 and calc.odd(y) { row-alt } else { white },
   )
-  show table.cell.where(y: 0): set text(font: "Avenir Next", weight: "bold", size: 9pt, fill: blu-reale)
+  show table.cell.where(y: 0): set text(weight: "bold", size: 10.5pt, fill: blu-reale)
   show table: set block(above: 0.9em, below: 1.1em)
 
   show figure.where(kind: image): it => block(
@@ -104,7 +118,7 @@
     align(center)[
       #it.body
       #v(0.35em)
-      #text(size: 8.5pt, style: "italic", fill: muted)[#it.caption]
+      #text(size: 9.5pt, style: "italic", fill: muted)[#it.caption]
     ],
   )
 

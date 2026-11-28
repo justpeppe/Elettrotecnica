@@ -255,6 +255,9 @@ def solve_mna(circuit: dict[str, Any], omega: float | None = None) -> dict[str, 
             raise ValueError(f"Elemento non supportato: {etype}")
 
     sol = np.linalg.solve(A, b)
+    max_residual = float(np.max(np.abs(A @ sol - b))) if A.size else 0.0
+    if max_residual >= 1e-6:
+        raise ValueError(f"Residuo MNA troppo alto: {max_residual:.3e}")
     node_voltages = {n: sol[node_idx[n]] for n in nodes}
     branch_currents = {aux_name: sol[n_nodes + k] for k, aux_name in enumerate(aux_vars)}
 
@@ -263,6 +266,7 @@ def solve_mna(circuit: dict[str, Any], omega: float | None = None) -> dict[str, 
         "omega": omega,
         "node_voltages": {n: format_phasor(v, is_ac) for n, v in node_voltages.items()},
         "branch_currents": {k: format_phasor(v, is_ac) for k, v in branch_currents.items()},
+        "checks": {"max_residual": max_residual, "passed": max_residual < 1e-6},
         "_raw_voltages": node_voltages,
         "_raw_currents": branch_currents,
     }

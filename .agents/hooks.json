@@ -2,11 +2,11 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "write_file|edit_file",
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02) Tools/check_links.py\" --hook",
+            "command": "python3 -B \"/Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02) Tools/check_links.py\" --hook",
             "timeout": 10
           }
         ]

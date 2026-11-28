@@ -6,6 +6,7 @@ import json
 import math
 import os
 import sys
+sys.dont_write_bytecode = True
 from typing import Any
 
 # Ensure sibling domain modules are importable regardless of CWD.
@@ -13,6 +14,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from circuit_mna import solve_millman, solve_mna, solve_thevenin_norton
 from circuit_transients import solve_rifasamento, solve_transient
+
+SCHEMAS = {
+    "dc / ac": {
+        "omega": "100.0 (solo ac)",
+        "elements": [
+            {"type": "V|I|R|L|C|Z", "name": "E1", "n1": "a", "n2": "0", "value": "10.0 | {'mag': 10, 'phase_deg': 0} | '3+4j'"},
+            {"type": "VCVS|VCCS", "name": "G1", "n1": "0", "n2": "b", "nc1": "a", "nc2": "0", "gain": 0.5},
+            {"type": "CCVS|CCCS", "name": "H1", "n1": "out", "n2": "0", "ctrl": "R1", "gain": 2.0},
+            {"type": "MUTUAL|XFMR", "name": "K1", "p1": "p", "p2": "0", "s1": "s", "s2": "0", "L1": 0.04, "L2": 0.09, "M": 0.03, "n": 2.0},
+        ],
+    },
+    "thevenin / norton": "Stesso JSON di dc/ac + flag CLI --node-a A --node-b 0 [--omega ...]",
+    "millman": {"mode": "dc|ac", "branches": [{"E": 24.0, "R": 4.0}, {"I": 3.0}, {"R": 12.0}]},
+    "rifasamento": {"V_eff": 230.0, "freq": 50.0, "target_cosphi": 0.95, "loads": [{"P": 2000.0, "cosphi": 0.75}]},
+    "transient": {"type": "RC|RL|RLC_series|RLC_parallel", "R": 10.0, "L": 0.1, "C": 1e-4, "V_s": 12.0, "v_c0": 0.0, "i_l0": 0.0, "times": [0.0, 0.01]},
+}
 
 
 def _load_spec(file_path: str | None, json_str: str | None) -> dict[str, Any]:
@@ -41,9 +58,14 @@ def _resolve_omega(args: argparse.Namespace) -> float | None:
 
 
 def main() -> None:
+    if "--schema" in sys.argv[1:]:
+        print(json.dumps(SCHEMAS, indent=2, ensure_ascii=False))
+        return
+
     parser = argparse.ArgumentParser(
         description="Verifica deterministica circuiti Elettrotecnica (DC/AC MNA, Thevenin/Norton, Millman, rifasamento, transitori)."
     )
+    parser.add_argument("--schema", action="store_true", help="Mostra esempi minimi JSON per tutte le modalita")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     for name, help_text in (

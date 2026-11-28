@@ -48,6 +48,8 @@ class TestCircuitSolverBenchmarks(unittest.TestCase):
             ]
         }
         res = circuit_mna.solve_mna(circuit, omega=0.0)
+        self.assertTrue(res["checks"]["passed"])
+        self.assertLess(res["checks"]["max_residual"], TOL)
         self.assertAlmostEqual(res["node_voltages"]["a"], 6.0, delta=TOL)
         self.assertAlmostEqual(res["node_voltages"]["out"], 12.0, delta=TOL)
         self.assertAlmostEqual(res["branch_currents"]["E1"], -3.0, delta=TOL)
@@ -307,7 +309,7 @@ class TestCheckLinksFixtures(unittest.TestCase):
 
     def test_no_typst_overrides_outside_stile(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            disp_dir = os.path.join(tmp, "03) Dispense")
+            disp_dir = os.path.join(tmp, "03) Dispense", "Typst")
             os.makedirs(disp_dir)
             stile = os.path.join(disp_dir, "_stile.typ")
             with open(stile, "w", encoding="utf-8") as f_out:
@@ -325,14 +327,69 @@ class TestCheckLinksFixtures(unittest.TestCase):
             self.assertTrue(any("Box #note/#important/#attention vietato" in err for err in b_errs))
             self.assertTrue(any("Grassetto *...* vietato" in err for err in b_errs))
 
-            packs_dir = os.path.join(disp_dir, "packs", "W00")
-            os.makedirs(packs_dir)
-            bad_tts = os.path.join(packs_dir, "notebooklm-tts.md")
-            with open(bad_tts, "w", encoding="utf-8") as f_out:
-                f_out.write("Formula $V = R I$ e \\frac{1}{2}\n")
-            t_errs: list[str] = []
-            check_links.validate_file(bad_tts, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, t_errs)
-            self.assertEqual(len(t_errs), 2)
+            space_md = os.path.join(disp_dir, "space.md")
+            with open(space_md, "w", encoding="utf-8") as f_out:
+                f_out.write("[bad](file://" + tmp + "/with space.pdf#page=1)\n")
+            s_space_errs: list[str] = []
+            check_links.validate_file(space_md, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, s_space_errs)
+            self.assertTrue(any("Spazio non codificato" in err for err in s_space_errs))
+
+            cli_schema = subprocess.run(
+                [sys.executable, "-B", os.path.join(TOOLS_DIR, "solve_circuit.py"), "--schema"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(cli_schema.returncode, 0, cli_schema.stderr)
+            self.assertIn("millman", cli_schema.stdout)
+
+    def test_audit_guards_master_coverage_and_residual(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            disp_root = os.path.join(tmp, "03) Dispense")
+            typ_dir = os.path.join(disp_root, "Typst")
+            os.makedirs(typ_dir)
+            mat_dir = os.path.join(tmp, "01) Materiale", "Teoria")
+            os.makedirs(mat_dir)
+            _make_blank_pdf(os.path.join(mat_dir, "teoria-01-bipoli.pdf"), 4)
+            _make_blank_pdf(os.path.join(mat_dir, "Trifase_Cap-01.pdf"), 2)
+            with open(os.path.join(typ_dir, "coverage.json"), "w", encoding="utf-8") as cf:
+                json.dump(
+                    {"dispense": {"02a - Test.typ": {"required_teoria": ["teoria-01"], "min_figures": 1}}},
+                    cf,
+                )
+
+            master_typ = os.path.join(typ_dir, "Mappa argomenti.typ")
+            with open(master_typ, "w", encoding="utf-8") as f_out:
+                f_out.write("#link(\"file://" + tmp + "/01%29%20Materiale/Teoria/teoria-01-bipoli.pdf#page=1\")[t1]\n")
+            _make_blank_pdf(os.path.join(disp_root, "Mappa argomenti.pdf"), 2)
+            m_errs: list[str] = []
+            check_links.validate_master(master_typ, tmp, {"01) materiale/teoria/teoria-01-bipoli.pdf": 4}, {"links": 0, "pdf_citations": 0, "html": 0}, m_errs)
+            self.assertEqual(m_errs, [])
+
+            bad_typ = os.path.join(typ_dir, "02a - Test.typ")
+            with open(bad_typ, "w", encoding="utf-8") as f_out:
+                f_out.write(
+                    '#pagebreak()\n'
+                    '#strong[Bold]\n'
+                    '#text(\n  size: 8pt,\n)[small]\n'
+                    '#link("file://' + tmp + '/01%29%20Materiale/Teoria/Trifase_Cap-01.pdf#page=1")[tri]\n'
+                    '$\n 2 * 3 = 6\n$\n'
+                )
+            _make_blank_pdf(os.path.join(disp_root, "02a - Test.pdf"), 2)
+            d_errs: list[str] = []
+            check_links.validate_dispensa(
+                bad_typ,
+                tmp,
+                {"01) materiale/teoria/teoria-01-bipoli.pdf": 4, "01) materiale/teoria/trifase_cap-01.pdf": 2},
+                {"links": 0, "pdf_citations": 0, "html": 0},
+                d_errs,
+            )
+            self.assertTrue(any("#pagebreak()" in err for err in d_errs))
+            self.assertTrue(any("#strong" in err for err in d_errs))
+            self.assertTrue(any("Override tipografico" in err for err in d_errs))
+            self.assertTrue(any("Riferimento Trifase" in err for err in d_errs))
+            self.assertTrue(any("manca link a teoria-01" in err for err in d_errs))
+            self.assertTrue(any("immagini (< 1" in err for err in d_errs))
+            self.assertFalse(any("Grassetto *...* vietato" in err for err in d_errs))
 
     def test_hook_empty_payload_missing_index_and_broken_link(self) -> None:
         script = os.path.join(TOOLS_DIR, "check_links.py")

@@ -54,7 +54,7 @@ La potenza istantanea oscilla a frequenza doppia ($2 f$) attorno al valor medio 
 $ macron(A) = dot(V) dot(I)^* = V e^(j phi_V) dot I e^(-j phi_I) = V I e^(j phi) = P + j Q, quad S = |macron(A)| = V I = sqrt(P^2 + Q^2) ["VA"], quad cos phi = P / S $
 
 #figure(
-  image("figures/01_potenza_rifasamento/fig01_triangoli_potenze.png", width: 58%),
+  image("../figures/01_potenza_rifasamento/fig01_triangoli_potenze.png", width: 58%),
   caption: [Passaggio dal triangolo delle impedenze a quello delle tensioni (×I) e delle potenze (×I) per carico RL (teoria-23 p. 2).]
 )
 
@@ -85,7 +85,7 @@ Vale dunque la somma aritmetica per $P$ ($P_k >= 0$ per bipoli passivi), la somm
 3. Caso 3 — Carichi con lo stesso angolo $phi$ (#link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=5")[teoria-23 pp. 5–6]): se tutti i bipoli hanno stesso modulo e stesso segno di $phi$, i vettori $macron(A)_k$ sono collineari e solo qui vale $S_"tot" = sum_(k=1)^n S_k$.
 
 #figure(
-  image("figures/01_potenza_rifasamento/fig02_boucherot_rl_rc.png", width: 45%),
+  image("../figures/01_potenza_rifasamento/fig02_boucherot_rl_rc.png", width: 45%),
   caption: [Composizione grafica di Boucherot per due carichi RL e un carico RC (teoria-23 p. 4).]
 )
 
@@ -105,7 +105,7 @@ La maggior parte dei carichi industriali (motori, trasformatori, reattori) è di
   ],
   [
     #figure(
-      image("figures/01_potenza_rifasamento/fig03_circuito_rifasamento.png", width: 88%),
+      image("../figures/01_potenza_rifasamento/fig03_circuito_rifasamento.png", width: 88%),
       caption: [Circuito di rifasamento monofase con linea $macron(Z)_l$ e condensatore $C$ (teoria-24 p. 2).]
     )
   ]

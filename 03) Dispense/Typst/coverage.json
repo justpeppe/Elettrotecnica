@@ -1,0 +1,36 @@
+{
+  "dispense": {
+    "01 - Potenza AC, Boucherot e Rifasamento.typ": {
+      "unit": "U11-U12",
+      "required_teoria": ["teoria-22", "teoria-23", "teoria-24"],
+      "min_figures": 3
+    },
+    "02a - Convenzioni, Bipoli e Kirchhoff.typ": {
+      "unit": "U01-U03",
+      "required_teoria": ["teoria-01", "teoria-02", "teoria-03", "teoria-04"],
+      "min_figures": 0
+    },
+    "02b - Teoremi DC e Generatori Controllati.typ": {
+      "unit": "U04",
+      "required_teoria": ["teoria-05", "teoria-06", "teoria-07"],
+      "min_figures": 3
+    }
+  },
+  "units_plan": {
+    "U01": ["teoria-01"],
+    "U02": ["teoria-02", "teoria-03"],
+    "U03": ["teoria-04"],
+    "U04": ["teoria-05", "teoria-06", "teoria-07"],
+    "U05": ["teoria-09", "teoria-10", "teoria-11", "teoria-14"],
+    "U06": ["teoria-08", "teoria-12"],
+    "U07": ["teoria-13", "teoria-15"],
+    "U08": ["teoria-16", "teoria-17", "teoria-18"],
+    "U09": ["teoria-19", "teoria-20"],
+    "U10": ["teoria-21"],
+    "U11": ["teoria-22"],
+    "U12": ["teoria-23", "teoria-24"],
+    "U13": ["teoria-26", "teoria-27"],
+    "U14": ["teoria-27"],
+    "U15": ["teoria-25", "teoria-28", "teoria-29", "teoria-30"]
+  }
+}

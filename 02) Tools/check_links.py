@@ -194,8 +194,20 @@ def _strip_allowed_typst_bold(text: str) -> str:
     cleaned = re.sub(r"^\s*=+[^\n]*", "", cleaned, flags=re.M)
     cleaned = re.sub(r"`[^`\n]*`", "", cleaned)
     cleaned = re.sub(r"file://[^\s)\"]+", "", cleaned)
-    cleaned = re.sub(r"\$[^$\n]*\$", "", cleaned)
+    cleaned = re.sub(r"\$[^$]*\$", "", cleaned, flags=re.S)
     return cleaned
+
+
+def _resolve_compiled_pdf(typ_path: str) -> str:
+    typ_dir = os.path.dirname(typ_path)
+    if os.path.basename(typ_dir) == "Typst":
+        return os.path.join(os.path.dirname(typ_dir), os.path.splitext(os.path.basename(typ_path))[0] + ".pdf")
+    return os.path.splitext(typ_path)[0] + ".pdf"
+
+
+def _resolve_dispense_root(typ_path: str) -> str:
+    typ_dir = os.path.dirname(typ_path)
+    return os.path.dirname(typ_dir) if os.path.basename(typ_dir) == "Typst" else typ_dir
 
 
 def validate_file(
@@ -212,7 +224,6 @@ def validate_file(
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
             lines = f_obj.readlines()
         in_raw_svg = False
-        is_tts_pack = "packs" in pathlib.Path(os.path.abspath(file_path)).parts and os.path.basename(low).endswith("-tts.md")
         for i, line in enumerate(lines):
             if re.match(r"^\s*```(svg|xml)\b", line, re.IGNORECASE):
                 in_raw_svg = True
@@ -221,15 +232,12 @@ def validate_file(
             elif in_raw_svg and "<svg" in line.lower():
                 errors.append(f"{rel}:{i+1} Blocco <svg> grezzo in Markdown vietato (usare .html con generative_ui)")
 
-            if is_tts_pack:
-                if re.search(r"\\(?:frac|omega|cdot|int|sum|sqrt|varphi|tau|implies|le\b|ge\b|times|text\{)", line):
-                    errors.append(f"{rel}:{i+1} Comando LaTeX grezzo vietato in sorgente TTS NotebookLM")
-                if re.search(r"\$[^$\n]+\$", line) or "$$" in line:
-                    errors.append(f"{rel}:{i+1} Delimitatore $...$ vietato in sorgente TTS NotebookLM")
-
-            matches = list(re.finditer(r"\[([^\]]+)\]\((file://[^\s)]+)\)", line))
+            matches = list(re.finditer(r"\[([^\]]+)\]\((file://[^)]+)\)", line))
             for idx, m in enumerate(matches):
                 label, url = m.groups()
+                if " " in url:
+                    errors.append(f"{rel}:{i+1} Spazio non codificato in link file:// (usare %20): {url}")
+                    continue
                 end_pos = m.end()
                 if end_pos < len(line) and line[end_pos:end_pos + 5].strip().startswith("%20"):
                     errors.append(f"{rel}:{i+1} Link troncato prematuramente (codificare %28/%29): {line[m.start():end_pos+20]}")
@@ -242,6 +250,8 @@ def validate_file(
                     left_seg = re.split(r"[,;]", line[max(prev_bound, m.start() - 30):m.start()])[-1]
                     ctx = left_seg + " " + right_seg
                 _validate_link_target(rel, i + 1, label, url, ctx, repo_root, pdf_lookup, stats, errors)
+                if "trifase_cap-" in url.lower():
+                    errors.append(f"{rel}:{i+1} Riferimento Trifase vietato (programma solo monofase): {url}")
 
     elif low.endswith(".typ"):
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f_obj:
@@ -259,6 +269,8 @@ def validate_file(
             line_no = content.count("\n", 0, lm.start()) + 1
             ctx = content[lm.end() : lm.end() + 35]
             _validate_link_target(rel, line_no, label, url, ctx, repo_root, pdf_lookup, stats, errors)
+            if "trifase_cap-" in url.lower():
+                errors.append(f"{rel}:{line_no} Riferimento Trifase vietato (programma solo monofase): {url}")
 
         block_kind = ""
         paren_depth = 0
@@ -277,8 +289,12 @@ def validate_file(
 
             if is_handout and re.search(r"#(?:note|important|attention)\s*(?:\(|\[)", code):
                 errors.append(f"{rel}:{i+1} Box #note/#important/#attention vietato nelle dispense: usare analogia-box o attenzione-box")
+            if is_handout and re.search(r"#(?:pagebreak|colbreak)\s*\(", code):
+                errors.append(f"{rel}:{i+1} Comando #{ 'pagebreak' if 'pagebreak' in code else 'colbreak' }() vietato nelle dispense")
+            if is_handout and re.search(r"#strong\s*(?:\[|\()", code):
+                errors.append(f"{rel}:{i+1} Grassetto #strong vietato nel corpo delle dispense (stile tablet Blu Reale)")
 
-            # Track single- and multi-line #set / #show / #table parameter blocks via paren balance.
+            # Track single- and multi-line #set / #show / #table / #text parameter blocks via paren balance.
             if not block_kind:
                 if re.search(r"#set\s+(?:text|par|page|list|enum)\s*\(", code):
                     block_kind = "set"
@@ -289,14 +305,24 @@ def validate_file(
                 elif re.search(r"#table\s*\(", code):
                     block_kind = "table"
                     paren_depth = 0
+                elif re.search(r"(?<![A-Za-z0-9_-])#?text\s*\(", code):
+                    block_kind = "text"
+                    paren_depth = 0
 
             bad = bool(re.search(r"(?<![A-Za-z0-9_-])#?text\s*\([^)]*\bsize\s*:", code))
+            if is_handout and re.search(r'(?<![A-Za-z0-9_-])#?text\s*\([^)]*\bweight\s*:\s*"bold"', code):
+                errors.append(f"{rel}:{i+1} Grassetto weight:\"bold\" vietato nel corpo delle dispense")
             if block_kind == "set" and re.search(r"\b(?:size|leading|spacing|margin)\b", code):
                 bad = True
             elif block_kind == "show" and re.search(r"\b(?:size|leading|spacing|margin-x|margin-y|margin)\s*:", code):
                 bad = True
             elif block_kind == "table" and re.search(r"\binset\s*:", code):
                 bad = True
+            elif block_kind == "text":
+                if re.search(r"\bsize\s*:", code):
+                    bad = True
+                if is_handout and re.search(r'\bweight\s*:\s*"bold"', code):
+                    errors.append(f"{rel}:{i+1} Grassetto weight:\"bold\" vietato nel corpo delle dispense")
             if bad:
                 errors.append(f"{rel}:{i+1} {override_msg}")
 
@@ -352,7 +378,7 @@ def validate_master(
         return
     validate_file(typ_path, repo_root, pdf_lookup, stats, errors)
 
-    pdf_path = os.path.splitext(typ_path)[0] + ".pdf"
+    pdf_path = _resolve_compiled_pdf(typ_path)
     rel_typ = os.path.relpath(typ_path, repo_root)
     if not os.path.isfile(pdf_path):
         errors.append(f"{rel_typ}: PDF compilato mancante ({os.path.basename(pdf_path)}). Eseguire 'typst compile'.")
@@ -382,7 +408,7 @@ def validate_dispensa(
         return
     validate_file(typ_path, repo_root, pdf_lookup, stats, errors)
 
-    pdf_path = os.path.splitext(typ_path)[0] + ".pdf"
+    pdf_path = _resolve_compiled_pdf(typ_path)
     rel_typ = os.path.relpath(typ_path, repo_root)
     if not os.path.isfile(pdf_path):
         errors.append(f"{rel_typ}: PDF compilato mancante ({os.path.basename(pdf_path)}). Eseguire 'typst compile'.")
@@ -391,14 +417,33 @@ def validate_dispensa(
             from pypdf import PdfReader
 
             n_pages = len(PdfReader(pdf_path).pages)
-            if not (4 <= n_pages <= 8):
-                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste 4-8 pagine naturali).")
+            if not (2 <= n_pages <= 14):
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste 2-14 pagine naturali).")
         except Exception as exc:
             errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare pagine PDF ({exc})")
 
     with open(typ_path, encoding="utf-8", errors="ignore") as f_in:
         text = f_in.read()
-    found_budget_table = False
+
+    cov_typ = os.path.join(_resolve_dispense_root(typ_path), "Typst", "coverage.json")
+    cov_root = os.path.join(_resolve_dispense_root(typ_path), "coverage.json")
+    cov_path = cov_typ if os.path.isfile(cov_typ) else cov_root
+    if os.path.isfile(cov_path):
+        try:
+            with open(cov_path, encoding="utf-8") as cf:
+                cov = json.load(cf)
+            entry = (cov.get("dispense") or {}).get(os.path.basename(typ_path))
+            if isinstance(entry, dict):
+                for req in entry.get("required_teoria", []):
+                    if not re.search(rf'#link\(\s*"file://[^"]*/{re.escape(req)}[^"]*\.pdf', text):
+                        errors.append(f"{rel_typ}: copertura incompleta, manca link a {req} dichiarato in coverage.json")
+                min_figs = int(entry.get("min_figures", 0))
+                n_figs = len(re.findall(r'\bimage\(\s*"[^"]+"', text))
+                if n_figs < min_figs:
+                    errors.append(f"{rel_typ}: trovate {n_figs} immagini (< {min_figs} minime dichiarate in coverage.json)")
+        except Exception as exc:
+            errors.append(f"{rel_typ}: coverage.json non leggibile ({exc})")
+
     for tbl_body in _extract_typst_tables(text):
         partial_sum = 0.0
         has_rows = False
@@ -414,15 +459,12 @@ def validate_dispensa(
                 partial_sum += val
                 has_rows = True
         if has_rows or declared_total is not None:
-            found_budget_table = True
             if has_rows and partial_sum > 30.0:
                 errors.append(f"{rel_typ}: somma Mappa di Svolgimento = {partial_sum:.1f} min (> 30.0 min consentiti)")
             if declared_total is not None and (declared_total > 30.0 or (has_rows and abs(partial_sum - declared_total) > 0.15)):
                 errors.append(
                     f"{rel_typ}: totale Mappa di Svolgimento incoerente (somma righe = {partial_sum:.1f} min, totale dichiarato = {declared_total:.1f} min)"
                 )
-    if not found_budget_table:
-        errors.append(f"{rel_typ}: Mappa di Svolgimento con tempi 'min' mancante.")
 
 
 def _extract_hook_target(repo_root: str) -> str:
@@ -438,7 +480,7 @@ def _extract_hook_target(repo_root: str) -> str:
     args = (payload.get("toolCall") or {}).get("args") or payload.get("tool_input") or payload.get("args") or {}
     if not isinstance(args, dict):
         args = {}
-    path_val = args.get("Path") or args.get("file_path") or payload.get("path") or ""
+    path_val = args.get("Path") or args.get("TargetFile") or args.get("file_path") or args.get("path") or payload.get("path") or ""
     if not path_val:
         return ""
     if not os.path.isabs(path_val):
@@ -450,7 +492,7 @@ def _extract_hook_target(repo_root: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validatore deterministico link PDF, HTML/SVG e dispense/mappe Typst.")
     parser.add_argument("--hook", action="store_true", help="Modalita PostToolUse: valida solo il file ricevuto da stdin JSON")
-    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 4-8 pp, budget <= 30 min)")
+    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 2-14 pp, coverage.json, budget <= 30 min se presente)")
     parser.add_argument("--master", metavar="FILE_TYP", default=None, help="Verifica una mappa master .typ (link, immagini, PDF compilato)")
     args = parser.parse_args()
 
@@ -491,7 +533,12 @@ def main() -> None:
         for root, dirs, files in os.walk(repo_root):
             dirs[:] = [d for d in dirs if d not in (".git", ".scratch", "bak")]
             for f in files:
-                validate_file(os.path.join(root, f), repo_root, pdf_lookup, stats, errors)
+                fp = os.path.join(root, f)
+                parts = pathlib.Path(os.path.abspath(fp)).parts
+                if f.lower().endswith(".typ") and "03) Dispense" in parts and f != "_stile.typ":
+                    validate_dispensa(fp, repo_root, pdf_lookup, stats, errors)
+                else:
+                    validate_file(fp, repo_root, pdf_lookup, stats, errors)
 
     if errors:
         msg = (

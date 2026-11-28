@@ -1,5 +1,5 @@
 // Micro-dispensa 02b — [1945] Elettrotecnica (Prof. Bruno Azzerboni, UniME)
-// Stile Fisica II: 12pt, margini 2.5cm, analogia umana, passaggi granulari, zero grassetti nel testo
+// Stile classico 12pt: 12pt, margini 2.5cm, analogia umana, passaggi granulari, zero grassetti nel testo
 
 #import "_stile.typ": *
 

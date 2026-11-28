@@ -1,4 +1,4 @@
-// Single source of truth per 03) Dispense/ — Stile Unico Clean Blu Reale (#0038a8) stile Fisica II
+// Single source of truth per 03) Dispense/ — Stile Unico Clean Blu Reale (#0038a8) layout classico 12pt
 // Dispense e mappe: layout classico LaTeX 12pt | Formulario: @preview/cram-snap:0.2.2
 
 #import "@preview/cram-snap:0.2.2": cram-snap, theader

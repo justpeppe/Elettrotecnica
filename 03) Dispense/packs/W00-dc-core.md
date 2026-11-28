@@ -17,7 +17,7 @@
 Parlate in italiano con tono chiaro, concreto e da studenti brillanti di Ingegneria che ripassano insieme per l'esame di Elettrotecnica del Prof. Azzerboni (programma solo monofase). Usate principalmente le dispense "02a - Convenzioni, Bipoli e Kirchhoff" e "02b - Teoremi DC e Generatori Controllati", verificando il rigore sui PDF di teoria.
 
 Organizzate il dialogo per il solo pre-training concettuale (niente lunghi conti a voce):
-1. Gancio pratico e ponte con Fisica 2: perché in Elettrotecnica servono metodi rapidi e chiarite i falsi amici (convenzione utilizzatore/generatore, generatori reali vs ideali, condensatori aperti e induttori in cortocircuito in DC).
+1. Gancio pratico e basi DC: perché in Elettrotecnica servono metodi rapidi e chiarite subito le basi (convenzione utilizzatore/generatore, generatori reali vs ideali, condensatori aperti e induttori in cortocircuito in DC).
 2. Strumenti rapidi DC: intuizione fisica prima delle formule per sovrapposizione degli effetti, Thévenin, Norton e Millman esteso.
 3. Trappole d'esame: resistenza in serie a un generatore ideale di corrente (che sparisce in Millman) e regola d'oro sui generatori controllati (mai spegnerli, generatore di prova per R_th).
 4. Domande secche orali: come esporre Thévenin all'orale citando linearità, ipotesi e caso limite.

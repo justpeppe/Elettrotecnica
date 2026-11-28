@@ -22,7 +22,7 @@ Ogni unità isola un nucleo concettuale gestibile in `20–30 min` serali. Le co
 ### Settimana 2 (7 – 13 Dic) — Campi, Magnetismo e Mutuo Accoppiamento (`teoria-08..15`, 77 pp.)
 | Unità | Argomento | Fonti Ufficiali (`01) Materiale/Teoria/`) | Pagine | M1 | M2 | M3 |
 |---|---|---|---:|:---:|:---:|:---:|
-| **U05** | Ripasso Campi, Gauss, Condensatori, Ampère e Maxwell *(base Fisica II)* | [`teoria-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-09-teorema-di-gauss.pdf#page=1), [`teoria-10`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-10-campo-elettrico-condensatori.pdf#page=1), [`teoria-11`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-11-teorema-di-ampere.pdf#page=1), [`teoria-14`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-14-equazioni-di-maxwell.pdf#page=1) | 32 | `[ ]` | `[ ]` | `[ ]` |
+| **U05** | Ripasso Campi, Gauss, Condensatori, Ampère e Maxwell *(ripasso rapido)* | [`teoria-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-09-teorema-di-gauss.pdf#page=1), [`teoria-10`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-10-campo-elettrico-condensatori.pdf#page=1), [`teoria-11`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-11-teorema-di-ampere.pdf#page=1), [`teoria-14`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-14-equazioni-di-maxwell.pdf#page=1) | 32 | `[ ]` | `[ ]` | `[ ]` |
 | **U06** | Circuiti Magnetici, Auto/Mutua Induzione e Reciprocità | [`teoria-08`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-08-teorema-di-reciprocita.pdf#page=1), [`teoria-12`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-12-circuito-magnetico-auto-mutua-induzione.pdf#page=1) | 27 | `[ ]` | `[ ]` | `[ ]` |
 | **U07** | Accoppiamenti Mutui, Trasformatore Ideale e Correnti Vorticose | [`teoria-13`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-13-accoppiamenti-mutui.pdf#page=1), [`teoria-15`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-15-correnti-vorticose.pdf#page=1) | 18 | `[ ]` | `[ ]` | `[ ]` |
 
@@ -52,9 +52,9 @@ Ogni unità isola un nucleo concettuale gestibile in `20–30 min` serali. Le co
 
 ---
 
-## 2. Ponte Rapido con Fisica II (4 "Falsi Amici" da Ricordare)
+## 2. Convenzioni Fondamentali del Corso (4 Punti Critici)
 
-1. **Fasori (picco vs efficace):** in Fisica II usavi ampiezze massime ($V_0, I_0$); in Elettrotecnica si usano **valori efficaci** ($V = V_M / \sqrt{2}$).
+1. **Fasori a valore efficace (non picco):** si usano sempre **valori efficaci** ($V = V_M / \sqrt{2}$).
 2. **Seno vs Coseno e segno di $\varphi$:** riferimento sul **seno** ($\cos(\omega t + \alpha) = \sin(\omega t + \alpha + \pi/2)$) e $\varphi = \varphi_V - \varphi_I$ ($\varphi > 0$ induttivo).
 3. **Convenzione utilizzatore e ammettenza $\bar{Y}$:** $v_L = +L\,di/dt$; in [`teoria-19`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-19-circuito-regime-sinusoidale.pdf#page=6) verifica sempre il segno di $\bar{Y} = G - jB$.
 4. **Maxwell:** servono le **4 equazioni integrali nel vuoto** ([`teoria-14`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-14-equazioni-di-maxwell.pdf#page=2)) + correnti vorticose ([`teoria-15`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-15-correnti-vorticose.pdf#page=1)).

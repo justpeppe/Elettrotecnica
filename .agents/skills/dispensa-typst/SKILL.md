@@ -1,10 +1,10 @@
 ---
 name: dispensa-typst
 disable-model-invocation: true
-description: Crea, compila e valida dispense Typst (2-14 pp. A4 stile Fisica II, Blu Reale #0038a8) e mappe master per [1945] Elettrotecnica.
+description: Crea, compila e valida dispense Typst (2-14 pp. A4 stile classico 12pt, Blu Reale #0038a8) e mappe master per [1945] Elettrotecnica.
 ---
 
-# Dispensa Typst d'Esame — Stile Fisica II (`#0038a8`) & Copertura 100%
+# Dispensa Typst d'Esame — Stile Classico 12pt (`#0038a8`) & Copertura 100%
 
 Segui `AGENTS.md` (`grounded`, `crop-first`, `verify-math`, solo monofase). Lo stile unico (`12pt`, margini `2.5 cm`, zero grassetti nel corpo) è bloccato in [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/_stile.typ).
 
@@ -42,5 +42,5 @@ python3 -B "02) Tools/check_layout.py" "03) Dispense/<file>.pdf"
 *Done when*: `typst compile`, `check_links.py` e `check_layout.py` escono con `0` errori.
 
 ### 5. Stadio 2 — Contrarian Indipendente (`Model: "inherit"`, sola lettura)
-Lancia 1 subagente Contrarian indipendente su modello `inherit` con checklist binaria `PASS/FAIL` per ogni `teoria-XX` assegnato: (a) copertura completa di teoremi, casi limite e assenza di contenuti trifase; (b) conti e segni verificati contro `solve_circuit.py`/SymPy; (c) ispezione visiva PNG di tutte le pagine (stile Fisica II `#0038a8`, analogie multiple, crop nitidi, zero tagli).
+Lancia 1 subagente Contrarian indipendente su modello `inherit` con checklist binaria `PASS/FAIL` per ogni `teoria-XX` assegnato: (a) copertura completa di teoremi, casi limite e assenza di contenuti trifase; (b) conti e segni verificati contro `solve_circuit.py`/SymPy; (c) ispezione visiva PNG di tutte le pagine (stile classico 12pt `#0038a8`, analogie multiple, crop nitidi, zero tagli).
 *Done when*: il Contrarian restituisce `0 BLOCKER` e `PASS` su ogni `teoria-XX` di `coverage.json`.

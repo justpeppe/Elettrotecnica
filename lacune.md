@@ -10,12 +10,12 @@
 
 | Data | Argomento | Tipo errore | Errore fatto | Regola per non ripeterlo | Fonte | Stato |
 |---|---|---|---|---|---|---|
-| *(esempio)* | `04` | `Concetto` | Inserita $R$ in serie a generatore ideale $J$ in Millman | Un resistore in serie a $J$ non entra né al numeratore né al denominatore | [`teoria-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-generatori-indipendenti.pdf#page=16) | `Esempio` |
+| *(esempio)* | `01.4` | `Concetto` | Inserita $R$ in serie a generatore ideale $J$ in Millman | Un resistore in serie a $J$ non entra né al numeratore né al denominatore | [`teoria-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-generatori-indipendenti.pdf#page=16) | `Esempio` |
 
 ---
 
-## 2. Simulazioni Cronometrate (`90 min`, Scritto `0–27/30`, soglia `>= 15/30`)
+## 2. Simulazioni Cronometrate (`90–120 min`, Scritto `0–27/30`, soglia `>= 15/30`)
 
-| Data | Appello | Es. 1 (`/9`) | Es. 2 (`/9`) | Es. 3 (`/9`) | Totale (`/27`) | Tempo | Errori Concetto / Calcolo |
-|---|---|---:|---:|---:|---:|---|---|
-| *(da compilare)* | — | — | — | — | — | — | — |
+| Data | Appello | Es. 1 | Es. 2 | Totale (`/27`) | Tempo | Errori Concetto / Convenzione / Calcolo |
+|---|---|---:|---:|---:|---|---|
+| *(da compilare)* | — | — | — | — | — | — |

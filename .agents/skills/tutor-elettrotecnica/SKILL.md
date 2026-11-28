@@ -29,7 +29,7 @@ Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo m
 ### C) Risoluzione guidata (Fase 0 -> Fase 1)
 - **Fase 0**: estrai testo (`search_materiale.py --read`) e ritaglia schemi (`render_page.py --grid` -> `--crop --pad 0.05`); verifica `errata-compiti.pdf` e [fonti-mappatura.md](references/fonti-mappatura.md). Elenca dati/richieste e chiedi metodo e trappole.
   *Done when*: dati elencati e domanda d'impostazione posta, zero calcoli.
-- **Fase 1**: carica la scheda del modulo, rileggi dati e versi sul crop PNG, usa [risposta-svolta-template.md](assets/risposta-svolta-template.md), verifica con `solve_circuit.py` (`checks.passed == true`) o `python3 -B -c` SymPy/NumPy. Salva bozze/HTML in `04) Esercizi/YYYY-MM-DD/` e soluzioni in `04) Esercizi svolti/<modulo>/` (creando `<modulo>/` on-demand con nomi `01_Concetti_Base_Bipoli` .. `10_Transitori_Laplace_Linee`); esegui `check_links.py`.
+- **Fase 1**: carica la scheda del modulo, rileggi dati e versi sul crop PNG, usa [risposta-svolta-template.md](assets/risposta-svolta-template.md), verifica con `solve_circuit.py` (`checks.passed == true`) o `python3 -B -c` SymPy/NumPy. Salva bozze/HTML in `04) Esercizi/YYYY-MM-DD/` e soluzioni in `04) Esercizi svolti/<blocco>/` (creando `<blocco>/` on-demand con nomi `Blocco_01_Reti_DC` .. `Blocco_05_Orale_Rari`); esegui `check_links.py`.
   *Done when*: netlist verificata sul crop, residuo `< 1e-6`, `check_links.py` `exit 0` e `lacune.md` aggiornato se serviva.
 
 ## Schede (`references/`, solo ramo attivo)

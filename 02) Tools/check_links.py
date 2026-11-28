@@ -212,7 +212,7 @@ def _resolve_dispense_root(typ_path: str) -> str:
 
 AI_JARGON_RE = re.compile(
     r"\b(?:U\d{2}|D\d{2}|W\d{2}|M[1-4])\b|"
-    r"(?i:\b(?:KLM-GOMS|Core\s*80%|Backward\s+fading|Pre-training|Interleaving|Idea\s+Units?|Successive\s+Relearning|Effortful\s+retrieval)\b)"
+    r"(?i:\b(?:KLM-GOMS|Core\s*80%|Backward\s+fading|Pre-training|Interleaving|Idea\s+Units?|Successive\s+Relearning|Effortful\s+retrieval|Fisica\s+II|Elettronica\s+Digitale)\b)"
 )
 STUDENT_MD_NAMES = {"readme.md", "metodo-di-studio.md", "piano-di-studi.md", "lacune.md"}
 
@@ -223,7 +223,14 @@ def _check_human_italian(rel: str, text: str, errors: list[str]) -> None:
         cleaned = re.sub(r"file://[^\s)\"]+", "", cleaned)
         m = AI_JARGON_RE.search(cleaned)
         if m:
-            errors.append(f"{rel}:{idx} Sigla/gergo AI vietato nei file per lo studente ({m.group(0)}): usare italiano naturale 01..15")
+            errors.append(f"{rel}:{idx} Sigla/gergo AI vietato nei file per lo studente ({m.group(0)}): usare italiano naturale")
+
+
+def _check_pack_prompt_length(rel: str, text: str, errors: list[str]) -> None:
+    for m in re.finditer(r"```text\s*\n(.*?)\n```", text, re.DOTALL):
+        prompt_len = len(m.group(1).strip())
+        if prompt_len > 1050:
+            errors.append(f"{rel}: prompt NotebookLM lungo {prompt_len} caratteri (> 1050 caratteri max)")
 
 
 def validate_file(
@@ -241,8 +248,11 @@ def validate_file(
             lines = f_obj.readlines()
         in_raw_svg = False
         parts_low = [p.lower() for p in pathlib.Path(os.path.abspath(file_path)).parts]
-        if os.path.basename(low) in STUDENT_MD_NAMES or ("03) dispense" in parts_low and "packs" in parts_low):
-            _check_human_italian(rel, "".join(lines), errors)
+        if os.path.basename(low) in STUDENT_MD_NAMES or ("03) dispense" in parts_low and "packs" in parts_low) or "05) prompt" in parts_low:
+            text_all = "".join(lines)
+            _check_human_italian(rel, text_all, errors)
+            if "packs" in parts_low:
+                _check_pack_prompt_length(rel, text_all, errors)
         for i, line in enumerate(lines):
             if re.match(r"^\s*```(svg|xml)\b", line, re.IGNORECASE):
                 in_raw_svg = True
@@ -437,8 +447,9 @@ def validate_dispensa(
             from pypdf import PdfReader
 
             n_pages = len(PdfReader(pdf_path).pages)
-            if not (2 <= n_pages <= 14):
-                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste 2-14 pagine naturali).")
+            min_p = 1 if os.path.basename(typ_path).startswith("piano-settimana-") else 2
+            if not (min_p <= n_pages <= 14):
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste {min_p}-14 pagine naturali).")
         except Exception as exc:
             errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare pagine PDF ({exc})")
 
@@ -453,7 +464,10 @@ def validate_dispensa(
             with open(cov_path, encoding="utf-8") as cf:
                 cov = json.load(cf)
             entry = (cov.get("dispense") or {}).get(os.path.basename(typ_path))
-            if isinstance(entry, dict):
+            is_subblock_dispensa = bool(re.match(r"^\d{2}\.\d+\b", os.path.basename(typ_path)))
+            if is_subblock_dispensa and not isinstance(entry, dict):
+                errors.append(f"{rel_typ}: voce mancante in coverage.json['dispense'] (obbligatoria per sottoblocchi 01.1..05.2)")
+            elif isinstance(entry, dict):
                 for req in entry.get("required_teoria", []):
                     if not re.search(rf'#link\(\s*"file://[^"]*/{re.escape(req)}[^"]*\.pdf', text):
                         errors.append(f"{rel_typ}: copertura incompleta, manca link a {req} dichiarato in coverage.json")
@@ -514,6 +528,7 @@ def main() -> None:
     parser.add_argument("--hook", action="store_true", help="Modalita PostToolUse: valida solo il file ricevuto da stdin JSON")
     parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 2-14 pp, coverage.json, budget <= 30 min se presente)")
     parser.add_argument("--master", metavar="FILE_TYP", default=None, help="Verifica una mappa master .typ (link, immagini, PDF compilato)")
+    parser.add_argument("files", nargs="*", help="Percorsi opzionali di file specifici da verificare")
     args = parser.parse_args()
 
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -549,6 +564,17 @@ def main() -> None:
     elif args.dispensa:
         typ_target = args.dispensa if os.path.isabs(args.dispensa) else os.path.join(repo_root, args.dispensa)
         validate_dispensa(typ_target, repo_root, pdf_lookup, stats, errors)
+    elif args.files:
+        for raw_f in args.files:
+            fp = raw_f if os.path.isabs(raw_f) else os.path.join(repo_root, raw_f)
+            if not os.path.isfile(fp):
+                errors.append(f"File non trovato: {raw_f}")
+                continue
+            parts = pathlib.Path(os.path.abspath(fp)).parts
+            if fp.lower().endswith(".typ") and "03) Dispense" in parts and os.path.basename(fp) != "_stile.typ":
+                validate_dispensa(fp, repo_root, pdf_lookup, stats, errors)
+            else:
+                validate_file(fp, repo_root, pdf_lookup, stats, errors)
     else:
         for root, dirs, files in os.walk(repo_root):
             dirs[:] = [d for d in dirs if d not in (".git", ".scratch", "bak")]

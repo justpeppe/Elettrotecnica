@@ -80,8 +80,10 @@ def _extract_page_boxes(pdf_path: str, page_num: int, page_w: float, page_h: flo
                 rows.append([box])
             else:
                 rows[-1].append(box)
+        prose_rows = [row for row in rows if len(row) < 3]
+        active_rows = prose_rows if len(prose_rows) >= 2 else rows
         merged = []
-        for row in rows:
+        for row in active_rows:
             ry0 = min(b[1] for b in row)
             ry1 = max(b[3] for b in row)
             merged.append((ry0, ry1, ry1 - ry0))

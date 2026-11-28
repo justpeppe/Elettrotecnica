@@ -1,20 +1,34 @@
-// Single source of truth per 03) Dispense/ — Stile Unico Clean Blu Reale (#0038a8) layout classico 12pt
-// Dispense e mappe: layout classico LaTeX 12pt | Formulario: @preview/cram-snap:0.2.2
+// Single source of truth per 03) Dispense/ — Stile tarato su design.md (Notion Warm Workspace)
+// Palette calda (#ffffff / #f6f5f4), testo quasi nero, bordi whisper, accento #0075de / #213183
+// Dispense e mappe: layout classico 12pt | Formulario: @preview/cram-snap:0.2.2
 
 #import "@preview/cram-snap:0.2.2": cram-snap, theader
 #import "@preview/showybox:2.0.4": showybox
 
-#let blu-reale = rgb("#0038a8")
-#let navy = blu-reale
-#let ink = rgb("#111827")
-#let muted = rgb("#475569")
-#let row-alt = rgb("#f8fafc")
+#let blu-accento = rgb("#0075de")
+#let blu-reale = blu-accento
+#let navy = rgb("#213183")
+#let ink = rgb("#0d0d0d") // rgba(0,0,0,0.95)
+#let muted = rgb("#615d59") // Cinza Quente
+#let light-gray = rgb("#a39e98") // Cinza Claro
+#let warm-bg = rgb("#f6f5f4") // Branco Quente
+#let row-alt = warm-bg
+#let whisper-stroke = 0.75pt + rgb("#e5e4e2") // Bordo whisper rgba(0,0,0,0.1)
+#let accent-tint = rgb("#ebf4fd") // Sfondo pill badge
 #let warn-accent = rgb("#991b1b")
-#let err-accent = rgb("#991b1b")
+#let err-accent = warn-accent
 
-#let hrule-top = table.hline(stroke: 1.0pt + blu-reale)
-#let hrule-mid = table.hline(stroke: 0.5pt + blu-reale)
-#let hrule-bot = table.hline(stroke: 1.0pt + blu-reale)
+#let hrule-top = table.hline(stroke: 1.0pt + blu-accento)
+#let hrule-mid = table.hline(stroke: 0.5pt + rgb("#d6d4d0"))
+#let hrule-bot = table.hline(stroke: 1.0pt + blu-accento)
+
+#let pill-badge(label) = box(
+  fill: accent-tint,
+  stroke: 0.5pt + rgb("#cfe4fa"),
+  radius: 10pt,
+  inset: (x: 7pt, y: 2.5pt),
+  text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 8.5pt, weight: "medium", fill: blu-accento, label),
+)
 
 #let analogia-box(title, body) = showybox(
   breakable: false,
@@ -25,12 +39,12 @@
     sep-thickness: 0pt,
   ),
   frame: (
-    title-color: blu-reale,
-    border-color: blu-reale,
-    body-color: white,
-    thickness: 1.0pt,
-    radius: 5.5pt,
-    inset: (x: 10pt, y: 8pt),
+    title-color: blu-accento,
+    border-color: blu-accento,
+    body-color: accent-tint,
+    thickness: 0.9pt,
+    radius: 6pt,
+    inset: (x: 11pt, y: 9pt),
   ),
   above: 1.0em,
   below: 1.0em,
@@ -47,10 +61,10 @@
   frame: (
     title-color: warn-accent,
     border-color: warn-accent,
-    body-color: white,
-    thickness: 1.0pt,
-    radius: 5.5pt,
-    inset: (x: 10pt, y: 8pt),
+    body-color: rgb("#fef2f2"),
+    thickness: 0.9pt,
+    radius: 6pt,
+    inset: (x: 11pt, y: 9pt),
   ),
   above: 1.0em,
   below: 1.0em,
@@ -59,57 +73,71 @@
 #let dispensa-doc(title: "", short-title: none, subtitle: none, body) = {
   set page(
     paper: "a4",
-    margin: (x: 2.5cm, top: 2.5cm, bottom: 2.5cm),
+    margin: (x: 2.8cm, top: 2.5cm, bottom: 2.5cm),
     header: none,
-    footer: align(center, context text(size: 10.5pt, fill: ink)[#counter(page).display("1")]),
+    footer: align(center, context text(font: ("JetBrains Mono", "Menlo"), size: 9.5pt, fill: muted)[#counter(page).display("1")]),
   )
 
   set text(
-    font: ("New Computer Modern", "Libertinus Serif", "Georgia"),
-    size: 12pt,
+    font: ("Inter", "Avenir Next", "Helvetica Neue"),
+    size: 11pt,
     fill: ink,
     lang: "it",
   )
   show math.equation: set text(font: "New Computer Modern Math")
-  set par(leading: 0.82em, spacing: 1.08em, justify: false)
-  set list(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 6pt)
-  set enum(tight: false, spacing: 0.9em, indent: 10pt, body-indent: 6pt)
+  show raw: set text(font: ("JetBrains Mono", "Menlo"), size: 9.5pt)
+  set par(leading: 0.80em, spacing: 1.15em, justify: false)
+  set list(tight: false, spacing: 0.9em, indent: 10pt, body-indent: 7pt)
+  set enum(tight: false, spacing: 0.9em, indent: 10pt, body-indent: 7pt)
+  show list: set block(above: 1.05em, below: 1.15em)
+  show enum: set block(above: 1.05em, below: 1.15em)
 
   set heading(numbering: none)
   show heading.where(level: 1): it => block(
-    above: 1.25em,
-    below: 0.6em,
-    text(size: 14.5pt, weight: "bold", fill: ink, it),
+    above: 1.7em,
+    below: 0.85em,
+    sticky: true,
+    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 15pt, weight: "bold", fill: navy, it),
   )
   show heading.where(level: 2): it => block(
-    above: 1.2em,
+    above: 1.35em,
+    below: 0.75em,
+    sticky: true,
+    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 12pt, weight: "semibold", fill: ink, it),
+  )
+  show heading.where(level: 3): it => block(
+    above: 1.05em,
     below: 0.55em,
-    text(size: 12.5pt, weight: "bold", fill: blu-reale, it),
+    sticky: true,
+    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 10.8pt, weight: "semibold", fill: muted, it),
   )
 
   if title != "" {
-    v(0.4em)
-    align(center)[
+    block(width: 100%, below: 1.8em)[
       #if short-title != none [
-        #text(size: 16pt, weight: "bold", fill: ink)[#short-title] \
-        #v(0.25em)
+        #pill-badge(short-title)
+        #v(0.5em)
       ]
-      #text(size: 15.5pt, fill: ink)[#title]
+      #text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 20pt, weight: "bold", fill: ink)[#title]
       #if subtitle != none [
-        \ #v(0.55em)
-        #text(size: 11.5pt, fill: muted)[#subtitle]
+        #v(0.35em)
+        #text(size: 10.5pt, fill: muted)[#subtitle]
       ]
     ]
-    v(1.3em)
   }
 
   set table(
-    inset: (x: 6pt, y: 5.5pt),
-    stroke: none,
+    inset: (x: 7pt, y: 6pt),
+    stroke: (x: none, y: whisper-stroke),
     align: left + horizon,
-    fill: (_, y) => if y > 0 and calc.odd(y) { row-alt } else { white },
+    fill: (_, y) => if y > 0 and calc.odd(y) { warm-bg } else { white },
   )
-  show table.cell.where(y: 0): set text(weight: "bold", size: 10.5pt, fill: blu-reale)
+  show table.cell.where(y: 0): set text(
+    font: ("Inter", "Avenir Next", "Helvetica Neue"),
+    weight: "bold",
+    size: 10pt,
+    fill: navy,
+  )
   show table: set block(above: 0.9em, below: 1.1em)
 
   show figure.where(kind: image): it => block(
@@ -125,22 +153,65 @@
   body
 }
 
-#let fbox(title, accent: blu-reale, body) = showybox(
+#let fbox(title, accent: blu-accento, body) = showybox(
   breakable: false,
   frame: (
-    border-color: accent,
+    border-color: rgb("#d6d4d0"),
     body-color: white,
-    thickness: (left: 2.5pt, rest: 0.5pt),
-    radius: 3pt,
+    thickness: (left: 2.5pt, rest: 0.6pt),
+    radius: 4pt,
     inset: (x: 8pt, y: 7pt),
   ),
   above: 0.7em,
   below: 0.7em,
 )[
-  #text(font: "Avenir Next", weight: "bold", size: 8.8pt, fill: accent)[#title]
+  #text(font: ("Inter", "Avenir Next", "Helvetica Neue"), weight: "bold", size: 8.8pt, fill: accent)[#title]
   #v(3pt)
   #body
 ]
+
+#let scheda-orizzontale-doc(title: "", subtitle: "", body) = {
+  set page(
+    paper: "a4",
+    flipped: true,
+    margin: (x: 1.4cm, top: 1.1cm, bottom: 1.1cm),
+    header: none,
+    footer: none,
+  )
+  set text(
+    font: ("Inter", "Avenir Next", "Helvetica Neue"),
+    size: 9.2pt,
+    fill: ink,
+    lang: "it",
+  )
+  show math.equation: set text(font: "New Computer Modern Math")
+  set par(leading: 0.62em, spacing: 0.65em, justify: false)
+
+  if title != "" {
+    block(width: 100%, below: 0.7em)[
+      #grid(
+        columns: (1fr, auto),
+        align: (left + horizon, right + horizon),
+        [
+          #text(size: 14pt, weight: "bold", fill: navy)[#title]
+          #if subtitle != "" [
+            \ #text(size: 8.8pt, fill: muted)[#subtitle]
+          ]
+        ],
+        pill-badge("Blocco 01 · Reti DC Complete"),
+      )
+    ]
+  }
+
+  set table(
+    inset: (x: 6pt, y: 5.5pt),
+    stroke: (x: none, y: whisper-stroke),
+    align: left + horizon,
+    fill: (_, y) => if y > 0 and calc.odd(y) { warm-bg } else { white },
+  )
+  show table.cell.where(y: 0): set text(weight: "bold", size: 8.8pt, fill: navy)
+  body
+}
 
 #let formulario-doc(title: "", subtitle: "", footer-left: "", body) = {
   set page(
@@ -149,9 +220,9 @@
     margin: (x: 1.25cm, top: 1.25cm, bottom: 1.70cm),
     footer-descent: 18%,
     footer: context {
-      line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1"))
+      line(length: 100%, stroke: whisper-stroke)
       v(-1pt)
-      set text(font: "Avenir Next", size: 7.6pt, fill: muted)
+      set text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 7.6pt, fill: muted)
       grid(
         columns: (1fr, auto),
         [#footer-left],
@@ -168,19 +239,19 @@
   show heading.where(level: 2): it => block(
     above: 1.15em,
     below: 0.55em,
-    text(font: "Avenir Next", size: 9.8pt, weight: "bold", fill: blu-reale, it.body),
+    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 9.8pt, weight: "bold", fill: blu-accento, it.body),
   )
 
   if title != "" {
     block(width: 100%, below: 6pt)[
       #align(center)[
-        #text(font: "Avenir Next", size: 14pt, weight: "bold", fill: blu-reale)[#title]
+        #text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 14pt, weight: "bold", fill: navy)[#title]
         #if subtitle != "" [
-          \ #text(font: "Avenir Next", size: 8.4pt, weight: "semibold", fill: muted)[#subtitle]
+          \ #text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 8.4pt, weight: "medium", fill: muted)[#subtitle]
         ]
       ]
       #v(4pt)
-      #line(length: 100%, stroke: 1.1pt + blu-reale)
+      #line(length: 100%, stroke: 0.9pt + blu-accento)
     ]
   }
 
@@ -188,12 +259,12 @@
     title: none,
     subtitle: none,
     column-number: 2,
-    fill-color: "f8fafc",
-    stroke-color: "0038a8",
+    fill-color: "f6f5f4",
+    stroke-color: "0075de",
   )
 
   set table(inset: (x: 4.5pt, y: 5pt))
-  show table.cell.where(y: 0): set text(font: "Avenir Next", weight: "bold", size: 8.5pt, fill: blu-reale)
+  show table.cell.where(y: 0): set text(font: ("Inter", "Avenir Next", "Helvetica Neue"), weight: "bold", size: 8.5pt, fill: navy)
   show table: set block(above: 0.6em, below: 0.8em)
 
   v(-2.4em)

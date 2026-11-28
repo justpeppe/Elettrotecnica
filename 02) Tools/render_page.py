@@ -146,16 +146,30 @@ def render_page(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Rendering pagine PDF (con cache mtime, --grid 150 DPI e --crop 300 DPI).")
+    parser = argparse.ArgumentParser(description="Rendering pagine PDF (con cache mtime, --grid 150 DPI, --crop 300 DPI e --all-pages).")
     parser.add_argument("pdf_path", help="Percorso del file PDF")
-    parser.add_argument("page_num", type=int, help="Numero di pagina (1-based)")
+    parser.add_argument("page_num", nargs="?", type=int, default=None, help="Numero di pagina (1-based; opzionale con --all-pages)")
     parser.add_argument("--grid", action="store_true", help="Anteprima 150 DPI con griglia normalizzata 0.1..0.9")
     parser.add_argument("--crop", dest="crop_box", default=None, help="Coordinate normalizzate x0,y0,x1,y1 (0.0..1.0)")
     parser.add_argument("--pad", dest="pad", type=float, default=0.05, help="Margine percentuale anti-troncamento (default: 0.05)")
     parser.add_argument("--output", dest="output_path", default=None, help="Percorso PNG di destinazione")
     parser.add_argument("--auto-crop", dest="auto_crop", action="store_true", help="Ritaglia automaticamente il contenuto non bianco")
+    parser.add_argument("--all-pages", dest="all_pages", action="store_true", help="Renderizza tutte le pagine del PDF in .scratch/rendered_pages/")
 
     args = parser.parse_args()
+    if args.all_pages:
+        from pypdf import PdfReader
+
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        resolved_pdf = args.pdf_path if os.path.isabs(args.pdf_path) else os.path.join(repo_root, args.pdf_path)
+        n_pages = len(PdfReader(resolved_pdf).pages)
+        for p in range(1, n_pages + 1):
+            print(render_page(args.pdf_path, p))
+        return
+
+    if args.page_num is None:
+        parser.error("Specificare page_num oppure --all-pages")
+
     result = render_page(
         args.pdf_path,
         args.page_num,

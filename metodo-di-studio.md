@@ -1,56 +1,59 @@
 # Metodo di Studio — `[1945]` Elettrotecnica
 
-> Questo file definisce **come lavoriamo**. Il calendario dei 30 PDF ufficiali divisi in 15 argomenti è in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md); gli errori da non ripetere sono in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
+> Questo file definisce **come lavoriamo**. Il calendario dei 30 PDF ufficiali divisi in 5 Blocchi (`12` sottoblocchi `01.1..05.2`) è in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md); gli errori da non ripetere sono in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
 > **Vincolo di programma:** **SOLO MONOFASE / NO TRIFASE** ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)). Tutte le dispense e gli esercizi usano solo fonti in `01) Materiale/`.
 
 ---
 
 ## 1. Principi Pratici (Per Studiare Bene Senza Sovraccaricarsi)
 
-1. **Un argomento gestibile per volta:** ogni argomento (`01..15`, `1 dispensa = 1 podcast`) isola un solo nucleo di concetti affrontabile in `20–30 min` serali, evitando di mettere insieme due meccanismi difficili nello stesso file.
-2. **Cosa affidare all'audio e cosa al testo:** l'audio sparisce subito dopo essere stato ascoltato, quindi il podcast del mattino serve solo come **introduzione audio** (intuizione, analogie, definizioni, ipotesi dei teoremi, domande orali). I conti lunghi e gli schemi si studiano visivamente sulla dispensa e su carta.
-3. **Dispense complete, zero tagli riduttivi:** ogni dispensa in stile classico `12pt` (Blu Reale `#0038a8`, zero grassetti nel testo per evidenziare sul tablet) include:
+1. **Un sottoblocco gestibile per volta:** ogni sottoblocco (`01.1..05.2`, `1 dispensa = 1 podcast`) isola un nucleo di concetti affrontabile in `20–30 min` serali, evitando di mettere insieme due meccanismi difficili nello stesso file.
+2. **Cosa affidare all'audio e cosa al testo:** l'audio sparisce subito dopo essere stato ascoltato, quindi il podcast del mattino serve solo come **introduzione audio** (intuizione, analogie, definizioni, ipotesi dei teoremi, domande orali). I conti lunghi e gli schemi si studiano visivamente sulla dispensa e soprattutto facendo **tanti esercizi su carta nel weekend** (*se passi lo scritto, l'orale viene di conseguenza*).
+3. **Dispense complete, zero tagli riduttivi:** ogni dispensa compilata con [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/_stile.typ) include:
    - **più analogie quotidiane** ogni volta che c'è un concetto nuovo o controintuitivo;
    - **immagini reali a 300 DPI** da `01) Materiale/Teoria/`, [`Sofia Gregorio`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=1) e `Docsity`;
    - **copertura verificata** dei PDF assegnati (tramite `03) Dispense/Typst/coverage.json`);
-   - **1–2 esempi svolti passo-passo** con ogni passaggio algebrico e i numeri controllati in Python.
+   - **tutti gli esempi ed esercizi di lezione svolti passo-passo** con ogni passaggio algebrico e i numeri controllati in Python.
 
 ---
 
-## 2. Il Ciclo in 4 Passi per Ogni Argomento
+## 2. Il Ciclo in 4 Passi per Ogni Blocco d'Esame
 
-1. **Podcast NotebookLM (introduzione audio al mattino):** si genera seguendo [`audio-prompt-template.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/packs/audio-prompt-template.md) (salvato per ogni argomento in `03) Dispense/packs/<NN> - <Argomento>.md`) caricando i PDF `teoria-XX` + la dispensa dell'argomento.
-2. **Dispensa sul Tablet (sera):** lettura tranquilla degli schemi, evidenziazione sul tablet e studio attivo degli esempi svolti chiedendosi *"perché questo passaggio è valido qui?"*.
-3. **Richiamo breve senza guardare (`5–10 min`, metà settimana):** quiz rapido (es. TheaStudy) oppure 3 definizioni/formule riscritte a memoria su foglio bianco.
-4. **Esercizi progressivi (weekend):**
-   - prima **1 esercizio guidato a metà** (parti dalla traccia e completi tu gli ultimi passaggi);
-   - poi **esercizi d'esame completi** da solo;
-   - nella seconda parte del weekend, **esercizi misti** che mescolano l'argomento corrente con quelli delle settimane precedenti per allenare la scelta del metodo.
+> Basato sulle evidenze raccolte in [`ricerca-metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/ricerca-metodo-di-studio.md).
+
+1. **Podcast NotebookLM (introduzione audio al mattino):** si genera seguendo [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md) (pack salvato in `03) Dispense/packs/<01.1> - <Titolo>.md`) caricando i PDF `teoria-XX` + la dispensa del sottoblocco + gli appunti divisi per blocco (`01) Materiale/Appunti/Divisi/`).
+2. **Dispensa e ingresso guidato (sera / prima parte del weekend):** lettura della dispensa sul tablet, poi **1 solo esempio svolto** analizzato passo-passo e **1–2 esercizi a completamento** (*sfumatura progressiva*), passando subito agli esercizi autonomi per evitare l'illusione di competenza.
+3. **Richiamo a memoria e quiz (`15–20 min`, Lun–Gio sera):** lunedì sera caricamento del PDF su **thea.study** per quiz a risposta multipla; martedì/mercoledì sera almeno `1` impostazione scritta su carta a libro chiuso (senza opzioni davanti).
+4. **Esercizi progressivi e misti (`60% / 40%`, weekend):**
+   - prima gli **esercizi ufficiali del prof** sul blocco corrente (da `teoria-XX`, `Sofia Gregorio` e `01) Materiale/Soluzioni/`);
+   - dalla **Settimana 2** in poi, ogni sessione di esercizi mescola **`60%` blocco corrente + `40%` blocchi precedenti**, per allenare la scelta del metodo davanti a un circuito nuovo.
 
 ---
 
 ## 3. Routine Settimanale Anti-Burnout
 
 - **Lunedì–Venerdì (`07:00–21:00` lavoro):**
-  - **Lunedì & Martedì mattina (`30 min`):** 1° e 2° ascolto del podcast NotebookLM dell'argomento.
-  - **Mercoledì / Giovedì (`10–15 min`):** quiz rapido TheaStudy o 3 domande orali a memoria.
-  - **2–3 sere a scelta (`20–30 min` max, mai obbligatorie tutte):**
-    - lettura ed evidenziazione della dispensa sul tablet;
-    - impostazione del primo passaggio di 1 esempio svolto coprendo la soluzione;
-    - ripetizione ad alta voce di 2–3 definizioni o teoremi chiave.
-- **Sabato & Domenica (studio con pause fisse):**
-  - Mattina `09:00–12:30` (`90 min` studio + `30 min` pausa senza schermi + `90 min` esercizi guidati).
-  - Pranzo `12:30–14:30` (stacco completo `2 h`).
-  - Pomeriggio `14:30–17:45` (`85 min` esercizi d'esame misti da `01) Materiale/Soluzioni/` + `20 min` pausa + `85 min` controllo con `solve_circuit.py` e aggiornamento di [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md)). **Stop alle `18:00`.**
+  - **Lunedì mattina (`30 min`):** 1° ascolto del podcast NotebookLM dell'argomento della settimana.
+  - **Lunedì sera (`20–30 min`):** lettura rapida della dispensa + caricamento diretto del PDF su **TheaStudy (`thea.study`)** per fare quiz a risposta multipla.
+  - **Martedì mattina (`30 min`):** 2° ascolto del podcast NotebookLM.
+  - **Mercoledì / Giovedì (`15–20 min`):** richiamo a memoria su foglio bianco (3 definizioni o 1 impostazione a freddo) oppure altro giro di quiz su TheaStudy.
+  - **Venerdì sera:** spazio di recupero libero per imprevisti lavorativi.
+- **Sabato & Domenica (sessioni mirate da `2 h 30` ciascuna):**
+  - **Mattina (`09:30–12:00`):** studio guidato della dispensa + primi esercizi guidati tratti da `teoria-XX` e dalle tracce del prof.
+  - **Pausa pranzo (`12:00–15:30`):** stacco completo `3 h 30`.
+  - **Pomeriggio (`15:30–18:00`):** esercizi d'esame misti da `01) Materiale/Soluzioni/`, controllo con `solve_circuit.py` e aggiornamento di [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md). **Stop alle `18:00`.**
 
 ---
 
 ## 4. Metodo Fisso in 4 Passi per Ogni Esercizio Scritto
 
-1. **Impostazione a freddo (`3 min`, zero calcolatrice):** ridisegna il circuito pulito su carta, segna tutti i versi di tensioni e correnti e scrivi 1 riga: *"Scelgo [Millman / Thévenin / Nodi / ...] perché..."*.
-2. **Svolgimento autonomo (`15–20 min`):** risolvi a libro chiuso. Se resti bloccato oltre `5 min`, guarda solo il primo passaggio della soluzione e richiudila.
+1. **Impostazione fisica prima dei conti (`2–3 min`, zero calcolatrice):** ridisegna il circuito pulito su carta, segna versi di tensioni e correnti (convenzione utilizzatore/generatore), esplicita il comportamento atteso ai limiti ($t=0^+, t\to\infty$ oppure $\omega\to 0, \omega\to\infty$) e scrivi 1 riga: *"Scelgo [Millman / Thévenin / Nodi / ...] perché..."*.
+2. **Svolgimento autonomo (tempi reali):**
+   - **Sera feriale (`15–20 min`):** sola impostazione guidata a freddo + primo passaggio (`05) Prompt/04-prompt-esercizi-guidati.md`, parte A).
+   - **Esercizio breve di lezione (`25–35 min`):** esercizi da `teoria-XX` e `Sofia Gregorio`.
+   - **Esercizio completo d'esame (`45–75 min`):** tracce ufficiali da `01) Materiale/Soluzioni/` (se resti bloccato oltre `5 min`, guarda solo il primo passaggio e richiudi).
 3. **Verifica (`5 min`):** confronta con `01) Materiale/Soluzioni/` controllando sempre [`errata-compiti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1), oppure fai verificare i numeri con `02) Tools/solve_circuit.py`.
-4. **Segna l'errore (`2 min`):** aggiungi 1 riga in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) indicando se è errore di **Concetto** o di **Calcolo**.
+4. **Segna l'errore (`2 min`):** aggiungi 1 riga in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) indicando la causa radice (*Concetto*, *Convenzione/Segno*, o *Calcolo*).
 
 ---
 
@@ -67,4 +70,4 @@
 
 ## 6. Template Fisso — Prompt Audio NotebookLM
 
-Impostazioni fisse su NotebookLM: carica i PDF ufficiali `teoria-XX` + la dispensa PDF dell'argomento (`solo monofase`), poi seleziona **Studio → Audio Overview → Customize → Deep Dive → Italiano**. Il template pronto (`~950–1000` caratteri, 2 speaker + consigli pratici per l'orale) vive in [`audio-prompt-template.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/packs/audio-prompt-template.md); per ogni argomento salviamo il prompt personalizzato + quiz TheaStudy in `03) Dispense/packs/<NN> - <Argomento>.md`.
+Impostazioni fisse su NotebookLM: carica la dispensa PDF del sottoblocco + i PDF ufficiali `teoria-XX` + `Sofia Gregorio Blocco 0X` + `Docsity Blocco 0X` (`solo monofase`), poi seleziona **Studio → Audio Overview → Customize → Deep Dive → Italiano**. Il modello pronto (`<= 1000` caratteri) vive in [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md); per ogni sottoblocco salviamo il pack NotebookLM in `03) Dispense/packs/<01.1> - <Titolo>.md`. Per **TheaStudy (`thea.study`)** carichi direttamente il solo PDF della dispensa.

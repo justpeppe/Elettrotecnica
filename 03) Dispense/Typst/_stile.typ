@@ -92,13 +92,22 @@
   show list: set block(above: 1.05em, below: 1.15em)
   show enum: set block(above: 1.05em, below: 1.15em)
 
+  let cap-counter = counter("dispensa-cap")
   set heading(numbering: none)
-  show heading.where(level: 1): it => block(
-    above: 1.7em,
-    below: 0.85em,
-    sticky: true,
-    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 15pt, weight: "bold", fill: navy, it),
-  )
+  show heading.where(level: 1): it => {
+    cap-counter.step()
+    context {
+      if cap-counter.get().first() > 1 {
+        pagebreak(weak: true)
+      }
+    }
+    block(
+      above: 1.7em,
+      below: 0.85em,
+      sticky: true,
+      text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 15pt, weight: "bold", fill: navy, it),
+    )
+  }
   show heading.where(level: 2): it => block(
     above: 1.35em,
     below: 0.75em,
@@ -152,6 +161,48 @@
 
   body
 }
+
+#let coppia-figure(img1, cap1, img2, cap2) = block(
+  breakable: false,
+  above: 0.9em,
+  below: 0.9em,
+  width: 100%,
+)[
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 14pt,
+    align: center + bottom,
+    [
+      #image(img1, width: 100%)
+      #v(0.3em)
+      #text(size: 9pt, style: "italic", fill: muted)[#cap1]
+    ],
+    [
+      #image(img2, width: 100%)
+      #v(0.3em)
+      #text(size: 9pt, style: "italic", fill: muted)[#cap2]
+    ],
+  )
+]
+
+#let testo-figura(img, cap, img-width: 34%, body) = block(
+  breakable: false,
+  above: 0.85em,
+  below: 0.95em,
+  width: 100%,
+)[
+  #grid(
+    columns: (1fr, img-width),
+    column-gutter: 16pt,
+    align: (left + horizon, center + horizon),
+    [#body],
+    [
+      #image(img, width: 100%)
+      #v(0.3em)
+      #text(size: 9pt, style: "italic", fill: muted)[#cap]
+    ],
+  )
+]
 
 #let fbox(title, accent: blu-accento, body) = showybox(
   breakable: false,

@@ -309,6 +309,16 @@ def validate_file(
                 img_path = os.path.normpath(os.path.join(base_dir, img_rel))
                 if not os.path.exists(img_path):
                     errors.append(f"{rel}:{i+1} Immagine Typst inesistente: {img_rel}")
+            for cm in re.finditer(r'#coppia-figure\(\s*"([^"]+)"\s*,[^,]+,\s*"([^"]+)"', line):
+                for img_rel in cm.groups():
+                    img_path = os.path.normpath(os.path.join(base_dir, img_rel))
+                    if not os.path.exists(img_path):
+                        errors.append(f"{rel}:{i+1} Immagine Typst inesistente in #coppia-figure: {img_rel}")
+            for tm in re.finditer(r'#testo-figura\(\s*"([^"]+)"', line):
+                img_rel = tm.group(1)
+                img_path = os.path.normpath(os.path.join(base_dir, img_rel))
+                if not os.path.exists(img_path):
+                    errors.append(f"{rel}:{i+1} Immagine Typst inesistente in #testo-figura: {img_rel}")
 
             if not in_dispense:
                 continue
@@ -448,13 +458,26 @@ def validate_dispensa(
 
             n_pages = len(PdfReader(pdf_path).pages)
             min_p = 1 if os.path.basename(typ_path).startswith("piano-settimana-") else 2
-            if not (min_p <= n_pages <= 14):
-                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste {min_p}-14 pagine naturali).")
+            if not (min_p <= n_pages <= 28):
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste {min_p}-28 pagine naturali).")
         except Exception as exc:
             errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare pagine PDF ({exc})")
 
     with open(typ_path, encoding="utf-8", errors="ignore") as f_in:
         text = f_in.read()
+
+    if re.match(r"^\d{2}\.\d+\b", os.path.basename(typ_path)):
+        body_before_bib = re.split(r"(?m)^=\s+Bibliografia\b", text, maxsplit=1)[0]
+        body_without_header = re.sub(r"#show:\s*dispensa-doc\.with\([\s\S]*?\)\s*", "", body_before_bib, count=1)
+        inline_src_re = re.compile(
+            r"(?i)(?:\b(?:teoria-\d+|Sofia(?:\s+Gregorio)?|Docsity)\b[^.\n]{0,30}\b(?:p\.|pp\.|pag\.))|"
+            r"(?:\(\s*(?:da\s+)?(?:teoria-\d+|Sofia(?:\s+Gregorio)?|Docsity)\b)"
+        )
+        for raw_line in body_without_header.splitlines():
+            if inline_src_re.search(raw_line):
+                errors.append(
+                    f"{rel_typ}: citazione fonte/pagina fuori da '= Bibliografia' (usa tono manuale naturale): {raw_line.strip()[:80]}"
+                )
 
     cov_typ = os.path.join(_resolve_dispense_root(typ_path), "Typst", "coverage.json")
     cov_root = os.path.join(_resolve_dispense_root(typ_path), "coverage.json")
@@ -472,7 +495,11 @@ def validate_dispensa(
                     if not re.search(rf'#link\(\s*"file://[^"]*/{re.escape(req)}[^"]*\.pdf', text):
                         errors.append(f"{rel_typ}: copertura incompleta, manca link a {req} dichiarato in coverage.json")
                 min_figs = int(entry.get("min_figures", 0))
-                n_figs = len(re.findall(r'\bimage\(\s*"[^"]+"', text))
+                n_figs = (
+                    len(re.findall(r'\bimage\(\s*"[^"]+"', text))
+                    + 2 * len(re.findall(r'#coppia-figure\s*\(', text))
+                    + len(re.findall(r'#testo-figura\s*\(', text))
+                )
                 if n_figs < min_figs:
                     errors.append(f"{rel_typ}: trovate {n_figs} immagini (< {min_figs} minime dichiarate in coverage.json)")
         except Exception as exc:

@@ -20,7 +20,7 @@
 
 ## Skill Locali
 - Esercizi, voto `/30`, guida tracce e dubbi -> [tutor-elettrotecnica](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/tutor-elettrotecnica/SKILL.md)
-- Dispense Typst `2–14` pagine (`user-invoked` / su richiesta) -> [dispensa-typst](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/dispensa-typst/SKILL.md)
+- Dispense Typst `2–28` pagine (`user-invoked` / su richiesta) -> [dispensa-typst](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/dispensa-typst/SKILL.md)
 
 ## Strumenti CLI (`02) Tools/`)
 - `python3 -B "02) Tools/check_env.py"`

@@ -1,10 +1,19 @@
 {
-  "dispense": {},
+  "dispense": {
+    "01.1 - Bipoli, Serie-Parallelo, Partitori e Stella-Triangolo.typ": {
+      "required_teoria": ["teoria-01"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "1-26",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "1-16",
+      "min_figures": 12
+    }
+  },
   "subblocks_plan": {
     "01.1": {
       "teoria": ["teoria-01"],
       "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
-      "sofia_pages": "1-25",
+      "sofia_pages": "1-26",
       "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
       "docsity_pages": "1-16",
       "min_figures": 3

@@ -205,6 +205,28 @@ def _resolve_compiled_pdf(typ_path: str) -> str:
     return os.path.splitext(typ_path)[0] + ".pdf"
 
 
+def _missing_analogia(text: str, sez: str) -> str | None:
+    # A declared section (heading number like "3" or "4.1") must contain #analogia-box before its next same-or-higher heading.
+    lines = re.split(r"(?m)^=\s+Bibliografia\b", text, maxsplit=1)[0].splitlines()
+    head_re = re.compile(r"^(=+)\s+" + re.escape(sez) + r"\.?\s")
+    for start, line in enumerate(lines):
+        match = head_re.match(line)
+        if match:
+            level = len(match.group(1))
+            break
+    else:
+        return f"sezione '{sez}' dichiarata in sezioni_con_analogia ma assente nella dispensa"
+    end = len(lines)
+    for j in range(start + 1, len(lines)):
+        nxt = re.match(r"^(=+)\s", lines[j])
+        if nxt and len(nxt.group(1)) <= level:
+            end = j
+            break
+    if any("#analogia-box" in ln for ln in lines[start:end]):
+        return None
+    return f"sezione '{lines[start].strip()}' senza #analogia-box (richiesta da sezioni_con_analogia in coverage.json)"
+
+
 def _resolve_dispense_root(typ_path: str) -> str:
     typ_dir = os.path.dirname(typ_path)
     return os.path.dirname(typ_dir) if os.path.basename(typ_dir) == "Typst" else typ_dir
@@ -502,6 +524,10 @@ def validate_dispensa(
                 )
                 if n_figs < min_figs:
                     errors.append(f"{rel_typ}: trovate {n_figs} immagini (< {min_figs} minime dichiarate in coverage.json)")
+                for sez in entry.get("sezioni_con_analogia", []):
+                    msg = _missing_analogia(text, str(sez))
+                    if msg:
+                        errors.append(f"{rel_typ}: {msg}")
         except Exception as exc:
             errors.append(f"{rel_typ}: coverage.json non leggibile ({exc})")
 

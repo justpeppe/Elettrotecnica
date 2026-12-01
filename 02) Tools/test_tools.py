@@ -307,6 +307,30 @@ class TestCheckLinksFixtures(unittest.TestCase):
             check_links.validate_dispensa(master_typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, m_errs)
             self.assertEqual(m_errs, [])
 
+    def test_sezioni_con_analogia_required(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            typ_dir = os.path.join(tmp, "Typst")
+            os.makedirs(typ_dir)
+            name = "09.1 - Prova.typ"
+            with open(os.path.join(typ_dir, name), "w", encoding="utf-8") as f_out:
+                f_out.write(
+                    "= 1. Resistori\n#analogia-box(\"Analogia: tubo\")[x]\n== 1.1 Serie\ntesto\n"
+                    "= 2. Induttori\n== 2.1 Serie\ntesto\n== 2.2 Condensatori\n#analogia-box(\"Analogia: serbatoio\")[y]\n"
+                    "= 3. Ultima\ntesto\n= Bibliografia\n#analogia-box(\"fuori\")[z]\n"
+                )
+            _make_blank_pdf(os.path.join(tmp, "09.1 - Prova.pdf"), 2)
+            cov = {"dispense": {name: {"sezioni_con_analogia": ["1", "2.1", "2.2", "3", "4"]}}}
+            with open(os.path.join(typ_dir, "coverage.json"), "w", encoding="utf-8") as f_out:
+                json.dump(cov, f_out)
+
+            errs: list[str] = []
+            check_links.validate_dispensa(os.path.join(typ_dir, name), tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, errs)
+            analogia_errs = [e for e in errs if "analogia" in e.lower()]
+            self.assertEqual(len(analogia_errs), 3, errs)
+            self.assertTrue(any("2.1 Serie" in e for e in analogia_errs))
+            self.assertTrue(any("= 3. Ultima" in e for e in analogia_errs))
+            self.assertTrue(any("'4'" in e and "assente" in e for e in analogia_errs))
+
     def test_no_typst_overrides_outside_stile(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             disp_dir = os.path.join(tmp, "03) Dispense", "Typst")

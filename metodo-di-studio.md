@@ -85,3 +85,4 @@ Ogni problema o miglioria trovati nella review di una dispensa vengono proposti 
 | `2026-11-28` | tutte | Limite del prompt audio portato a `5000` caratteri con struttura completa (persona, 4 parti, formule tipiche a voce) | Accettata | Il box di NotebookLM accetta `5000` caratteri, misurato dallo studente in app |
 | `2026-11-28` | tutte | Restare intorno ai `3000–4000` caratteri invece di usare tutto il box | Rifiutata | Scelta dello studente: non riproporre |
 | `2026-11-28` | tutte | Far ripetere agli host la regola chiave alla fine di ogni parte | Rifiutata | Scelta dello studente: non riproporre |
+| `2026-12-01` | tutte | Regola "formalizza": scrivere come formula le regole che le fonti enunciano solo a parole (es. partitore di tensione con $n$ resistori) | Rifiutata | Se la formula non è negli appunti del prof non va in dispensa: fedeltà letterale alle fonti, non riproporre |

@@ -87,3 +87,5 @@ Ogni problema o miglioria trovati nella review di una dispensa vengono proposti 
 | `2026-11-28` | tutte | Restare intorno ai `3000–4000` caratteri invece di usare tutto il box | Rifiutata | Scelta dello studente: non riproporre |
 | `2026-11-28` | tutte | Far ripetere agli host la regola chiave alla fine di ogni parte | Rifiutata | Scelta dello studente: non riproporre |
 | `2026-12-01` | tutte | Regola "formalizza": scrivere come formula le regole che le fonti enunciano solo a parole (es. partitore di tensione con $n$ resistori) | Rifiutata | Se la formula non è negli appunti del prof non va in dispensa: fedeltà letterale alle fonti, non riproporre |
+| `2026-12-01` | tutte | Un `#analogia-box` per ogni bipolo o collegamento nuovo, dichiarato in `sezioni_con_analogia` e verificato da `check_links.py` | Accettata | Nella 01.1 mancava l'analogia degli induttori; aggiunte le analogie mancanti alla 01.2 |
+| `2026-12-01` | tutte | PDF delle dispense tracciati in git (via Git LFS), committati solo alla versione definitiva | Accettata | Si aprono dal tablet e il `pre-commit` ne controlla il layout; ogni ricompilazione committata pesa circa `3 MB` |

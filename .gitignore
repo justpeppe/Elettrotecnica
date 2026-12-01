@@ -4,3 +4,5 @@ __pycache__/
 .scratch/*
 !.scratch/pdf_index.json
 04) Esercizi/
+.claude/settings.local.json
+.venv/

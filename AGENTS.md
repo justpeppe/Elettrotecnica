@@ -28,5 +28,5 @@ Sorgente in `.agents/skills/`, collegata in `.claude/skills/`.
 - Test: `python3 -B -m unittest discover -s "02) Tools" -p "test_*.py" -v`
 
 ## Commit e versionamento
-- Formato `type(scope): descrizione` (max 15 parole); scope: `dispense`, `tools`, `skills`, `prompt`, `piano`, `materiale`, `config`. Lo verifica `.git/hooks/commit-msg`.
-- Eccezione a `just-develop`: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`, `docs/` e `.scratch/pdf_index.json` restano tracciati (parte del metodo; `check_links.py` legge l'indice).
+- Formato `type(scope): descrizione` (max 15 parole); scope: `dispense`, `tools`, `skills`, `prompt`, `piano`, `materiale`, `config`. Hook versionati in `hooks/git/` (dopo un clone: `git config core.hooksPath hooks/git`).
+- Eccezione a `just-develop`: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`, `docs/`, `hooks/` e `.scratch/pdf_index.json` restano tracciati (parte del metodo; `check_links.py` legge l'indice).

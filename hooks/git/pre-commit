@@ -1,0 +1,115 @@
+#!/bin/sh
+set -eu
+
+# 1. Block staging any path matched by .git/info/exclude
+if [ -f .git/info/exclude ]; then
+  excluded=$(git -c core.quotepath=false ls-files --cached --ignored --exclude-from=.git/info/exclude)
+  if [ -n "$excluded" ]; then
+    printf 'ERROR: staged file(s) match .git/info/exclude:\n%s\n' "$excluded" >&2
+    exit 1
+  fi
+fi
+
+MAX_BYTES=99614720
+WARN_BYTES=52428800
+MAX_TOKENS=5000
+
+run_links=0
+run_tests=0
+staged_pdfs=""
+
+# 2. Check size limits (>95 MB block, >50 MB warn) and py_compile on staged files
+if ! git -c core.quotepath=false diff --cached --name-only --diff-filter=ACM | {
+  rc=0
+  while IFS= read -r path; do
+    [ -z "$path" ] && continue
+    size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
+
+    if [ "$size" -gt "$MAX_BYTES" ]; then
+      printf 'ERROR: staged file exceeds 95 MB (%s bytes): %s\n' "$size" "$path" >&2
+      rc=1
+    elif [ "$size" -gt "$WARN_BYTES" ]; then
+      printf 'WARNING: staged file exceeds 50 MB (%s bytes): %s\n' "$size" "$path" >&2
+    fi
+
+    case "$path" in
+      *.py)
+        if [ -f "$path" ]; then
+          if ! python3 -B -m py_compile "$path"; then
+            printf 'ERROR: python3 -B -m py_compile failed for: %s\n' "$path" >&2
+            rc=1
+          fi
+        fi
+        ;;
+    esac
+  done
+  exit "$rc"
+}; then
+  exit 1
+fi
+
+# 3. Enforce 5,000-token (bytes // 4) cap on NEW staged .py/.md/.sh/.json files
+if ! git -c core.quotepath=false diff --cached --name-only --diff-filter=A | {
+  rc=0
+  while IFS= read -r path; do
+    [ -z "$path" ] && continue
+
+    case "$path" in
+      "01) Materiale/"*|"03) Dispense/"*|docs/*|*.typ|.scratch/pdf_index.json)
+        continue
+        ;;
+    esac
+
+    case "$path" in
+      *.py|*.md|*.sh|*.json)
+        size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
+        tokens=$((size / 4))
+        if [ "$tokens" -gt "$MAX_TOKENS" ]; then
+          printf 'ERROR: new file exceeds %d-token cap (%d tokens, %d bytes): %s\n' "$MAX_TOKENS" "$tokens" "$size" "$path" >&2
+          printf 'Split the file by domain responsibility along a deep module boundary.\n' >&2
+          rc=1
+        fi
+        ;;
+    esac
+  done
+  exit "$rc"
+}; then
+  exit 1
+fi
+
+# 4. Run repo checks on staged .md/.typ/.html, staged dispense PDFs, and 02) Tools/*.py
+while IFS= read -r path; do
+  [ -z "$path" ] && continue
+  case "$path" in
+    *.md|*.typ|*.html|"03) Dispense/Typst/coverage.json")
+      run_links=1
+      ;;
+  esac
+  case "$path" in
+    "03) Dispense/"*.pdf)
+      if [ -f "$path" ]; then
+        if [ "$(basename "$path")" = "Formulario monofase.pdf" ]; then
+          python3 -B "02) Tools/check_layout.py" "$path" --profile formulario
+        else
+          python3 -B "02) Tools/check_layout.py" "$path"
+        fi
+      fi
+      ;;
+  esac
+  case "$path" in
+    "02) Tools/"*.py)
+      run_tests=1
+      ;;
+  esac
+done <<EOF
+$(git -c core.quotepath=false diff --cached --name-only --diff-filter=ACM)
+EOF
+
+if [ "$run_links" -eq 1 ]; then
+  python3 -B "02) Tools/check_links.py"
+fi
+if [ "$run_tests" -eq 1 ]; then
+  python3 -B -m unittest discover -s "02) Tools" -p "test_*.py"
+fi
+
+exit 0

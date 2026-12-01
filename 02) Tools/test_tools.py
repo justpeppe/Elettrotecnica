@@ -543,12 +543,23 @@ class TestLayoutValidator(unittest.TestCase):
             self.assertGreater(len(bad_errs), 0)
 
     def test_pre_commit_exempts_renamed_dispense_dir(self) -> None:
-        hook_path = os.path.join(REPO_ROOT, ".git", "hooks", "pre-commit")
-        if os.path.isfile(hook_path):
-            with open(hook_path, "r", encoding="utf-8") as f_in:
-                hook_txt = f_in.read()
-            self.assertIn('"03) Dispense/"*', hook_txt)
-            self.assertNotIn('"04) Dispense/"*', hook_txt)
+        hook_path = os.path.join(REPO_ROOT, "hooks", "git", "pre-commit")
+        self.assertTrue(os.path.isfile(hook_path), "hooks/git/pre-commit mancante (core.hooksPath = hooks/git)")
+        with open(hook_path, "r", encoding="utf-8") as f_in:
+            hook_txt = f_in.read()
+        self.assertIn('"03) Dispense/"*', hook_txt)
+        self.assertNotIn('"04) Dispense/"*', hook_txt)
+
+    def test_commit_msg_hook_enforces_scopes(self) -> None:
+        hook_path = os.path.join(REPO_ROOT, "hooks", "git", "commit-msg")
+        self.assertTrue(os.path.isfile(hook_path))
+        with tempfile.TemporaryDirectory() as tmp:
+            msg = os.path.join(tmp, "msg")
+            for subject, ok in [("feat(tools): add check", True), ("feat: no scope", False), ("feat(web): bad scope", False)]:
+                with open(msg, "w", encoding="utf-8") as f_out:
+                    f_out.write(subject + "\n")
+                rc = subprocess.run(["sh", hook_path, msg], capture_output=True, cwd=REPO_ROOT).returncode
+                self.assertEqual(rc == 0, ok, subject)
 
 
 if __name__ == "__main__":

@@ -76,6 +76,11 @@ I generatori ideali sono modelli: una batteria vera, se la cortocircuiti, non er
 
 == 2.1 Generatore reale di tensione
 
+#analogia-box("Analogia: la pompa con un tubo stretto interno")[
+  Riprendi la pompa a pressione fissa del capitolo 1, ma immagina che dentro la sua carcassa, prima dell'uscita, ci sia un tratto di tubo stretto. Se all'esterno chiedi poca acqua, il tubo stretto quasi non la frena e all'uscita trovi quasi tutta la pressione della pompa. Più acqua chiedi, più pressione si perde dentro quel tubo stretto e meno ne arriva all'uscita. La pompa è il generatore ideale $E$, il tubo stretto interno è la resistenza interna $r_s$ in serie, la pressione all'uscita è la tensione ai morsetti.
+]
+
+
 Il generatore reale di tensione è un generatore ideale $E$ (indicato in figura con $V_s$) in serie a una resistenza interna $r_s$. Si collega ai morsetti un carico, cioè un resistore utilizzatore $R_L$.
 
 #figure(
@@ -105,6 +110,11 @@ Con riferimento allo schema (a) della figura qui sopra, prendiamo un generatore 
   $ V_0 = E = 12 "V" , quad I_("cc") = 12 / 0.5 = 24 "A" $
 
 == 2.2 Generatore reale di corrente
+
+#analogia-box("Analogia: la pompa con un ricircolo interno")[
+  Riprendi la pompa a portata fissa del capitolo 1, ma immagina un tubo di ricircolo interno che riporta parte dell'acqua dall'uscita all'ingresso della pompa stessa. L'acqua spinta si divide: una parte esce verso il tubo esterno, l'altra torna indietro dal ricircolo senza mai uscire. Se il tubo esterno è largo, quasi tutta l'acqua esce; se è molto stretto, gran parte dell'acqua preferisce il ricircolo. La pompa è il generatore ideale $J$, il ricircolo è la resistenza interna in parallelo, il tubo esterno è il carico.
+]
+
 
 Il generatore reale di corrente è un generatore ideale $J$ (in figura indicato con Is) con in parallelo una resistenza interna: una parte della corrente impressa si richiude dentro il generatore stesso attraverso la resistenza interna e non arriva al carico.
 
@@ -149,6 +159,10 @@ Prendiamo il generatore reale di tensione dello schema (a) della prima figura de
 = 3. Serie e Parallelo di Generatori Ideali
 
 Quando due generatori ideali sono collegati in serie o in parallelo, alcuni collegamenti si semplificano in un solo generatore, altri sono fisicamente impossibili. La regola nasce sempre dalle leggi di Kirchhoff.
+
+#analogia-box("Analogia: pompe ideali in fila e affiancate")[
+  Due pompe a pressione fissa montate una dopo l'altra sullo stesso tubo sommano le loro spinte: è la serie di generatori di tensione. Due pompe a pressione fissa affiancate tra gli stessi due punti, ma che pretendono salti di pressione diversi, chiedono una cosa impossibile, perché tra due punti c'è un solo salto di pressione. Al contrario, due pompe a portata fissa che versano nello stesso tubo sommano le loro portate: è il parallelo di generatori di corrente. Due pompe a portata fissa messe in fila con portate diverse sono impossibili, perché nel punto tra le due l'acqua dovrebbe accumularsi o sparire. L'impossibilità riguarda il modello ideale: le pompe vere hanno perdite interne, ed è il caso del capitolo 4.
+]
 
 == 3.1 Generatori ideali di tensione in serie e in parallelo
 
@@ -213,6 +227,10 @@ Con riferimento ai due schemi della figura di serie (sezione 3.1) e di parallelo
 Con i generatori reali tutti i collegamenti sono possibili, perché la resistenza interna assorbe le differenze. Il metodo è sempre lo stesso: si trasforma ogni generatore nella forma che si combina più facilmente con il collegamento in esame. La regola pratica:
 - in serie conviene avere generatori di tensione (le tensioni si sommano e le resistenze si sommano);
 - in parallelo conviene avere generatori di corrente (le correnti si sommano e le resistenze vanno in parallelo).
+
+#analogia-box("Analogia: le perdite interne fanno da cuscinetto")[
+  Affianca due pompe vere che spingono con pressioni diverse: grazie ai tubi stretti interni non succede nulla di assurdo, un po' d'acqua circola semplicemente dalla pompa più forte verso quella più debole e all'esterno si trova una pressione intermedia. In fila, invece, le spinte si sommano e si sommano anche i tubi stretti. Per combinare due generatori reali conviene prima riscriverli nella forma adatta al collegamento, come le due scatole nere con la stessa targhetta del paragrafo 2.3: dall'esterno non si distinguono, quindi si sceglie quella più comoda.
+]
 
 #figure(
   image("../figures/01.2/reali-sei-schemi.png", width: 88%),
@@ -447,6 +465,11 @@ A volte un generatore ideale si trova in una posizione scomoda: un generatore di
 
 == 7.1 Spostamento di un generatore ideale di tensione
 
+#analogia-box("Analogia: una pompa sul collettore o una pompa per ogni ramo")[
+  Una pompa montata sul collettore, cioè sul tubo comune da cui partono due rami, dà la stessa spinta a entrambi i rami. Se togli quella pompa, ricolleghi il collettore direttamente e monti una pompa identica all'inizio di ciascun ramo, ogni ramo riceve ancora la stessa spinta: per l'acqua che scorre nei rami non è cambiato nulla. L'equivalenza vale per i rami, non per le pompe: ora le pompe sono due e ciascuna spinge solo l'acqua del proprio ramo.
+]
+
+
 #figure(
   image("../figures/01.2/spostamento-e-principio.png", width: 48%),
   caption: [Schema 1: generatore ideale E tra i nodi A e B, a cui sono collegate la rete M e la rete N.],
@@ -486,6 +509,11 @@ Nello schema 1 prendiamo $E = 12 "V"$, e come reti M ed N due resistori $R_M = 4
 2. Dopo lo spostamento (schema 3): due maglie separate, ciascuna con un generatore da $12 "V"$. Nella maglia di sinistra $I_M = 12 \/ 4 = 3 "A"$, in quella di destra $I_N = 12 \/ 6 = 2 "A"$. Tensioni e correnti dei resistori sono identiche: lo spostamento non ha cambiato nulla per le due reti.
 
 == 7.2 Spostamento di un generatore ideale di corrente
+
+#analogia-box("Analogia: un corriere sostituito da due corrieri")[
+  Un corriere porta ogni giorno 10 pacchi dal magazzino B al magazzino A. Lo sostituisci con due corrieri: il primo porta 10 pacchi da B a un terzo magazzino C, il secondo porta 10 pacchi da C ad A. Il magazzino A riceve ancora 10 pacchi, B ne spedisce ancora 10, e C ne riceve e ne spedisce lo stesso numero, quindi il suo saldo non cambia. I magazzini sono i nodi, i corrieri sono i generatori di corrente $I$, il saldo di ogni magazzino è la legge di Kirchhoff alle correnti. Come per la pompa, l'equivalenza vale per il resto della rete, non per i due generatori.
+]
+
 
 #coppia-figure(
   "../figures/01.2/spostamento-j-principio.png",

@@ -86,6 +86,8 @@ while IFS= read -r path; do
       ;;
   esac
   case "$path" in
+    "03) Dispense/modelli/"*)
+      ;;
     "03) Dispense/"*.pdf)
       if [ -f "$path" ]; then
         if [ "$(basename "$path")" = "Formulario monofase.pdf" ]; then

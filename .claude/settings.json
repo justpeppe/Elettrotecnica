@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/02) Tools/check_links.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

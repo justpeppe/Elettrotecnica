@@ -23,7 +23,7 @@
 
 1. **Podcast NotebookLM (introduzione audio al mattino):** si genera seguendo [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md) (pack salvato in `03) Dispense/packs/<01.1> - <Titolo>.md`) caricando i PDF `teoria-XX` + la dispensa del sottoblocco + gli appunti divisi per blocco (`01) Materiale/Appunti/Divisi/`).
 2. **Dispensa e ingresso guidato (sera / prima parte del weekend):** lettura della dispensa sul tablet, poi **1 solo esempio svolto** analizzato passo-passo e **1–2 esercizi a completamento** (*sfumatura progressiva*), passando subito agli esercizi autonomi per evitare l'illusione di competenza.
-3. **Richiamo a memoria e quiz (`15–20 min`, Lun–Gio sera):** lunedì sera caricamento del PDF su **thea.study** per quiz a risposta multipla; martedì/mercoledì sera almeno `1` impostazione scritta su carta a libro chiuso (senza opzioni davanti).
+3. **Richiamo a memoria e quiz (`15–20 min`, Lun–Gio sera / pause da `10 min`):** lunedì sera (o in pausa) quiz a risposta multipla su **NotebookLM** (`Studio → Quizzes`, spuntando la sola dispensa) seguendo [`08-prompt-quiz-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/08-prompt-quiz-notebooklm.md); martedì/mercoledì sera almeno `1` impostazione scritta su carta a libro chiuso (senza opzioni davanti).
 4. **Esercizi progressivi e misti (`60% / 40%`, weekend):**
    - prima gli **esercizi ufficiali del prof** sul blocco corrente (da `teoria-XX`, `Sofia Gregorio` e `01) Materiale/Soluzioni/`);
    - dalla **Settimana 2** in poi, ogni sessione di esercizi mescola **`60%` blocco corrente + `40%` blocchi precedenti**, per allenare la scelta del metodo davanti a un circuito nuovo.
@@ -34,9 +34,9 @@
 
 - **Lunedì–Venerdì (`07:00–21:00` lavoro):**
   - **Lunedì mattina (`30 min`):** 1° ascolto del podcast NotebookLM dell'argomento della settimana.
-  - **Lunedì sera (`20–30 min`):** lettura rapida della dispensa + caricamento diretto del PDF su **TheaStudy (`thea.study`)** per fare quiz a risposta multipla.
+  - **Lunedì sera (`20–30 min`):** lettura rapida della dispensa + quiz a risposta multipla su **NotebookLM** (`Studio → Quizzes → Customize`, spuntando la sola dispensa, `More`, `Medium`).
   - **Martedì mattina (`30 min`):** 2° ascolto del podcast NotebookLM.
-  - **Mercoledì / Giovedì (`15–20 min`):** richiamo a memoria su foglio bianco (3 definizioni o 1 impostazione a freddo) oppure altro giro di quiz su TheaStudy.
+  - **Mercoledì / Giovedì (`15–20 min`):** richiamo a memoria su foglio bianco (3 definizioni o 1 impostazione a freddo) oppure secondo giro di quiz su **NotebookLM** (`Hard`).
   - **Venerdì sera:** spazio di recupero libero per imprevisti lavorativi.
 - **Sabato & Domenica (sessioni mirate da `2 h 30` ciascuna):**
   - **Mattina (`09:30–12:00`):** studio guidato della dispensa + primi esercizi guidati tratti da `teoria-XX` e dalle tracce del prof.
@@ -68,9 +68,10 @@
 
 ---
 
-## 6. Template Fisso — Prompt Audio NotebookLM
+## 6. Template Fissi — Prompt NotebookLM (Audio e Quiz)
 
-Impostazioni fisse su NotebookLM: carica la dispensa PDF del sottoblocco + i PDF ufficiali `teoria-XX` + `Sofia Gregorio Blocco 0X` + `Docsity Blocco 0X` (`solo monofase`), poi seleziona **Studio → Audio Overview → Customize → Deep Dive → Italiano**. Il modello pronto, in versione strutturata (fino a `5000` caratteri, il massimo del box misurato in app il 28 novembre 2026) con persona, struttura in 4 parti e regole di pronuncia delle formule, e in versione corta sotto i `500` caratteri come riserva, vive in [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md); per ogni sottoblocco salviamo il pack NotebookLM in `03) Dispense/packs/<01.1> - <Titolo>.md`. Per **TheaStudy (`thea.study`)** carichi direttamente il solo PDF della dispensa.
+- **Audio Overview:** carica la dispensa PDF del sottoblocco + i PDF ufficiali `teoria-XX` + `Sofia Gregorio Blocco 0X` + `Docsity Blocco 0X` (`solo monofase`), poi seleziona **Studio → Audio Overview → Customize → Deep Dive → Italiano**. Il modello pronto, in versione strutturata (fino a `5000` caratteri, il massimo del box misurato in app il 28 novembre 2026) con persona, struttura in 4 parti e regole di pronuncia delle formule, e in versione corta sotto i `500` caratteri come riserva, vive in [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md); per ogni sottoblocco salviamo il pack NotebookLM in `03) Dispense/packs/<01.1> - <Titolo>.md`.
+- **Quizzes (`Studio → Quizzes → Customize`):** sullo stesso notebook spunta **solo la dispensa PDF** del sottoblocco, imposta **Length → More** e **Difficulty → Medium** (primo giro) o **Hard** (ripasso/sera), e incolla il prompt generico da [`08-prompt-quiz-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/08-prompt-quiz-notebooklm.md) (già compilato nelle relative Schede Operative in `03) Dispense/packs/`).
 
 ---
 

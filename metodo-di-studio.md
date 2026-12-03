@@ -32,6 +32,8 @@
 
 ## 3. Routine Settimanale Anti-Burnout
 
+> **Aggiornamento `3 Dic 2026` (prevale sulle righe sotto):** una dispensa a puntate nelle settimane di lavoro, una dispensa al giorno in `4 h` (`2 + 2`) nei weekend e nei giorni liberi. Calendario in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) §3.
+
 - **Lunedì–Venerdì (`07:00–21:00` lavoro):**
   - **Lunedì mattina (`30 min`):** 1° ascolto del podcast NotebookLM dell'argomento della settimana.
   - **Lunedì sera (`20–30 min`):** lettura rapida della dispensa + quiz a risposta multipla su **NotebookLM** (`Studio → Quizzes → Customize`, spuntando la sola dispensa, `More`, `Medium`).
@@ -90,4 +92,5 @@ Ogni problema o miglioria trovati nella review di una dispensa vengono proposti 
 | `2026-12-01` | tutte | Un `#analogia-box` per ogni bipolo o collegamento nuovo, dichiarato in `sezioni_con_analogia` e verificato da `check_links.py` | Accettata | Nella 01.1 mancava l'analogia degli induttori; aggiunte le analogie mancanti alla 01.2 |
 | `2026-12-01` | tutte | PDF delle dispense tracciati in git (via Git LFS), committati solo alla versione definitiva | Accettata | Si aprono dal tablet e il `pre-commit` ne controlla il layout; ogni ricompilazione committata pesa circa `3 MB` |
 | `2026-12-02` | `01.3` | Migliorie di chiarezza `1/5` (#7 passaggio Ohm generalizzata in KVL, #8 introduzione simbolo a rombo dei controllati, #9A inciso generico senza nodo invisibile, #10 definizione anello esterno / grafo articolato / $G$ vs $\mathbf{G}$, #11 nota maiuscole/minuscole negli schemi CAD, #13 nota p. 16 in Scheda Operativa) | Accettata | Aumentano la leggibilità autonoma a livello `1/5` senza aggiungere immagini a bassa risoluzione |
+| `2026-12-03` | dalla `01.3` | Indice (capitoli e paragrafi) in prima pagina, primo capitolo da pagina 2 (`indice: true`) | Accettata | Richiesta dello studente |
 | `2026-12-02` | `01.3` | Miglioria cosmetica #12 (ritocco frasi per evitare `:` a fine pagina prima di una formula di 1 riga) | Rifiutata | Micro-rifinitura puramente cosmetica non necessaria: non riproporre in casi analoghi |

@@ -1,6 +1,6 @@
 # Piano di Studi per Blocchi d'Esame — `[1945]` Elettrotecnica
 
-> **Come lavoriamo:** vedi [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) (dispense complete con analogie e tutti i passaggi + podcast NotebookLM + quiz su `thea.study` + esercizi ufficiali) e [`ricerca-metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/ricerca-metodo-di-studio.md).
+> **Come lavoriamo:** vedi [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) (dispense complete con analogie e tutti i passaggi + podcast NotebookLM + quiz NotebookLM + esercizi ufficiali) e [`ricerca-metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/ricerca-metodo-di-studio.md).
 > **Registro errori:** vedi [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
 > **Vincolo di programma:** **SOLO MONOFASE / NO TRIFASE** ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)).
 > **Strategia in due fasi (`3+3` settimane):** **Fase 1 (28 Nov – 20 Dic)** su Blocchi `01–04` (oltre l'`85%` dello scritto, obiettivo sicurezza `3/5`); **Fase 2 (21 Dic – 10 Gen)** su Blocco `05`, esercizi misti `60%/40%` e simulazioni `90 min` (obiettivo `4–5/5`). *Date ufficiali appelli 2027*: `unverified`.
@@ -13,11 +13,11 @@ La taratura dei tempi dipende dalla **complessità del contenuto** (non dal solo
 
 | Blocco | Quando | Peso allo scritto (`44` prove) | Sottoblocchi | Pacchetto Fonti | Stato Blocco |
 |---|---|---:|---|---|---|
-| **Blocco 01 — Reti DC Complete** | **Sett. 1** *(28 Nov – 6 Dic)* | `50%` Es. 1 | `01.1`, `01.2`, `01.3`, `01.4` | `teoria-01..07` + [`Sofia 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-01-Reti-DC.pdf#page=1) + [`Docsity 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-01-Reti-DC.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 02 — Transitori 1° Ordine (RC / RL)** | **Sett. 2** *(7 – 13 Dic)* | `45%` Es. 1 | `02.1` | `teoria-26..27 p.1` + [`Sofia 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-02-Transitori.pdf#page=1) + [`Docsity 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-02-Transitori.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 03 — Regime Sinusoidale, Potenza e Rifasamento** | **Sett. 2–3** *(10 – 17 Dic)* | `57%` Es. 2 *(rifas.)* | `03.1`, `03.2`, `03.3` | `teoria-16..20, 22..24` + [`Sofia 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) + [`Docsity 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 04 — Nuclei Magnetici e Mutui Accoppiamenti** | **Sett. 3** *(18 – 20 Dic)* | `68%` Es. 2 *(43% + 25%)* | `04.1`, `04.2` | `teoria-08, 12, 13, 15` + [`Sofia 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-04-Magnetismo-Mutui.pdf#page=1) + [`Docsity 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-04-Magnetismo-Mutui.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 05 — Moduli Orale, Rari e Simulazioni** | **Sett. 4–6** *(21 Dic – 10 Gen)* | Orale + `2%` scr. | `05.1`, `05.2` | `teoria-09..11, 14, 21, 25, 27 p.2, 28..30` + [`Docsity 05`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-05-Orale-Rari.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Orale · `[ ]` Sim. 90m |
+| **Blocco 01 — Reti DC Complete** | *(28 Nov – 6 Dic)* | `50%` Es. 1 | `01.1`, `01.2`, `01.3`, `01.4` | `teoria-01..07` + [`Sofia 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-01-Reti-DC.pdf#page=1) + [`Docsity 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-01-Reti-DC.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
+| **Blocco 02 — Transitori 1° Ordine (RC / RL)** | *(7 – 11 Dic)* | `45%` Es. 1 | `02.1` | `teoria-26..27 p.1` + [`Sofia 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-02-Transitori.pdf#page=1) + [`Docsity 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-02-Transitori.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
+| **Blocco 03 — Regime Sinusoidale, Potenza e Rifasamento** | *(8 – 13 Dic)* | `57%` Es. 2 *(rifas.)* | `03.1`, `03.2`, `03.3` | `teoria-16..20, 22..24` + [`Sofia 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) + [`Docsity 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
+| **Blocco 04 — Nuclei Magnetici e Mutui Accoppiamenti** | *(14 – 19 Dic)* | `68%` Es. 2 *(43% + 25%)* | `04.1`, `04.2` | `teoria-08, 12, 13, 15` + [`Sofia 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-04-Magnetismo-Mutui.pdf#page=1) + [`Docsity 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-04-Magnetismo-Mutui.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
+| **Blocco 05 — Moduli Orale, Rari e Simulazioni** | *(21 – 25 Dic, compiti fino al 10 Gen)* | Orale + `2%` scr. | `05.1`, `05.2` | `teoria-09..11, 14, 21, 25, 27 p.2, 28..30` + [`Docsity 05`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-05-Orale-Rari.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Orale · `[ ]` Sim. 90m |
 
 ---
 
@@ -66,44 +66,22 @@ La taratura dei tempi dipende dalla **complessità del contenuto** (non dal solo
 
 ---
 
-## 3. Agenda Lineare per Settimane (`Lunedì → Domenica`, `80%` Esercizi nel Weekend)
+## 3. Agenda Giorno per Giorno (rivista il `3 Dic 2026`)
 
-> **Regola fissa di ogni settimana (niente avanti-e-indietro):**
-> - **Lunedì – Venerdì:** digerisci la teoria leggera (podcast al mattino + dispensa e quiz su `thea.study` la sera), così arrivi al sabato già pronto.
-> - **Sabato & Domenica (`4 × 2h 30 = 10 ore`):** **solo esercizi a massa su carta** (prima quelli guidati del prof in dispensa, poi tracce ufficiali da `01) Materiale/Soluzioni/`). *Se passi lo scritto (`>= 15/30` su `27`), l'orale viene di conseguenza.*
+Il calendario giorno per giorno è in [`piano-giorno-per-giorno.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/piano-giorno-per-giorno.pdf#page=1) (sorgente `03) Dispense/Typst/piano-giorno-per-giorno.typ`).
 
-### Avvio Rapido — Domani (Domenica 29 Novembre, tarato su livello `1/5`)
-| Fascia | Sottoblocco | Ripartizione Reale (`150 min`) | Traguardo |
-|---|---|---|---|
-| `09:30–12:00` | **`01.1`** *(Bipoli, Partitori, $Y\leftrightarrow\Delta$)* | `20 min` podcast `01.1` + `50 min` Dispensa `01.1` + `10 min` pausa + `70 min` **`2` esercizi guidati** fatti bene su carta | Imposti partitori e $Y\leftrightarrow\Delta$ senza salti |
-| `15:30–18:00` | **`01.2`** *(Generatori e Spostamento)* | `20 min` podcast `01.2` + `55 min` Dispensa `01.2` + `10 min` pausa + `65 min` **`2` esercizi guidati** su $E \leftrightarrow J$ e spostamento | Converti $E \leftrightarrow J$ e riconosci il prevalente |
+> **Regole:** nelle settimane di lavoro **una dispensa a puntate** (circa `5–10` pagine per sera, podcast e quiz NotebookLM); nei weekend e nei giorni liberi (`8 Dic`, `24–27 Dic`, `31 Dic – 3 Gen`) **una dispensa al giorno in `4 h`** (`2 + 2`) con quiz, finché ce ne sono, poi esercizi e compiti.
 
-### Settimana 1 (`Lun 30 Nov – Dom 6 Dic`) — **Blocco 01: Reti DC Complete (`50%` Es. 1)**
-- **Lun 30 Nov – Ven 4 Dic (`Lun–Ven`):**
-  - *Lunedì:* podcast `01.3` (mattina) + lettura rapida Dispensa `01.3` e caricamento PDF/quiz su `thea.study` (sera).
-  - *Martedì–Giovedì:* `2°` podcast `01.3` + lettura Dispensa `01.4` + **`15–20 min` di sola impostazione guidata + primo passaggio** (con `05) Prompt/04-prompt-esercizi-guidati.md` parte A) per tenere la mano allenata senza sovraccaricarti.
-  - *Venerdì:* spazio di recupero libero (o podcast `01.4`).
-- **Sab 5 – Dom 6 Dic (`Sab–Dom`, `10 ore` di esercizi a massa):**
-  - *Sabato mattina (`09:30–12:00`):* esercizi guidati su `01.4` (Thévenin/Norton con generatore controllato).
-  - *Sabato pomeriggio (`15:30–18:00`):* **Es. 1 d'esame** da [`2025-11-25`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-11-25.pdf#page=1) e [`2025-01-23`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-01-23.pdf#page=1).
-  - *Domenica mattina (`09:30–12:00`):* **Es. 1 d'esame** da [`2024-11-27`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-11-27.pdf#page=1) e [`2024-09-20`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-20.pdf#page=1) + verifica numeri con `solve_circuit.py`.
-  - *Domenica pomeriggio (`15:30–18:00`):* correzione errori in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) + preparazione rapida podcast `02.1`. **Blocco 01 chiuso (`3/5`).**
+| Periodo | A puntate (lavoro) | Giorni liberi |
+|---|---|---|
+| `3–6 Dic` | fine `01.2` | `01.3`, `01.4` |
+| `7–13 Dic` | `02.1` | `03.1` (`8 Dic`), `03.2`, `03.3` |
+| `14–20 Dic` | `04.1` | `04.2`, verifica scritta il `20 Dic` (obiettivo `18–20/30`) |
+| `21–27 Dic` | `05.1` | `05.2` (`24–25 Dic`), esercizi (`26–27 Dic`) |
+| `28 Dic – 3 Gen` | richiamo serale | compiti a tempo (`31 Dic – 3 Gen`) |
+| `4–10 Gen` | orale e lacune | ultimo compito (`9 Gen`) |
 
-### Settimana 2 (`Lun 7 – Dom 13 Dic`) — **Blocco 02 (`Transitori RC/RL`, `45%` Es. 1) + Avvio Blocco 03 (`Fasori & AC`)**
-- **Lun–Ven:** podcast + dispense + quiz `thea.study` su `02.1` (Transitori RC/RL) e `03.1` (Fasori efficaci).
-- **Sab–Dom (`10 ore` di esercizi a massa):** `6` ore su **Es. 1 Transitori** ([`2025-09-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-09-09.pdf#page=1), [`2025-01-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-01-09.pdf#page=1), [`2026-07-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1)) + `2.5` ore su **Fasori/AC (`03.1–03.2`)** + `1.5` ore su **1 Es. 1 DC** di richiamo.
-
-### Settimana 3 (`Lun 14 – Dom 20 Dic`) — **Chiusura Blocco 03 (`Potenza & Rifasamento`) + Blocco 04 (`Nuclei & Mutui`)**
-- **Lun–Ven:** podcast + dispense + quiz `thea.study` su `03.3` (Boucherot & Rifasamento) e `04.1–04.2` (Nuclei con traferro & Mutui).
-- **Sab–Dom (`10 ore` di esercizi a massa):** **Es. 2 completi d'esame** (Nuclei/Mutui + Rifasamento) da [`2024-09-04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-04.pdf#page=1), [`2024-06-19`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-06-19.pdf#page=1), [`2025-07-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-07-02.pdf#page=1) + `1` richiamo Transitori.
-- **Risultato al 20 Dicembre:** hai già coperto e fatto esercizi su **tutto ciò che fa l'`85%+` dello scritto (`Blocchi 01–04`)**.
-
-### Settimane 4–5 (`Lun 21 Dic – Dom 3 Gen`) — **Blocco 05 (`Orale e Rari`) + Esercizi Misti d'Esame**
-- **Lun–Ven:** dispense/podcast leggeri su `05.1` (Maxwell, Risonanza) e `05.2` (RLC/Laplace, Fourier, Linee).
-- **Sab–Dom:** esercizi misti completi (`Es. 1 + Es. 2`) dalle prove 2021–2026, chiudendo le lacune residue in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
-
-### Settimana 6 (`Lun 4 – Dom 10 Gen`) — **Simulazioni Cronometrate (`90 min`) + Rifinitura Orale**
-- Almeno **`3` prove scritte complete cronometrate (`90 min`)**, verifica su `solve_circuit.py`, ripasso orale sui 4 punti critici e **alleggerimento finale** il `9–10 Gennaio`.
+Fino al `19 Dic` gli esercizi stanno in un'ora facoltativa nei giorni liberi: senza quella, il `20 Dic` è il primo scritto su carta.
 
 ---
 

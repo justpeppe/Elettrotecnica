@@ -4,6 +4,7 @@
   short-title: "Blocco 01 · Sottoblocco 01.3 · Solo Monofase",
   title: "Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli",
   subtitle: "Dispensa completa da zero — [1945] Elettrotecnica (UniME, Prof. B. Azzerboni)",
+  indice: true,
 )
 
 = 1. Topologia delle Reti e Leggi di Kirchhoff

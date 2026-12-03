@@ -70,7 +70,7 @@
   below: 1.0em,
 )[#body]
 
-#let dispensa-doc(title: "", short-title: none, subtitle: none, body) = {
+#let dispensa-doc(title: "", short-title: none, subtitle: none, indice: false, body) = {
   set page(
     paper: "a4",
     margin: (x: 2.8cm, top: 2.5cm, bottom: 2.5cm),
@@ -148,6 +148,18 @@
     fill: navy,
   )
   show table: set block(above: 0.9em, below: 1.1em)
+
+  // Indice in prima pagina (capitoli e paragrafi), il primo capitolo parte dalla pagina dopo.
+  if indice {
+    block(below: 0.8em, text(size: 12pt, weight: "bold", fill: navy)[Indice])
+    {
+      set par(leading: 0.80em, spacing: 0.80em)
+      show outline.entry.where(level: 1): it => block(above: 1.15em, text(weight: "semibold", fill: navy, it))
+      show outline.entry: set text(size: 10pt)
+      outline(title: none, depth: 2, indent: 1.2em)
+    }
+    pagebreak(weak: true)
+  }
 
   show figure.where(kind: image): it => block(
     above: 0.9em,
@@ -321,3 +333,60 @@
   v(-2.4em)
   body
 }
+
+// Piano di studi giorno per giorno, stile design-notion.md: carta calda, schede bianche, un solo blu, bollini colorati
+#let tipi-giorno = (
+  settimana: ("Dispensa a puntate", rgb("#2a9d99")),
+  pieno: ("Dispensa intera", rgb("#d6b6f6")),
+  esercizi: ("Esercizi e compiti", rgb("#dd5b00")),
+  verifica: ("Verifica", rgb("#ff64c8")),
+  leggero: ("Leggero", rgb("#a39e98")),
+)
+
+#let bollino(tipo) = box(width: 7pt, height: 7pt, radius: 4pt, fill: tipi-giorno.at(tipo).at(1))
+
+#let piano-notion-doc(title: "", subtitle: "", body) = {
+  set page(
+    paper: "a4",
+    margin: (x: 1.7cm, top: 1.6cm, bottom: 1.6cm),
+    fill: rgb("#f6f5f4"),
+    footer: align(center, context text(size: 8.5pt, fill: rgb("#615d59"))[#counter(page).display("1")]),
+  )
+  set text(font: ("Inter", "Helvetica Neue"), size: 9.5pt, fill: rgb("#31302e"), lang: "it")
+  set par(leading: 0.72em, spacing: 0.9em, justify: false)
+
+  block(width: 100%, fill: rgb("#213183"), radius: 12pt, inset: 18pt, below: 12pt)[
+    #text(size: 21pt, weight: "bold", tracking: -0.6pt, fill: white)[#title]
+    #v(2pt)
+    #text(size: 9.5pt, fill: white)[#subtitle]
+  ]
+  block(below: 10pt, for (k, v) in tipi-giorno [#bollino(k) #h(3pt) #v.at(0) #h(12pt)])
+  body
+}
+
+#let scheda-notion(body) = block(width: 100%, fill: white, stroke: 0.75pt + rgb("#e6e6e6"), radius: 8pt, inset: 12pt, below: 10pt, body)
+
+#let settimana-notion(titolo, obiettivo, ..giorni) = {
+  block(sticky: true, above: 14pt, below: 7pt)[
+    #text(size: 13pt, weight: "bold", tracking: -0.3pt, fill: black)[#titolo]
+    #linebreak()
+    #text(fill: rgb("#615d59"))[#obiettivo]
+  ]
+  for g in giorni.pos() {
+    block(width: 100%, breakable: false, fill: white, stroke: 0.75pt + rgb("#e6e6e6"), radius: 8pt, inset: (x: 11pt, y: 9pt), below: 5pt)[
+      #grid(
+        columns: (66pt, 1fr),
+        column-gutter: 10pt,
+        [#bollino(g.tipo) #h(3pt) #text(weight: "semibold", fill: black)[#g.data]],
+        grid(
+          columns: (50pt, 1fr),
+          column-gutter: 8pt,
+          row-gutter: 7pt,
+          ..g.fasce.map(f => (text(fill: rgb("#615d59"))[#f.at(0)], f.at(1))).flatten(),
+        ),
+      )
+    ]
+  }
+}
+
+#let giorno(data, tipo, ..fasce) = (data: data, tipo: tipo, fasce: fasce.pos())

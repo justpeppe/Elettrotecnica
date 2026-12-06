@@ -85,7 +85,7 @@
   )
   show math.equation: set text(font: "STIX Two Math")
   show raw: set text(font: ("JetBrains Mono", "Menlo"), size: 9.5pt)
-  set par(leading: 0.80em, spacing: 0.80em, justify: true)
+  set par(leading: 0.74em, spacing: 0.76em, justify: true)
   set list(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 7pt)
   set enum(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 7pt)
   show list: set block(above: 0.7em, below: 0.8em)

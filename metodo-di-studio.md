@@ -94,3 +94,16 @@ Ogni problema o miglioria trovati nella review di una dispensa vengono proposti 
 | `2026-12-02` | `01.3` | Migliorie di chiarezza `1/5` (#7 passaggio Ohm generalizzata in KVL, #8 introduzione simbolo a rombo dei controllati, #9A inciso generico senza nodo invisibile, #10 definizione anello esterno / grafo articolato / $G$ vs $\mathbf{G}$, #11 nota maiuscole/minuscole negli schemi CAD, #13 nota p. 16 in Scheda Operativa) | Accettata | Aumentano la leggibilità autonoma a livello `1/5` senza aggiungere immagini a bassa risoluzione |
 | `2026-12-03` | dalla `01.3` | Indice (capitoli e paragrafi) in prima pagina, primo capitolo da pagina 2 (`indice: true`) | Accettata | Richiesta dello studente |
 | `2026-12-02` | `01.3` | Miglioria cosmetica #12 (ritocco frasi per evitare `:` a fine pagina prima di una formula di 1 riga) | Rifiutata | Micro-rifinitura puramente cosmetica non necessaria: non riproporre in casi analoghi |
+| `2026-12-06` | dalla `01.3` | Profilo manuale universitario (`Times New Roman` `12pt`, giustificato, interlinea `1.35`, margini `2.5cm`, `pagebreak` sui capitoli `=`), analogie con `#intuizione[...]` (filetto blu sinistro, supera `#analogia-box` del `2026-12-01`), via `= Bibliografia` dal PDF (fonti in `packs/`), esempi svolti mantenuti tutti ma compattati con `#passo[...]` | Accettata | Rendere le dispense più naturali, leggere e scansionabili per lo studio serale a livello `1/5` |
+
+---
+
+## 8. Regole Calendario & Ritmo Reale (`6 Dic 2026`, Esame `16 Gen 2027`)
+- **Obiettivo:** chiudere il programma entro il **`6 Gennaio 2027`** per avere `9–10` giorni pieni (`7–15 Gen`) di simulazioni cronometrate `90 min` e ripasso `lacune.md`.
+- **Tetto dispense snelle (`02.1..05.2`):** massimo **`20` pagine** (`14–18 pp` per `02.1..04.2`, `12–15 pp` per `05.1–05.2`), `1` esempio pulito per formula.
+- **Ritmo realistico (livello `1/5`):** `3–4 pp` in `45 min` serali (`21:00–21:45`); nei giorni liberi fasce **`09:30–12:00`** e **`15:30–18:00`** (con pausa interna da `10 min`).
+- **Sport zero-attrito fino all'esame:** `30 min` movimento a casa / camminata veloce + doccia (`19:15–20:00`) al rientro da Taormina; re-iscrizione in palestra dopo il `16 Gen`.
+- **Igiene Google / Apple Calendar (`5` categorie visibili + logistica neutra):**
+  - `LAVORO` (solo turni XDEVEL), `UNIVERSITÀ` (blocchi studio `>= 45 min`), `SCADENZE / ESAMI` (solo scadenze/milestone in rosso), `SPORT / SALUTE / PASTI` (solo movimento/sport in verde), `SVAGO / TEMPO LIBERO`, `Giuseppe Trimarchi` (grigio neutro: viaggi + pasti, così non ci sono mai blocchi consecutivi dello stesso colore).
+  - **Titoli eventi `<= 22` caratteri in italiano naturale:** usa sempre `Dispensa 01.2 (19-22)` e `Blocco 01` (mai sigle come `B01`); dettagli e trigger *Se-Allora* nelle note; attività `< 15–20 min` nei **Promemoria**.
+  - **Palette consigliata Dark Mode (Tokyo Night):** Lavoro `#7AA2F7`, Università `#BB9AF7`, Scadenze `#F7768E`, Sport/Pasti `#9ECE6A`, Svago `#E0AF68`.

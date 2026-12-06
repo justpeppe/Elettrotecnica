@@ -15,9 +15,7 @@ Le f.e.m. presenti in una rete si distinguono in due categorie: le f.e.m. estern
 
 == 1.1 Nodi, rami, maglie e teoria dei grafi
 
-#analogia-box("Analogia: la mappa stradale di una città")[
-  Immagina la mappa di una città fatta solo di incroci e strade a senso unico. Ogni incrocio è un nodo, ogni tratto di strada diretto tra due incroci è un ramo (o lato), e ogni giro ad anello che ti riporta all'incrocio di partenza senza percorrere due volte la stessa strada è una maglia. Se chiudi con una transenna il numero minimo di strade necessario a dividere la città in due zone che non comunicano più tra loro, hai creato un insieme di taglio: tutte le auto che passano da una zona all'altra devono attraversare quelle strade transennate.
-]
+#intuizione[Immagina la mappa di una città fatta solo di incroci e strade a senso unico. Ogni incrocio è un nodo, ogni tratto di strada diretto tra due incroci è un ramo (o lato), e ogni giro ad anello che ti riporta all'incrocio di partenza senza percorrere due volte la stessa strada è una maglia. Se chiudi con una transenna il numero minimo di strade necessario a dividere la città in due zone che non comunicano più tra loro, hai creato un insieme di taglio: tutte le auto che passano da una zona all'altra devono attraversare quelle strade transennate.]
 
 Per descrivere la forma di un circuito indipendentemente dai componenti che contiene si usa il suo grafo: un insieme di punti detti nodi collegati da segmenti detti lati (o rami). Se su ogni lato fissiamo una freccia di orientazione (che vale sia per la corrente sia per la tensione secondo la convenzione dei riferimenti associati, cioè la convenzione dell'utilizzatore), otteniamo un grafo orientato. Un grafo si dice connesso se è possibile andare da qualunque nodo a qualunque altro seguendo i lati; se invece ha un solo nodo si dice grafo degenere. Una parte del grafo si chiama sottografo.
 
@@ -40,9 +38,7 @@ $ l = b - n + 1 $
 
 == 1.2 Prima legge di Kirchhoff ai nodi (KCL)
 
-#analogia-box("Analogia: il bivio idraulico senza perdite")[
-  Immagina un raccordo tra cinque tubi pieni d'acqua, senza serbatoi né perdite. Ogni secondo, tutta l'acqua che entra dai tubi d'ingresso deve uscire dai tubi di uscita: se entrano 10 litri al secondo in totale, ne devono uscire esattamente 10 litri al secondo. Nel raccordo non si crea e non si accumula acqua; allo stesso modo in un nodo elettrico non si crea e non si accumula carica.
-]
+#intuizione[Immagina un raccordo tra cinque tubi pieni d'acqua, senza serbatoi né perdite. Ogni secondo, tutta l'acqua che entra dai tubi d'ingresso deve uscire dai tubi di uscita: se entrano 10 litri al secondo in totale, ne devono uscire esattamente 10 litri al secondo. Nel raccordo non si crea e non si accumula acqua; allo stesso modo in un nodo elettrico non si crea e non si accumula carica.]
 
 Enunciato (Prima legge di Kirchhoff, o KCL / LKC): se in un nodo non esiste capacità di generare o accumulare cariche elettriche, la somma algebrica delle correnti entranti e uscenti dal nodo è nulla. In modo equivalente (forma aritmetica), la somma delle correnti entranti è uguale alla somma delle correnti uscenti.
 
@@ -60,9 +56,7 @@ Dipendenza lineare delle equazioni ai nodi: in una rete con $n$ nodi, le equazio
 
 == 1.3 Seconda legge di Kirchhoff alle maglie (KVL)
 
-#analogia-box("Analogia: una passeggiata in montagna con ritorno al punto di partenza")[
-  Parti dal rifugio A, sali al passo B (+300 m), sali ancora alla cima C (+200 m), scendi al lago D (-400 m) e rientri al rifugio A (-100 m). Quando torni esattamente al punto di partenza, la somma algebrica di tutte le salite e discese di quota è per forza zero: $+300 + 200 - 400 - 100 = 0$. In un circuito il potenziale elettrico è la quota, i generatori sono gli impianti di risalita e i resistori sono le discese: lungo qualunque percorso chiuso la somma delle variazioni di tensione è zero.
-]
+#intuizione[Parti dal rifugio A, sali al passo B (+300 m), sali ancora alla cima C (+200 m), scendi al lago D (-400 m) e rientri al rifugio A (-100 m). Quando torni esattamente al punto di partenza, la somma algebrica di tutte le salite e discese di quota è per forza zero: $+300 + 200 - 400 - 100 = 0$. In un circuito il potenziale elettrico è la quota, i generatori sono gli impianti di risalita e i resistori sono le discese: lungo qualunque percorso chiuso la somma delle variazioni di tensione è zero.]
 
 Enunciato (Seconda legge di Kirchhoff, o KVL / LKT): lungo qualunque maglia chiusa di un circuito, la somma algebrica delle differenze di potenziale incontrate è nulla (fisicamente significa che il lavoro compiuto dal campo elettrico su una carica lungo un percorso chiuso è nullo). In forma operativa con resistori e f.e.m., la somma algebrica delle f.e.m. agenti lungo la maglia è uguale alla somma algebrica delle cadute di tensione resistive.
 
@@ -88,9 +82,7 @@ Applicare le leggi di Kirchhoff sembra immediato, ma nelle reti con molte maglie
 
 == 2.1 Conteggio delle equazioni indipendenti e Regola del Taglio
 
-#analogia-box("Analogia: sbarrare un sentiero per volta nella rete dei sentieri")[
-  Immagina una rete di sentieri chiusi che formano tanti anelli intrecciati. Se vuoi essere sicuro di aver elencato tutti i giri indipendenti senza mai ripetere una combinazione di giri già contati, scegli un giro, lo annoti e poi sbarri un sentiero di quel giro. Ogni sbarramento elimina esattamente un giro senza staccare la rete. Quando non riesci più a fare nessun percorso chiuso, hai trovato esattamente tutti i giri indipendenti: né uno di più, né uno di meno.
-]
+#intuizione[Immagina una rete di sentieri chiusi che formano tanti anelli intrecciati. Se vuoi essere sicuro di aver elencato tutti i giri indipendenti senza mai ripetere una combinazione di giri già contati, scegli un giro, lo annoti e poi sbarri un sentiero di quel giro. Ogni sbarramento elimina esattamente un giro senza staccare la rete. Quando non riesci più a fare nessun percorso chiuso, hai trovato esattamente tutti i giri indipendenti: né uno di più, né uno di meno.]
 
 Consideriamo un circuito con $r$ rami e $n$ nodi. Le incognite sono le $r$ correnti di ramo, quindi servono $r$ equazioni linearmente indipendenti:
 - dalle KCL ai nodi ricaviamo esattamente $(n - 1)$ equazioni indipendenti;
@@ -103,7 +95,7 @@ Procedimento della Regola del Taglio:
 4. Ripeti fino a eliminare tutte le maglie chiuse (al termine resta un grafo connesso privo di cicli, detto albero, e avrai eseguito esattamente $r - n + 1$ tagli).
 
 #figure(
-  image("../figures/01.3/01.3_fig02_regola_taglio_grafo.png", width: 84%),
+  image("../figures/01.3/01.3_fig02_regola_taglio_grafo.png", width: 68%),
   caption: [Sequenza grafica della Regola del Taglio (passi 1–5) su una rete con 5 nodi (A, B, C, D, E) e 8 rami.],
 )
 
@@ -114,7 +106,7 @@ Commento della figura: nel grafo 1 ci sono $n = 5$ nodi (A, B, C, D, E) e $r = 8
 Applichiamo la Regola del Taglio a una rete con $n = 2$ nodi (nodo 1 in alto e nodo 2 in basso) e $r = 3$ rami in parallelo: il ramo sinistro ha $V_1$ e $R_1$ con corrente $I_1$ entrante nel nodo 1; il ramo centrale ha $R_3$ con corrente $I_3$ da 1 verso 2; il ramo destro ha $R_2$ e $V_2$ con corrente $I_2$ uscente dal nodo 1 verso destra.
 
 #figure(
-  image("../figures/01.3/01.3_fig03_esempio_taglio_abc.png", width: 86%),
+  image("../figures/01.3/01.3_fig03_esempio_taglio_abc.png", width: 68%),
   caption: [A) Circuito completo con 2 nodi e 3 rami; B) Circuito dopo il primo taglio sul ramo sinistro; C) Grafo residuo privo di maglie dopo il secondo taglio sul ramo destro.],
 )
 
@@ -154,7 +146,7 @@ Dati: $E_1 = 10 "V"$, $R_1 = 1 Omega$, $R = R_3 = 4 Omega$, $E_2 = 5 "V"$, $R_2 
   Descrizione dello schema: ci sono due nodi, A in alto e B in basso, e tre rami in parallelo tra loro. Nel ramo sinistro $E_1$ (polo positivo in alto, barretta lunga) è in serie a $R_1$ con corrente $I_1$ entrante in A. Nel ramo centrale c'è $R$ (chiamato anche $R_3$) con corrente $I_3$ diretta da A verso B. Nel ramo destro $E_2$ (barretta lunga in alto) è in serie a $R_2$ con corrente $I_2$ entrante in A (freccia verso sinistra).
 ]
 
-=== Passo 1 — Conteggio e scrittura del sistema di Kirchhoff
+#passo[Passo 1 — Conteggio e scrittura del sistema di Kirchhoff.]
 
 Abbiamo $n = 2$ nodi e $r = 3$ rami, senza generatori di corrente: servono $n - 1 = 1$ KCL e $r - (n - 1) = 2$ KVL.
 1. KCL al nodo A (entranti = uscenti):
@@ -164,7 +156,7 @@ Abbiamo $n = 2$ nodi e $r = 3$ rami, senza generatori di corrente: servono $n - 
 3. KVL alla maglia esterna (percorrenza antioraria: da A scendiamo su $E_1$ e $R_1$ fino a B, poi risaliamo su $R_2$ ed $E_2$ fino ad A): $E_1$ è discorde, $I_1$ è discorde, $I_2$ è concorde, $E_2$ è concorde, quindi:
   $ -E_1 + E_2 = -R_1 I_1 + R_2 I_2 arrow.r.double E_2 - R_2 I_2 + R_1 I_1 - E_1 = 0 arrow.r.double I_1 - 2 I_2 = 5 $
 
-=== Passo 2 — Risoluzione algebrica del sistema
+#passo[Passo 2 — Risoluzione algebrica del sistema.]
 
 Dalla terza equazione ricaviamo $I_1$ in funzione di $I_2$:
 $ I_1 = 5 + 2 I_2 $
@@ -178,7 +170,7 @@ $ I_3 = I_1 + I_2 = 20 / 7 - 15 / 14 = (40 - 15) / 14 = 25 / 14 approx 1.786 "A"
 La tensione tra i nodi A e B vale quindi:
 $ V_(A B) = R_3 I_3 = 4 dot 25 / 14 = 50 / 7 approx 7.143 "V" $
 
-=== Passo 3 — Bilancio delle potenze (verifica)
+#passo[Passo 3 — Bilancio delle potenze (verifica).]
 
 #testo-figura(
   "../figures/01.3/01.3_fig15_sofia_es1_potenze.png",
@@ -212,7 +204,7 @@ Dati: $E_1 = 2 "V"$, $R_1 = 1 Omega$, $R = 10 Omega$, $R_J = 20 Omega$, e un gen
 
 Commento degli schemi: i punti D e H in alto sono collegati da un semplice filo senza componenti, quindi formano un unico nodo topologico ($D equiv H$); lo stesso vale in basso per F e M ($F equiv M$). I nodi sono dunque $n = 2$ e i rami sono $r = 4$ (il ramo sinistro $E_1$–$R_1$ con corrente $I_1$, indicata $I$ in figura, entrante in D; il ramo centrale $R$ con corrente $I_R$ verso l'alto, entrante in D; il ramo $R_J$ con corrente $I_(R J)$ uscente da H verso il basso; il ramo destro con $J$ uscente da H verso il basso). Poiché la corrente del ramo con $J$ è nota, le incognite sono $r - 1 = 3$ ($I_1, I_R, I_(R J)$). Servono $n - 1 = 1$ KCL e $3 - 1 = 2$ KVL, evitando la maglia con $J$.
 
-=== Passo 1 — Scrittura delle equazioni con la Regola del Taglio
+#passo[Passo 1 — Scrittura delle equazioni con la Regola del Taglio.]
 
 1. KCL al nodo superiore ($D equiv H$, entranti positive):
   $ I_1 + I_R - I_(R J) - J = 0 $
@@ -222,7 +214,7 @@ Commento degli schemi: i punti D e H in alto sono collegati da un semplice filo 
 3. Seconda KVL sulla maglia residua senza generatori di corrente $(F - R - D - H - R_J - M - F)$, percorsa in senso orario ($I_R$ concorde, $I_(R J)$ concorde, nessuna f.e.m.):
   $ R I_R + R_J I_(R J) = 0 arrow.r.double 10 I_R + 20 I_(R J) = 0 arrow.r.double I_R = -2 I_(R J) $
 
-=== Passo 2 — Risoluzione per Caso a ($J = 2 "A"$) e Caso b ($J = 1 "A"$)
+#passo[Passo 2 — Risoluzione per Caso a ($J = 2 "A"$) e Caso b ($J = 1 "A"$).]
 
 Sostituiamo $I_R = -2 I_(R J)$ in $I_1 = 2 + 10 I_R$:
 $ I_1 = 2 + 10 (-2 I_(R J)) = 2 - 20 I_(R J) $
@@ -238,7 +230,7 @@ $ (2 - 20 I_(R J)) + (-2 I_(R J)) - I_(R J) = J arrow.r.double 2 - 23 I_(R J) = 
   $ I_1 = 2 - 20 / 23 = (46 - 20) / 23 = 26 / 23 approx 1.130 "A" $
   Controllo KCL: $26/23 - 2/23 - 1/23 - 1 = 23/23 - 1 = 0$.
 
-=== Passo 3 — Tensione ai capi di J e potenze nel Caso b ($J = 1 "A"$)
+#passo[Passo 3 — Tensione ai capi di J e potenze nel Caso b ($J = 1 "A"$).]
 
 Per trovare la tensione $V_(H M)$ ai capi del generatore di corrente $J$, usiamo uno qualsiasi dei rami in parallelo tra i nodi $D equiv H$ e $F equiv M$ (ad esempio il ramo $E_1$–$R_1$):
 $ V_(H M) = V_(D F) = E_1 - R_1 I_1 = 2 - 1 dot 26 / 23 = 20 / 23 approx 0.870 "V" $
@@ -261,9 +253,7 @@ Con Kirchhoff diretto, una rete con 4 nodi e 6 rami richiede un sistema di 6 equ
 
 == 3.1 Procedimento in 6 passi in assenza di generatori di tensione
 
-#analogia-box("Analogia: le altitudini sul livello del mare")[
-  Per misurare l'altezza di tutte le montagne di una regione non serve ricordare la differenza di quota tra ogni coppia di cime: basta fissare lo zero sul livello del mare e dare a ogni cima la sua altitudine. Da quelle sole altitudini ricavi subito il dislivello tra due cime qualunque facendo una semplice sottrazione. Nell'analisi nodale il livello del mare è il nodo di riferimento (massa, potenziale zero) e le altitudini sono i potenziali nodali $v_1, v_2, dots$
-]
+#intuizione[Per misurare l'altezza di tutte le montagne di una regione non serve ricordare la differenza di quota tra ogni coppia di cime: basta fissare lo zero sul livello del mare e dare a ogni cima la sua altitudine. Da quelle sole altitudini ricavi subito il dislivello tra due cime qualunque facendo una semplice sottrazione. Nell'analisi nodale il livello del mare è il nodo di riferimento (massa, potenziale zero) e le altitudini sono i potenziali nodali $v_1, v_2, dots$]
 
 Quando nella rete sono presenti resistori e generatori di corrente (ma nessun generatore di tensione), l'analisi nodale si svolge in 6 passi fissi:
 1. Scegli un nodo come nodo di riferimento (o massa, simbolo di terra): il suo potenziale è posto uguale a zero. Conviene scegliere il nodo su cui converge il maggior numero di rami.
@@ -296,9 +286,7 @@ $ mat(G_1 + G_2, -G_2; -G_2, G_2 + G_3) vec(v_1, v_2) = vec(I_1 - I_2, I_2) $
 
 == 3.2 Generatori di tensione nell'analisi nodale: riferimento e Supernodo
 
-#analogia-box("Analogia: una passerella rigida tra due terrazze")[
-  Se tra due terrazze (due nodi) c'è una rampa fissa che obbliga la terrazza di sinistra a stare sempre 20 metri più in alto di quella di destra, non puoi sapere quanta gente attraversa la rampa solo guardando l'altezza, perché la rampa non ha attrito (resistenza zero). Però puoi fare due cose facilissime: prima avvolgi entrambe le terrazze in un unico recinto (il supernodo) e conti tutte le persone che entrano ed escono dal recinto; poi annoti il vincolo fisso di dislivello ($v_1 - v_2 = 20$).
-]
+#intuizione[Se tra due terrazze (due nodi) c'è una rampa fissa che obbliga la terrazza di sinistra a stare sempre 20 metri più in alto di quella di destra, non puoi sapere quanta gente attraversa la rampa solo guardando l'altezza, perché la rampa non ha attrito (resistenza zero). Però puoi fare due cose facilissime: prima avvolgi entrambe le terrazze in un unico recinto (il supernodo) e conti tutte le persone che entrano ed escono dal recinto; poi annoti il vincolo fisso di dislivello ($v_1 - v_2 = 20$).]
 
 La presenza di un generatore ideale di tensione (indipendente o controllato) in un ramo impedisce di applicare la legge di Ohm su quel ramo, perché la corrente nel generatore non è determinata dalla sua tensione. Si distinguono due casi:
 
@@ -307,7 +295,7 @@ La presenza di un generatore ideale di tensione (indipendente o controllato) in 
 2. Caso 2 — Generatore di tensione collegato tra due nodi non di riferimento: si racchiudono i due nodi, il generatore di tensione e gli eventuali rami ad esso collegati in parallelo dentro una superficie chiusa chiamata supernodo (o nodo generalizzato).
 
 #figure(
-  image("../figures/01.3/01.3_fig05_supernodo_schema.png", width: 80%),
+  image("../figures/01.3/01.3_fig05_supernodo_schema.png", width: 68%),
   caption: [Analisi nodale con generatori di tensione: V#sub[1] fissa v#sub[1] al riferimento (Caso 1); V#sub[2] tra i nodi 2 e 3 forma un supernodo (Caso 2).],
 )
 
@@ -341,13 +329,13 @@ In questo esempio compare un simbolo a rombo: rappresenta un generatore controll
 Consideriamo la rete in figura con quattro nodi non di riferimento (1, 2, 3, 4), massa in basso, un generatore indipendente di corrente da $10 "A"$ entrante nel nodo 2, un generatore indipendente di tensione da $20 "V"$ tra i nodi 1 e 2 (pallino su 1) e un generatore di tensione controllato in tensione (VCVS) di valore $3 v_x$ tra i nodi 3 e 4 (pallino su 3), dove $v_x$ è la tensione ai capi del resistore da $3 Omega$ con $+$ sul nodo 1 e $-$ sul nodo 4. Determinare i quattro potenziali nodali $v_1, v_2, v_3, v_4$ e le correnti di ramo $i_1, dots, i_5$.
 
 #figure(
-  image("../figures/01.3/01.3_fig07_esempio_supernodi.png", width: 82%),
+  image("../figures/01.3/01.3_fig07_esempio_supernodi.png", width: 68%),
   caption: [Circuito con due supernodi (1–2 e 3–4), un generatore indipendente da 20 V e un generatore controllato 3v#sub[x].],
 )
 
 Commento dello schema: i generatori di tensione $20 "V"$ e $3 v_x$ sono entrambi collegati tra nodi non di riferimento, quindi formano due supernodi: il supernodo 1–2 e il supernodo 3–4. I resistori sono $2 Omega$ tra 1 e massa ($i_2$ verso massa), $3 Omega$ tra 1 e 4 ($i_1$ da 1 a 4), $6 Omega$ tra 2 e 3 ($i_3$ da 3 verso 2), $4 Omega$ tra 3 e massa ($i_5$ verso massa) e $1 Omega$ tra 4 e massa ($i_4$ verso massa). La grandezza pilota è $v_x = v_1 - v_4$.
 
-=== Passo 1 — KCL ai due supernodi
+#passo[Passo 1 — KCL ai due supernodi.]
 
 1. KCL al supernodo 1–2 (entranti = uscenti: entrano $10 "A"$ e $i_3$; escono $i_1$ e $i_2$):
   $ 10 + i_3 = i_1 + i_2 $
@@ -362,7 +350,7 @@ Commento dello schema: i generatori di tensione $20 "V"$ e $3 v_x$ sono entrambi
   Moltiplichiamo tutto per 12 (minimo comune multiplo di 3, 6 e 4):
   $ 4 (v_1 - v_4) = 2 (v_3 - v_2) + 12 v_4 + 3 v_3 arrow.r.double 4 v_1 + 2 v_2 - 5 v_3 - 16 v_4 = 0 $
 
-=== Passo 2 — Equazioni di vincolo (KVL) sui due supernodi
+#passo[Passo 2 — Equazioni di vincolo (KVL) sui due supernodi.]
 
 #figure(
   image("../figures/01.3/01.3_fig08_esempio_supernodi_maglie.png", width: 66%),
@@ -378,7 +366,7 @@ Commento dello schema: servono due KVL (una per ciascun supernodo) per arrivare 
   $ v_3 - 3 (v_1 - v_4) - v_4 = 0 arrow.r.double -3 v_1 + v_3 + 2 v_4 = 0 arrow.r.double 3 v_1 - v_3 - 2 v_4 = 0 $
   (La terza maglia $M_3$ darebbe $-2 v_1 - v_2 + v_3 + 2 v_4 = 20$, che è solo la combinazione delle prime due e non va aggiunta).
 
-=== Passo 3 — Risoluzione numerica completa del sistema
+#passo[Passo 3 — Risoluzione numerica completa del sistema.]
 
 Sostituendo $v_2 = v_1 - 20$ nelle due KCL si ottiene il sistema $3 times 3$ in $v_1, v_3, v_4$:
 - dalla prima KCL: $5 v_1 + (v_1 - 20) - v_3 - 2 v_4 = 60 arrow.r.double 6 v_1 - v_3 - 2 v_4 = 80$
@@ -397,7 +385,7 @@ $ -6 v_4 = 280 arrow.r.double v_4 = - 140 / 3 approx -46.67 "V" $
 Infine ricaviamo $v_3$:
 $ v_3 = 80 - 2 (- 140 / 3) = (240 + 280) / 3 = 520 / 3 approx 173.33 "V" $
 
-=== Passo 4 — Calcolo delle correnti di ramo
+#passo[Passo 4 — Calcolo delle correnti di ramo.]
 
 - $i_1 = (v_1 - v_4) / 3 = (80 / 3 - (- 140 / 3)) / 3 = 220 / 9 approx 24.44 "A"$
 - $i_2 = v_1 / 2 = (80 / 3) / 2 = 40 / 3 approx 13.33 "A"$
@@ -429,9 +417,7 @@ Il metodo delle correnti agli anelli è il procedimento duale dell'analisi nodal
 
 == 4.1 Circuiti planari, anelli e procedimento in 4 passi
 
-#analogia-box("Analogia: le piastrelle di un pavimento con vortici d'acqua")[
-  Immagina un pavimento piatto diviso in poche piastrelle rettangolari (gli anelli). In ogni piastrella disegni un piccolo vortice d'acqua che gira sempre in senso orario lungo il bordo della piastrella. Sul lato esterno di una piastrella scorre un solo vortice; sul lato condiviso tra due piastrelle adiacenti i due vortici scorrono in versi opposti, quindi la corrente vera in quel lato è semplicemente la differenza tra i due vortici.
-]
+#intuizione[Immagina un pavimento piatto diviso in poche piastrelle rettangolari (gli anelli). In ogni piastrella disegni un piccolo vortice d'acqua che gira sempre in senso orario lungo il bordo della piastrella. Sul lato esterno di una piastrella scorre un solo vortice; sul lato condiviso tra due piastrelle adiacenti i due vortici scorrono in versi opposti, quindi la corrente vera in quel lato è semplicemente la differenza tra i due vortici.]
 
 Definizioni preliminari:
 - Anello: una maglia che non contiene altri rami al proprio interno (le "finestre" elementari del circuito).
@@ -469,9 +455,7 @@ $ mat(R_1 + R_3, -R_3; -R_3, R_2 + R_3) vec(i_1, i_2) = vec(V_1, -V_2) $
 
 == 4.2 Generatori di corrente nell'analisi agli anelli: anello singolo e Superanello
 
-#analogia-box("Analogia: togliere la parete tra due stanze per misurare il perimetro esterno")[
-  Immagina due stanze adiacenti divise da una parete in cui c'è una pompa a portata fissa (un generatore di corrente). Non puoi fare il giro di una singola stanza attraversando la parete, perché non conosci la caduta di pressione ai capi della pompa. Allora abbatti temporaneamente quella parete interna e fai il giro lungo il perimetro esterno comune delle due stanze (il superanello); poi usi la portata nota della pompa per scrivere il legame diretto tra i due vortici delle stanze.
-]
+#intuizione[Immagina due stanze adiacenti divise da una parete in cui c'è una pompa a portata fissa (un generatore di corrente). Non puoi fare il giro di una singola stanza attraversando la parete, perché non conosci la caduta di pressione ai capi della pompa. Allora abbatti temporaneamente quella parete interna e fai il giro lungo il perimetro esterno comune delle due stanze (il superanello); poi usi la portata nota della pompa per scrivere il legame diretto tra i due vortici delle stanze.]
 
 Quando in un circuito planare è presente un generatore ideale di corrente (indipendente o controllato), si presentano due casi duali rispetto a quelli visti per i generatori di tensione nell'analisi nodale:
 
@@ -490,7 +474,7 @@ Ricorda le tre proprietà del superanello:
 Trovare le correnti d'anello $i_1$ e $i_2$ nella rete in figura: l'anello 1 contiene $10 "V"$ (pallino in alto), $4 Omega$ in alto e $6 Omega$ sul ramo centrale; l'anello 2 contiene $6 Omega$, $3 Omega$ in alto e un generatore ideale di corrente da $5 "A"$ sul ramo destro con freccia verso l'alto.
 
 #figure(
-  image("../figures/01.3/01.3_fig11_anelli_caso1_gen_corrente.png", width: 72%),
+  image("../figures/01.3/01.3_fig11_anelli_caso1_gen_corrente.png", width: 65%),
   caption: [Analisi agli anelli, Caso 1: il generatore da 5 A appartiene solo all'anello 2.],
 )
 
@@ -508,7 +492,7 @@ Svolgimento passo per passo:
 Trovare le correnti d'anello $i_1$ e $i_2$ nella rete in figura: $20 "V"$ (pallino in alto) sul ramo sinistro, $6 Omega$ in alto a sinistra, ramo centrale tra i nodi 0 e 1 con generatore di corrente da $6 "A"$ (freccia verso l'alto) in serie a $2 Omega$, $10 Omega$ in alto a destra e $4 Omega$ sul ramo destro.
 
 #figure(
-  image("../figures/01.3/01.3_fig12_superanello_schema.png", width: 88%),
+  image("../figures/01.3/01.3_fig12_superanello_schema.png", width: 68%),
   caption: [A sinistra: ramo comune con 6 A e 2 ohm da escludere; a destra: il superanello risultante per la scrittura della KVL.],
 )
 
@@ -536,7 +520,7 @@ Determinare le quattro correnti d'anello $i_1, i_2, i_3, i_4$ nel circuito in fi
 
 Commento dello schema: i due generatori di corrente ($5 "A"$ e $3 i_0$) sono entrambi su rami interni condivisi; escludendoli entrambi si fondono gli anelli 1, 2 e 3 in un unico superanello grande (evidenziato dal tratteggio). L'anello 4 a destra resta invece un anello normale. Sul ramo destro la corrente pilota $i_0$ va verso l'alto mentre $i_4$ scende, quindi $i_0 = -i_4$.
 
-=== Passo 1 — Scrittura delle 4 equazioni
+#passo[Passo 1 — Scrittura delle 4 equazioni.]
 
 1. KVL al superanello composto 1–2–3 (senso orario, nessuna f.e.m. sul suo contorno):
   $ 2 i_1 + 4 i_3 + 8 (i_3 - i_4) + 6 i_2 = 0 arrow.r.double 2 i_1 + 6 i_2 + 12 i_3 - 8 i_4 = 0 $
@@ -551,7 +535,7 @@ Commento dello schema: i due generatori di corrente ($5 "A"$ e $3 i_0$) sono ent
   Dividendo tutto per 2:
   $ 5 i_4 - 4 i_3 = -5 $
 
-=== Passo 2 — Risoluzione algebrica esatta
+#passo[Passo 2 — Risoluzione algebrica esatta.]
 
 Dalla (2) abbiamo $i_1 = i_2 - 5$. Sostituendo nella (1):
 $ (i_2 - 5) + 3 i_2 + 6 i_3 - 4 i_4 = 0 arrow.r.double 4 i_2 + 6 i_3 - 4 i_4 = 5 $
@@ -609,12 +593,3 @@ Davanti a un circuito nuovo all'esame, fermati 30 secondi prima di scrivere equa
 4. Nei superanelli hai escluso sia il generatore di corrente sia gli elementi in serie ad esso, e hai scritto sia la KVL del contorno sia la KCL di vincolo su un nodo del ramo escluso?
 5. In presenza di generatori controllati, hai espresso la grandezza pilota ($v_x$ o $i_0$) in funzione delle incognite del metodo (tensioni di nodo o correnti d'anello) prima di risolvere il sistema?
 6. Hai verificato le correnti trovate con una KCL/KVL non usata o con il bilancio delle potenze ($sum P = 0$)?
-
-= Bibliografia
-
-Materiale didattico ufficiale del corso `[1945]` Elettrotecnica (UniME, Prof. B. Azzerboni — programma solo monofase) utilizzato per la stesura e gli schemi di questa dispensa:
-- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-04-metodi-analisi-reti.pdf#page=1")[B. Azzerboni, _Metodi di analisi delle reti elettriche_ (`teoria-04-metodi-analisi-reti.pdf`), pp. 1–21.]
-- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-01-Reti-DC.pdf#page=13")[Appunti di lezione — Blocco 01 Reti DC (`Sofia-Gregorio-Blocco-01-Reti-DC.pdf`), pp. 13–23.]
-- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-01-Reti-DC.pdf#page=17")[Appunti integrativi — Blocco 01 Reti DC (`Docsity-Blocco-01-Reti-DC.pdf`), pp. 17–43.]
-- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1")[Archivio correzioni d'esame (`errata-compiti.pdf`), p. 1.]
-- #link("file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/RELAZIONI.md")[Mappa relazioni tra prove d'esame e materiale didattico (`RELAZIONI.md`).]

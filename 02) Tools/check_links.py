@@ -222,9 +222,9 @@ def _missing_analogia(text: str, sez: str) -> str | None:
         if nxt and len(nxt.group(1)) <= level:
             end = j
             break
-    if any("#analogia-box" in ln for ln in lines[start:end]):
+    if any(re.search(r"(#analogia-box|#intuizione\b|_Intuizione[.:]?_)", ln) for ln in lines[start:end]):
         return None
-    return f"sezione '{lines[start].strip()}' senza #analogia-box (richiesta da sezioni_con_analogia in coverage.json)"
+    return f"sezione '{lines[start].strip()}' senza analogia/intuizione (#intuizione o #analogia-box richiesta da sezioni_con_analogia in coverage.json)"
 
 
 def _resolve_dispense_root(typ_path: str) -> str:
@@ -513,9 +513,16 @@ def validate_dispensa(
             if is_subblock_dispensa and not isinstance(entry, dict):
                 errors.append(f"{rel_typ}: voce mancante in coverage.json['dispense'] (obbligatoria per sottoblocchi 01.1..05.2)")
             elif isinstance(entry, dict):
+                pack_path = os.path.join(_resolve_dispense_root(typ_path), "packs", os.path.splitext(os.path.basename(typ_path))[0] + ".md")
+                pack_text = ""
+                if os.path.isfile(pack_path):
+                    with open(pack_path, encoding="utf-8") as pf:
+                        pack_text = pf.read()
                 for req in entry.get("required_teoria", []):
-                    if not re.search(rf'#link\(\s*"file://[^"]*/{re.escape(req)}[^"]*\.pdf', text):
-                        errors.append(f"{rel_typ}: copertura incompleta, manca link a {req} dichiarato in coverage.json")
+                    in_typ = bool(re.search(rf'#link\(\s*"file://[^"]*/{re.escape(req)}[^"]*\.pdf', text))
+                    in_pack = bool(re.search(rf'{re.escape(req)}[^"\s\)]*\.pdf', pack_text))
+                    if not (in_typ or in_pack):
+                        errors.append(f"{rel_typ}: copertura incompleta, manca link a {req} dichiarato in coverage.json (né in .typ né in packs/)")
                 min_figs = int(entry.get("min_figures", 0))
                 n_figs = (
                     len(re.findall(r'\bimage\(\s*"[^"]+"', text))

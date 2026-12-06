@@ -30,67 +30,66 @@
   text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 8.5pt, weight: "medium", fill: blu-accento, label),
 )
 
-#let analogia-box(title, body) = showybox(
-  breakable: false,
-  title: title,
-  title-style: (
-    color: white,
-    weight: "bold",
-    sep-thickness: 0pt,
-  ),
-  frame: (
-    title-color: blu-accento,
-    border-color: blu-accento,
-    body-color: accent-tint,
-    thickness: 0.9pt,
-    radius: 6pt,
-    inset: (x: 11pt, y: 9pt),
-  ),
-  above: 1.0em,
-  below: 1.0em,
-)[#body]
+#let analogia-box(title, body) = block(
+  breakable: true,
+  width: 100%,
+  inset: (left: 10pt, y: 2pt),
+  stroke: (left: 2pt + navy),
+  above: 0.65em,
+  below: 0.65em,
+)[
+  #text(weight: "bold", fill: navy)[#title.] #body
+]
 
-#let attenzione-box(title, body) = showybox(
-  breakable: false,
-  title: title,
-  title-style: (
-    color: white,
-    weight: "bold",
-    sep-thickness: 0pt,
-  ),
-  frame: (
-    title-color: warn-accent,
-    border-color: warn-accent,
-    body-color: rgb("#fef2f2"),
-    thickness: 0.9pt,
-    radius: 6pt,
-    inset: (x: 11pt, y: 9pt),
-  ),
-  above: 1.0em,
-  below: 1.0em,
-)[#body]
+#let intuizione(body) = analogia-box("Intuizione", body)
+
+#let attenzione-box(title, body) = block(
+  breakable: true,
+  width: 100%,
+  inset: (left: 10pt, y: 2pt),
+  stroke: (left: 2pt + warn-accent),
+  above: 0.65em,
+  below: 0.65em,
+)[
+  #text(weight: "bold", fill: warn-accent)[#title.] #body
+]
+
+#let passo(label) = text(weight: "bold", fill: ink)[#label]
 
 #let dispensa-doc(title: "", short-title: none, subtitle: none, indice: false, body) = {
   set page(
     paper: "a4",
-    margin: (x: 2.8cm, top: 2.5cm, bottom: 2.5cm),
-    header: none,
-    footer: align(center, context text(font: ("JetBrains Mono", "Menlo"), size: 9.5pt, fill: muted)[#counter(page).display("1")]),
+    margin: (x: 2.5cm, top: 2.5cm, bottom: 2.5cm),
+    header-ascent: 32%,
+    header: context {
+      if counter(page).get().first() > 1 and short-title != none {
+        set text(size: 8.5pt, style: "italic", fill: muted)
+        grid(
+          columns: (1fr, auto),
+          align: (left, right),
+          [#short-title],
+          [],
+        )
+        v(-0.4em)
+        line(length: 100%, stroke: 0.4pt + rgb("#d6d4d0"))
+      }
+    },
+    footer: align(center, context text(size: 9.5pt, fill: muted)[#counter(page).display("1")]),
   )
 
   set text(
-    font: ("Inter", "Avenir Next", "Helvetica Neue"),
-    size: 11pt,
+    font: ("Times New Roman", "Times", "Libertinus Serif"),
+    size: 12pt,
     fill: ink,
     lang: "it",
   )
   show math.equation: set text(font: "New Computer Modern Math")
   show raw: set text(font: ("JetBrains Mono", "Menlo"), size: 9.5pt)
-  set par(leading: 0.80em, spacing: 1.15em, justify: false)
-  set list(tight: false, spacing: 0.9em, indent: 10pt, body-indent: 7pt)
-  set enum(tight: false, spacing: 0.9em, indent: 10pt, body-indent: 7pt)
-  show list: set block(above: 1.05em, below: 1.15em)
-  show enum: set block(above: 1.05em, below: 1.15em)
+  set par(leading: 0.80em, spacing: 0.80em, justify: true)
+  set list(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 7pt)
+  set enum(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 7pt)
+  show list: set block(above: 0.7em, below: 0.8em)
+  show enum: set block(above: 0.7em, below: 0.8em)
 
   let cap-counter = counter("dispensa-cap")
   set heading(numbering: none)
@@ -102,71 +101,71 @@
       }
     }
     block(
-      above: 1.7em,
-      below: 0.85em,
+      above: 1.4em,
+      below: 0.8em,
       sticky: true,
-      text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 15pt, weight: "bold", fill: navy, it),
+      text(size: 15pt, weight: "bold", fill: navy, it),
     )
   }
   show heading.where(level: 2): it => block(
-    above: 1.35em,
-    below: 0.75em,
+    above: 1.2em,
+    below: 0.6em,
     sticky: true,
-    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 12pt, weight: "semibold", fill: ink, it),
+    text(size: 12.5pt, weight: "bold", fill: ink, it),
   )
   show heading.where(level: 3): it => block(
-    above: 1.05em,
-    below: 0.55em,
+    above: 0.95em,
+    below: 0.45em,
     sticky: true,
-    text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 10.8pt, weight: "semibold", fill: muted, it),
+    text(size: 11.5pt, weight: "semibold", fill: navy, it),
   )
 
   if title != "" {
-    block(width: 100%, below: 1.8em)[
+    block(width: 100%, below: 1.4em)[
       #if short-title != none [
-        #pill-badge(short-title)
-        #v(0.5em)
-      ]
-      #text(font: ("Inter", "Avenir Next", "Helvetica Neue"), size: 20pt, weight: "bold", fill: ink)[#title]
-      #if subtitle != none [
+        #text(size: 9pt, tracking: 0.06em, fill: muted)[#upper(short-title)]
         #v(0.35em)
-        #text(size: 10.5pt, fill: muted)[#subtitle]
       ]
+      #text(size: 19pt, weight: "bold", fill: ink)[#title]
+      #if subtitle != none [
+        #v(0.3em)
+        #text(size: 10.5pt, style: "italic", fill: muted)[#subtitle]
+      ]
+      #v(0.5em)
+      #line(length: 100%, stroke: 0.6pt + navy)
     ]
   }
 
   set table(
-    inset: (x: 7pt, y: 6pt),
+    inset: (x: 7pt, y: 6.5pt),
     stroke: (x: none, y: whisper-stroke),
-    align: left + horizon,
-    fill: (_, y) => if y > 0 and calc.odd(y) { warm-bg } else { white },
+    align: left + top,
   )
   show table.cell.where(y: 0): set text(
-    font: ("Inter", "Avenir Next", "Helvetica Neue"),
     weight: "bold",
     size: 10pt,
     fill: navy,
   )
-  show table: set block(above: 0.9em, below: 1.1em)
+  show table: set block(above: 0.8em, below: 0.9em)
 
   // Indice in prima pagina (capitoli e paragrafi), il primo capitolo parte dalla pagina dopo.
   if indice {
-    block(below: 0.8em, text(size: 12pt, weight: "bold", fill: navy)[Indice])
+    block(below: 0.7em, text(size: 12pt, weight: "bold", fill: navy)[Indice])
     {
-      set par(leading: 0.80em, spacing: 0.80em)
-      show outline.entry.where(level: 1): it => block(above: 1.15em, text(weight: "semibold", fill: navy, it))
-      show outline.entry: set text(size: 10pt)
+      set par(leading: 0.82em, spacing: 0.78em)
+      show outline.entry.where(level: 1): it => block(above: 1.0em, text(weight: "semibold", fill: navy, it))
+      show outline.entry: set text(size: 10.5pt)
       outline(title: none, depth: 2, indent: 1.2em)
     }
     pagebreak(weak: true)
   }
 
   show figure.where(kind: image): it => block(
-    above: 0.9em,
-    below: 0.9em,
+    above: 0.8em,
+    below: 0.8em,
     align(center)[
       #it.body
-      #v(0.35em)
+      #v(0.3em)
       #text(size: 9.5pt, style: "italic", fill: muted)[#it.caption]
     ],
   )
@@ -176,31 +175,23 @@
 
 #let coppia-figure(img1, cap1, img2, cap2) = block(
   breakable: false,
-  above: 0.9em,
-  below: 0.9em,
+  above: 0.8em,
+  below: 0.8em,
   width: 100%,
 )[
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 14pt,
     align: center + bottom,
-    [
-      #image(img1, width: 100%)
-      #v(0.3em)
-      #text(size: 9pt, style: "italic", fill: muted)[#cap1]
-    ],
-    [
-      #image(img2, width: 100%)
-      #v(0.3em)
-      #text(size: 9pt, style: "italic", fill: muted)[#cap2]
-    ],
+    [#figure(image(img1, width: 100%), caption: cap1)],
+    [#figure(image(img2, width: 100%), caption: cap2)],
   )
 ]
 
 #let testo-figura(img, cap, img-width: 34%, body) = block(
   breakable: false,
-  above: 0.85em,
-  below: 0.95em,
+  above: 0.8em,
+  below: 0.85em,
   width: 100%,
 )[
   #grid(
@@ -208,11 +199,7 @@
     column-gutter: 16pt,
     align: (left + horizon, center + horizon),
     [#body],
-    [
-      #image(img, width: 100%)
-      #v(0.3em)
-      #text(size: 9pt, style: "italic", fill: muted)[#cap]
-    ],
+    [#figure(image(img, width: 100%), caption: cap)],
   )
 ]
 

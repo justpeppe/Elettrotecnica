@@ -23,7 +23,7 @@ Priorità visiva: preferisci sempre gli schemi puliti di `teoria-XX` quando esis
 **Regola di Impaginazione Attiva (scegli il layout per le proporzioni misurate della figura):**
 Prima di scrivere, misura il rapporto altezza/larghezza `r = h / w` di ogni ritaglio (in un solo comando, ad es. `python3 -B -c` con PIL) e annotalo nel Manifesto. Il layout segue `r`, non il significato logico della coppia:
 - `r <= 0.6` (schemi larghi orizzontali) → `#figure(image(..., width: 50%..88%), caption: [...])`.
-- `0.6 < r <= 1.0` (schemi quasi quadrati) → `#figure(image(..., width: 40%..55%))` oppure `#testo-figura(..., img-width: 34%..44%)`.
+- `0.6 < r <= 1.0` (schemi quasi quadrati) → sempre `#figure(image(..., width: 42%..55%), caption: [...])` centrata (niente `#testo-figura`, così testo e formule restano a piena larghezza senza vuoti laterali).
 - `r > 1.0` (schemi verticali, stretti, rami in colonna) → sempre `#testo-figura("...", [...], img-width: 18%..30%)[testo e formule a sinistra]`. Mai `#figure` a larghezza piena, mai `#coppia-figure`.
 - `#coppia-figure(...)` solo se **entrambe** le figure hanno `r <= 1.0` e i due rapporti differiscono al massimo di 1.5 volte (`max(r1, r2) / min(r1, r2) <= 1.5`). Se una coppia logica (`serie / parallelo`, `prima -> dopo`) non rispetta il vincolo, separala in due `#testo-figura` consecutivi, ciascuno con il proprio commento.
 

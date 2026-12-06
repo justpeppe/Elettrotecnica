@@ -83,7 +83,7 @@
     fill: ink,
     lang: "it",
   )
-  show math.equation: set text(font: "New Computer Modern Math")
+  show math.equation: set text(font: "STIX Two Math")
   show raw: set text(font: ("JetBrains Mono", "Menlo"), size: 9.5pt)
   set par(leading: 0.80em, spacing: 0.80em, justify: true)
   set list(tight: false, spacing: 0.85em, indent: 10pt, body-indent: 7pt)
@@ -108,16 +108,16 @@
     )
   }
   show heading.where(level: 2): it => block(
-    above: 1.2em,
-    below: 0.6em,
+    above: 1.3em,
+    below: 0.75em,
     sticky: true,
     text(size: 12.5pt, weight: "bold", fill: ink, it),
   )
   show heading.where(level: 3): it => block(
-    above: 0.95em,
-    below: 0.45em,
+    above: 1.15em,
+    below: 0.75em,
     sticky: true,
-    text(size: 11.5pt, weight: "semibold", fill: navy, it),
+    text(size: 12pt, weight: "bold", fill: navy, it),
   )
 
   if title != "" {
@@ -153,13 +153,14 @@
     block(below: 0.7em, text(size: 12pt, weight: "bold", fill: navy)[Indice])
     {
       set par(leading: 0.82em, spacing: 0.78em)
-      show outline.entry.where(level: 1): it => block(above: 1.0em, text(weight: "semibold", fill: navy, it))
+      show outline.entry.where(level: 1): it => block(above: 1.0em, text(weight: "bold", fill: navy, it))
       show outline.entry: set text(size: 10.5pt)
       outline(title: none, depth: 2, indent: 1.2em)
     }
     pagebreak(weak: true)
   }
 
+  show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): it => block(
     above: 0.8em,
     below: 0.8em,
@@ -197,7 +198,7 @@
   #grid(
     columns: (1fr, img-width),
     column-gutter: 16pt,
-    align: (left + horizon, center + horizon),
+    align: (left + top, center + top),
     [#body],
     [#figure(image(img, width: 100%), caption: cap)],
   )
@@ -234,7 +235,7 @@
     fill: ink,
     lang: "it",
   )
-  show math.equation: set text(font: "New Computer Modern Math")
+  show math.equation: set text(font: "STIX Two Math")
   set par(leading: 0.62em, spacing: 0.65em, justify: false)
 
   if title != "" {
@@ -282,7 +283,7 @@
   )
 
   set text(font: ("Libertinus Serif", "Georgia"), size: 9.4pt, fill: ink, lang: "it")
-  show math.equation: set text(font: "New Computer Modern Math")
+  show math.equation: set text(font: "STIX Two Math")
   set par(leading: 0.90em, spacing: 1.0em, justify: false)
   set list(tight: false, spacing: 0.72em, body-indent: 0.45em)
 

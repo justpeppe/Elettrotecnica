@@ -60,7 +60,7 @@ Dipendenza lineare delle equazioni ai nodi: in una rete con $n$ nodi, le equazio
 
 Enunciato (Seconda legge di Kirchhoff, o KVL / LKT): lungo qualunque maglia chiusa di un circuito, la somma algebrica delle differenze di potenziale incontrate è nulla (fisicamente significa che il lavoro compiuto dal campo elettrico su una carica lungo un percorso chiuso è nullo). In forma operativa con resistori e f.e.m., la somma algebrica delle f.e.m. agenti lungo la maglia è uguale alla somma algebrica delle cadute di tensione resistive.
 
-Derivazione dalla legge di Ohm generalizzata sulla maglia ABCD della parte B della figura precedente (percorrenza oraria A -> B -> C -> D -> A; ricordiamo che per un ramo con f.e.m. e resistore la legge di Ohm generalizzata scrive $V_(A B) = -E_1 + R_1 I_1$, che portata a sinistra diventa $V_(A B) + E_1 = R_1 I_1$):
+Derivazione dalla legge di Ohm generalizzata sulla maglia ABCD della parte B della figura precedente (percorrenza oraria A → B → C → D → A; ricordiamo che per un ramo con f.e.m. e resistore la legge di Ohm generalizzata scrive $V_(A B) = -E_1 + R_1 I_1$, che portata a sinistra diventa $V_(A B) + E_1 = R_1 I_1$):
 1. Ramo AB: $E_1$ e $I_1$ concordi al senso orario, quindi $V_(A B) + E_1 = R_1 I_1$.
 2. Ramo BC: $E_2$ e $I_2$ concordi al senso orario, quindi $V_(B C) + E_2 = R_2 I_2$.
 3. Ramo CD: $E_3$ (pallino verso C) e $I_3$ (da D verso C) discordi, quindi $V_(C D) - E_3 = -R_3 I_3$.
@@ -138,13 +138,12 @@ Quando si applica Kirchhoff negli esercizi d'esame, quattro regole pratiche fann
 
 Dati: $E_1 = 10 "V"$, $R_1 = 1 Omega$, $R = R_3 = 4 Omega$, $E_2 = 5 "V"$, $R_2 = 2 Omega$. Calcolare le tre correnti di ramo $I_1, I_2, I_3$ e verificare la soluzione con il bilancio delle potenze.
 
-#testo-figura(
-  "../figures/01.3/01.3_fig14_sofia_es1_kirchhoff.png",
-  [Schema della rete d'aula con due nodi A, B e tre rami orientati.],
-  img-width: 40%,
-)[
-  Descrizione dello schema: ci sono due nodi, A in alto e B in basso, e tre rami in parallelo tra loro. Nel ramo sinistro $E_1$ (polo positivo in alto, barretta lunga) è in serie a $R_1$ con corrente $I_1$ entrante in A. Nel ramo centrale c'è $R$ (chiamato anche $R_3$) con corrente $I_3$ diretta da A verso B. Nel ramo destro $E_2$ (barretta lunga in alto) è in serie a $R_2$ con corrente $I_2$ entrante in A (freccia verso sinistra).
-]
+Descrizione dello schema: ci sono due nodi, A in alto e B in basso, e tre rami in parallelo tra loro. Nel ramo sinistro $E_1$ (polo positivo in alto, barretta lunga) è in serie a $R_1$ con corrente $I_1$ entrante in A. Nel ramo centrale c'è $R$ (chiamato anche $R_3$) con corrente $I_3$ diretta da A verso B. Nel ramo destro $E_2$ (barretta lunga in alto) è in serie a $R_2$ con corrente $I_2$ entrante in A (freccia verso sinistra).
+
+#figure(
+  image("../figures/01.3/01.3_fig14_sofia_es1_kirchhoff.png", width: 48%),
+  caption: [Schema della rete d'aula con due nodi A, B e tre rami orientati.],
+)
 
 #passo[Passo 1 — Conteggio e scrittura del sistema di Kirchhoff.]
 
@@ -172,13 +171,12 @@ $ V_(A B) = R_3 I_3 = 4 dot 25 / 14 = 50 / 7 approx 7.143 "V" $
 
 #passo[Passo 3 — Bilancio delle potenze (verifica).]
 
-#testo-figura(
-  "../figures/01.3/01.3_fig15_sofia_es1_potenze.png",
-  [Stesso circuito con i punti intermedi C e D e le polarità per il calcolo delle potenze.],
-  img-width: 40%,
-)[
-  Usiamo la convenzione dell'utilizzatore per tutti i bipoli (potenza positiva = assorbita, negativa = erogata). Sui tre resistori la potenza è sempre positiva ($R I^2$). Su $E_1$ la corrente $I_1$ esce dal polo positivo, quindi la corrente entrante nel polo positivo è $-I_1$; analogamente su $E_2$ la corrente entrante nel polo positivo è $-I_2$.
-]
+Usiamo la convenzione dell'utilizzatore per tutti i bipoli (potenza positiva = assorbita, negativa = erogata). Sui tre resistori la potenza è sempre positiva ($R I^2$). Su $E_1$ la corrente $I_1$ esce dal polo positivo, quindi la corrente entrante nel polo positivo è $-I_1$; analogamente su $E_2$ la corrente entrante nel polo positivo è $-I_2$.
+
+#figure(
+  image("../figures/01.3/01.3_fig15_sofia_es1_potenze.png", width: 48%),
+  caption: [Stesso circuito con i punti intermedi C e D e le polarità per il calcolo delle potenze.],
+)
 
 Calcoliamo le cinque potenze:
 - Resistore $R_1$: $P_(R 1) = R_1 I_1^2 = 1 dot (20 / 7)^2 = 400 / 49 approx +8.16 "W"$
@@ -265,13 +263,12 @@ Quando nella rete sono presenti resistori e generatori di corrente (ma nessun ge
   dove $G = 1 / R$ è la conduttanza del resistore.
 6. Risolvi il sistema lineare nelle $(n - 1)$ tensioni di nodo e poi sostituiscile nelle relazioni del passo 5 per trovare tutte le correnti di ramo.
 
-#testo-figura(
-  "../figures/01.3/01.3_fig04_analisi_nodale_base.png",
-  [Rete a 3 nodi per l'analisi nodale con riferimento (massa) sul nodo 3.],
-  img-width: 38%,
-)[
-  Applichiamo i 6 passi allo schema qui a destra. Il nodo 3 in basso è scelto come massa ($v_3 = 0$). Le incognite sono le due tensioni di nodo $v_1$ e $v_2$ (frecce dal nodo 3 ai nodi 1 e 2). Le correnti sui resistori sono scelte come $i_1$ (da 1 a 3 su $R_1$), $i_2$ (da 1 a 2 su $R_2$) e $i_3$ (da 2 a 3 su $R_3$). Il generatore $I_1$ entra nel nodo 1, mentre $I_2$ esce dal nodo 1 ed entra nel nodo 2.
-]
+Applichiamo i 6 passi allo schema seguente. Il nodo 3 in basso è scelto come massa ($v_3 = 0$). Le incognite sono le due tensioni di nodo $v_1$ e $v_2$ (frecce dal nodo 3 ai nodi 1 e 2). Le correnti sui resistori sono scelte come $i_1$ (da 1 a 3 su $R_1$), $i_2$ (da 1 a 2 su $R_2$) e $i_3$ (da 2 a 3 su $R_3$). Il generatore $I_1$ entra nel nodo 1, mentre $I_2$ esce dal nodo 1 ed entra nel nodo 2.
+
+#figure(
+  image("../figures/01.3/01.3_fig04_analisi_nodale_base.png", width: 48%),
+  caption: [Rete a 3 nodi per l'analisi nodale con riferimento (massa) sul nodo 3.],
+)
 
 Scriviamo le due KCL (passo 4):
 - Nodo 1 (entrante = uscenti): $I_1 = I_2 + i_1 + i_2$
@@ -306,14 +303,13 @@ $ i_1 + i_4 = i_2 + i_3 arrow.r.double (v_1 - v_2) / R_1 + (v_1 - v_3) / R_4 = v
 
 Poiché le incognite nel supernodo sono due ($v_2$ e $v_3$), serve una seconda equazione: la KVL sulla maglia $S$ che contiene il generatore $V_2$ e i riferimenti a massa dei nodi 2 e 3.
 
-#testo-figura(
-  "../figures/01.3/01.3_fig06_supernodo_kvl.png",
-  [Maglia ausiliaria S per scrivere l'equazione di vincolo KVL del supernodo.],
-  img-width: 42%,
-)[
-  Percorrendo la maglia $S$ in senso orario: saliamo dalla massa al nodo 2 (tensione $v_2$), attraversiamo $V_2$ dal pallino verso il polo negativo (scendiamo di $V_2$) e scendiamo dal nodo 3 alla massa (tensione $v_3$). Otteniamo l'equazione di vincolo del supernodo:
+Percorrendo la maglia $S$ in senso orario: saliamo dalla massa al nodo 2 (tensione $v_2$), attraversiamo $V_2$ dal pallino verso il polo negativo (scendiamo di $V_2$) e scendiamo dal nodo 3 alla massa (tensione $v_3$). Otteniamo l'equazione di vincolo del supernodo:
   $ v_2 - V_2 - v_3 = 0 arrow.r.double v_2 - v_3 = V_2 $
-]
+
+#figure(
+  image("../figures/01.3/01.3_fig06_supernodo_kvl.png", width: 48%),
+  caption: [Maglia ausiliaria S per scrivere l'equazione di vincolo KVL del supernodo.],
+)
 
 Ricorda le tre proprietà del supernodo:
 - il generatore di tensione interno al supernodo fornisce l'equazione di vincolo (KVL) necessaria per legare i due potenziali nodali;
@@ -426,7 +422,7 @@ Definizioni preliminari:
 
 #figure(
   image("../figures/01.3/01.3_fig09_circuito_planare.png", width: 55%),
-  caption: [A) Circuito disegnato con incroci tra i rami da 5 ohm e 6 ohm; B) Lo stesso circuito ridisegnato senza incroci: è quindi planare.],
+  caption: [A) Circuito disegnato con incroci tra i rami da $5 Omega$ e $6 Omega$; B) Lo stesso circuito ridisegnato senza incroci: è quindi planare.],
 )
 
 Commento dello schema: nella figura A i rami da $5 Omega$ (tra i nodi 1 e 5) e da $6 Omega$ (tra i nodi 2 e 5) si incrociano con il ramo centrale da $4 Omega$ (tra 4 e 3). Portando all'esterno il ramo da $5 Omega$ a sinistra e quello da $6 Omega$ a destra (figura B, sdoppiando graficamente il nodo 5 in basso collegato da un filo), tutti gli incroci spariscono: il circuito è topologicamente identico ed è planare.
@@ -493,7 +489,7 @@ Trovare le correnti d'anello $i_1$ e $i_2$ nella rete in figura: $20 "V"$ (palli
 
 #figure(
   image("../figures/01.3/01.3_fig12_superanello_schema.png", width: 68%),
-  caption: [A sinistra: ramo comune con 6 A e 2 ohm da escludere; a destra: il superanello risultante per la scrittura della KVL.],
+  caption: [A sinistra: ramo comune con $6 "A"$ e $2 Omega$ da escludere; a destra: il superanello risultante per la scrittura della KVL.],
 )
 
 Commento dello schema: il generatore da $6 "A"$ è condiviso tra l'anello 1 e l'anello 2. Escludiamo l'intero ramo centrale (sia il generatore da $6 "A"$ sia il resistore da $2 Omega$ in serie ad esso), ottenendo il superanello a destra. Osserva che lungo il contorno del superanello, $6 Omega$ è attraversato da $i_1$, mentre $10 Omega$ e $4 Omega$ sono attraversati da $i_2$.
@@ -576,6 +572,9 @@ Esattamente duale al sistema nodale $bold(Y)_n bold(e) = bold(b)_s$.
 
 Davanti a un circuito nuovo all'esame, fermati 30 secondi prima di scrivere equazioni e conta nodi, rami, anelli e tipo di generatori:
 
+#figure(
+  caption: [Confronto operativo tra i metodi di analisi delle reti.],
+)[
 #table(
   columns: (26%, 37%, 37%),
   table.header([Metodo], [Quando conviene sceglierlo], [Numero di incognite e limiti]),
@@ -584,6 +583,7 @@ Davanti a un circuito nuovo all'esame, fermati 30 secondi prima di scrivere equa
   [Potenziali ai Nodi (Analisi Nodale)], [Pochi nodi ($n - 1$ piccolo), molti rami in parallelo, generatori di corrente, oppure circuiti non planari.], [$n - 1$ incognite (meno 1 per ogni generatore di tensione al riferimento); vale sempre.],
   [Correnti agli Anelli (Analisi agli Anelli)], [Pochi anelli ($r - n + 1$ piccolo), molti generatori di tensione in serie ai rami, rete planare.], [$r - n + 1$ incognite (meno 1 per ogni generatore di corrente esterno); vale solo per circuiti planari.],
 )
+]
 
 == 5.2 Check-list anti-trabocchetto prima di consegnare
 

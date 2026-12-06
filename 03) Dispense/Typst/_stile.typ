@@ -104,7 +104,7 @@
       above: 1.4em,
       below: 0.8em,
       sticky: true,
-      text(size: 15pt, weight: "bold", fill: navy, it),
+      text(size: 15pt, weight: "bold", fill: ink, it),
     )
   }
   show heading.where(level: 2): it => block(
@@ -117,7 +117,7 @@
     above: 1.15em,
     below: 0.75em,
     sticky: true,
-    text(size: 12pt, weight: "bold", fill: navy, it),
+    text(size: 12pt, weight: "bold", style: "italic", fill: ink, it),
   )
 
   if title != "" {
@@ -132,7 +132,7 @@
         #text(size: 10.5pt, style: "italic", fill: muted)[#subtitle]
       ]
       #v(0.5em)
-      #line(length: 100%, stroke: 0.6pt + navy)
+      #line(length: 100%, stroke: 0.6pt + ink)
     ]
   }
 
@@ -144,16 +144,16 @@
   show table.cell.where(y: 0): set text(
     weight: "bold",
     size: 10pt,
-    fill: navy,
+    fill: ink,
   )
   show table: set block(above: 0.8em, below: 0.9em)
 
   // Indice in prima pagina (capitoli e paragrafi), il primo capitolo parte dalla pagina dopo.
   if indice {
-    block(below: 0.7em, text(size: 12pt, weight: "bold", fill: navy)[Indice])
+    block(below: 0.7em, text(size: 12pt, weight: "bold", fill: ink)[Indice])
     {
       set par(leading: 0.82em, spacing: 0.78em)
-      show outline.entry.where(level: 1): it => block(above: 1.0em, text(weight: "bold", fill: navy, it))
+      show outline.entry.where(level: 1): it => block(above: 1.0em, text(weight: "bold", fill: ink, it))
       show outline.entry: set text(size: 10.5pt)
       outline(title: none, depth: 2, indent: 1.2em)
     }

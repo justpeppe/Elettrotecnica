@@ -10,9 +10,25 @@ description: Genera, compila e valida dispense Typst da manuale universitario (T
 Le dispense `01.1..01.4` sono archiviate in `06) Archivio/dispense-v1/`. Si scrivono solo **schede di gradino** della scala in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md), quando lo studente le chiede. Le regole sotto valgono, con queste deroghe:
 - **Nome e lunghezza:** `03) Dispense/Typst/Gradino NN - Titolo.typ` → PDF di **`4–6` pagine** (controllato da `check_links.py --dispensa`), voce obbligatoria in `coverage.json`, niente Scheda Operativa né pack NotebookLM.
 - **Partire dall'esercizio:** si leggono prima l'esercizio guidato e la prova del gradino (`01) Materiale/Soluzioni/`, con errata) e nella scheda entra **solo la teoria che serve** a risolverli.
-- **Struttura:** per ogni idea `#intuizione[...]` (analogia di `2–3` righe) → regola → esempio breve; poi l'esercizio guidato passo passo; poi la traccia della prova; soluzione della prova in fondo; `3` domande di richiamo finali.
+- **Struttura che insegna** (fonti ed effect size in [`2026-12-10-scienze-apprendimento-per-schede.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/2026-12-10-scienze-apprendimento-per-schede.md)):
+  1. in apertura `2` domande dalla scheda precedente (richiamo) e `2–3` domande sul tema nuovo da provare prima di leggere, risposte in fondo;
+  2. una riga di fatto sull'esame (in quanti compiti esce, da `mappa-fonti-per-componente.md`), senza frasi sull'importanza;
+  3. segmenti da circa `10` minuti: idea con analogia (corrispondenze e limite), formula con convenzione e unità, esempio numerico con `2` domande "perché questo passaggio?";
+  4. dopo ogni segmento un mini-controllo con dati diversi dall'esempio;
+  5. sequenza esempio svolto → esercizio da completare → esercizio da solo; il primo esercizio da solo si fa in `10` minuti;
+  6. dalla terza scheda una sezione "quale metodo?" con casi misti delle schede precedenti;
+  7. soluzioni in fondo con i passaggi e l'errore tipico; autotest finale in cui lo studente segna prima la fiducia in percentuale.
 - **Tappe da una sera:** ogni tappa sta in `15 min` di lettura (circa `2` pagine) e chiude con cosa fare a mano.
 - **Indice e figure:** niente indice; solo le figure indispensabili all'esercizio (Livello 1).
+- **Niente stile da AI:** titoli col nome dell'argomento o il giorno; niente etichette fisse (`Passo N`, `Regola.`, `Intuizione.`, `Tappa`); niente frasi a effetto. Regole, esempi no/sì e fonti in [`2026-12-10-scrivere-schede-senza-stile-ai.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/2026-12-10-scrivere-schede-senza-stile-ai.md).
+
+### Flusso di scrittura di una scheda (non si consegna la prima bozza)
+1. **Bozza** con la checklist del rapporto: dati e incognita prima dei conti, convenzione di segno prima della formula, una frase che dice cosa rappresenta ogni formula e in che unità, analogia con corrispondenze esplicite e limite dichiarato, controllo del risultato, secondo esempio lasciato in parte allo studente.
+2. **Controlli script:** `python3 -B "02) Tools/check_stile.py" <file.typ>` deve dare `PASS` (Gulpease, lunghezza frasi, espressioni da evitare, etichette).
+3. **Conti:** `solve_circuit.py` o SymPy su ogni numero.
+4. **Revisione a freddo:** un subagente nuovo, su un modello diverso da chi ha scritto, legge solo la scheda e il rapporto e restituisce difetti con la frase citata. Si accettano solo difetti che puntano a una frase precisa.
+5. **Correzioni**, poi di nuovo i passi 2 e 3.
+6. **Prova con lo studente:** legge la sera e segnala le frasi che non capisce o che suonano da AI; si annotano in `metodo-di-studio.md` §7 e si aggiungono a `check_stile.py` se sono ricorrenti.
 
 
 Segui `AGENTS.md` (`grounded`, `crop-first`, `verify-math`, `human-italian`, solo monofase). Lo stile grafico è bloccato in [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/_stile.typ).

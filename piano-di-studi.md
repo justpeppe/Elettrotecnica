@@ -97,6 +97,14 @@ Il materiale di un gradino è una **scheda corta (4–6 pagine)**, pronta due gi
 
 La mattina dopo, in macchina: 5 minuti di quiz o richiamo a memoria su quello della sera.
 
+Altre abitudini che hanno prove a favore ([fonti](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/2026-12-10-scienze-apprendimento-per-schede.md)):
+
+- **Una frase scritta per la sera dopo**, del tipo "se alle 21 sono stanco, faccio comunque i 10 minuti di tentativo".
+- **La sera finisce con l'esercizio fatto a mano, non con la lettura**, e poi si va a dormire.
+- **Dopo ogni autotest** segni quanto eri sicuro (in percentuale) e com'è andata: così scopri se ti stai illudendo di aver capito.
+- **La domenica, 5 minuti:** cosa voglio ottenere questa settimana, cosa probabilmente me lo impedirà, cosa faccio se succede.
+- **Il giorno dell'esame**, prima di entrare: 10 minuti a scrivere le preoccupazioni su un foglio.
+
 **Giorno libero (3,5 h):** blocchi da 24 minuti di studio e 6 di pausa; i compiti a tempo da 90 minuti si fanno solo qui.
 
 **Ripasso, una volta a weekend (30 min):** rifai solo l'impostazione di una prova già superata. Così quello che hai chiuso non sparisce.

@@ -19,4 +19,6 @@ assert (e_ac, r_ac) == (F(15, 8), F(15, 8)) and (e_cb, r_cb) == (F(14, 5), F(4, 
 I = (E1 + e_ac - e_cb) / (r_ac + r_cb + R1)
 assert abs(float(E1 - R1 * I) - 5.20) < 0.01                 # V_AB della soluzione ufficiale
 assert abs(float((-e_ac + r_ac * I) / R5) - 0.375) < 0.002     # I5 della soluzione ufficiale
+assert 1 / (F(1, R3) + F(1, R5) + 1) == F(15, 23)         # R4=1 messa per errore
+assert F(12 - 10, 3) + F(-10, 6) + 1 == 0                          # controllo KCL
 print("OK: tutti i numeri della scheda tornano, V_AB =", round(float(E1 - R1 * I), 3))

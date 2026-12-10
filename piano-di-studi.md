@@ -42,8 +42,8 @@ La domanda più frequente dell'Esercizio 2 è il **rifasamento** (25 compiti su 
 | 6 | trovare le correnti in un circuito in alternata (anche voltmetro e amperometro ideali) | 3,8 | **gio 31 dic** | nella scheda | Es. 2 del 09/09/2025, solo le correnti | `[ ]` |
 | 7 | calcolare le potenze e rifasare | 4,1 | **ven 1 gen** | Es. 2 del 04/07/2023 | Es. 2 del 09/09/2025, le potenze | `[ ]` |
 | 8 | risolvere i mutui accoppiamenti | 4,7 | **dom 3 gen** | Es. 2 del 01/09/2022 | Es. 2 del 04/06/2025 | `[ ]` |
-| 9 | risolvere un nucleo magnetico (anche traferro e risonanza) | 7,6 | **sab 9 gen** | Es. 2 del 06/05/2025 | Es. 2 del 06/02/2025 | `[ ]` |
-| 10 | fare un compito intero in 90 minuti | 6,8 | **mer 13 gen** | | 3 compiti (sotto) | `[ ]` |
+| 9 | risolvere un nucleo magnetico (anche traferro e risonanza) | 7,6 | **ven 8 gen** | Es. 2 del 06/05/2025 | Es. 2 del 06/02/2025 | `[ ]` |
+| 10 | fare un compito intero in 90 minuti | 6,8 | **mar 12 gen** | | 3 compiti (sotto) | `[ ]` |
 | 11 | rispondere all'orale | 3 | **dopo lo scritto** | | 5 domande a voce | `[ ]` |
 
 **I compiti del gradino 10**, da non aprire prima: 09/07/2026, 02/07/2025, 01/02/2024. Di riserva, se avanza tempo: 27/11/2024, 06/06/2023.
@@ -61,8 +61,8 @@ I file sono in `01) Materiale/Soluzioni/soluzione-AAAA-MM-GG.pdf`: pagina 1 la t
 ### I tre traguardi
 
 - **Gio 24 dic:** sai fare l'Esercizio 1.
-- **Sab 9 gen:** hai tutti gli strumenti per l'Esercizio 2.
-- **Mer 13 gen:** hai fatto 3 compiti a tempo (9 e 10 gen; correzioni le sere dell'11–13).
+- **Ven 8 gen:** hai tutti gli strumenti per l'Esercizio 2.
+- **Mar 12 gen:** hai fatto 3 compiti a tempo (9 e 10 gen; correzioni le sere dell'11 e 12).
 
 ---
 
@@ -73,10 +73,10 @@ Le scadenze non sono a occhio: le calcola [`calendario_scala.py`](file:///Users/
 - **Capienza da provare:** sere da `60 min` (`21:00–22:00`), giorni liberi da `3,5 h`, `80%` di tempo utile (`24` min di studio + `6` di pausa), `25 Dic` fermo.
 - **Ultimo giorno di studio:** `mer 13 gen` (scritto il `14` nel caso peggiore: le date `2026/27` non sono ancora pubblicate).
 - **Già tagliati:** 3 compiti a tempo invece di 5; l'orale si prepara tra scritto e orale.
-- **Margine:** nessuno: con i vincoli veri del calendario (`6 Gen` si lavora, `27 Dic` pomeriggio occupato) mancano circa `0,9 h` al gradino 10; si recuperano usando per un compito il ripasso di `dom 10 gen`, altrimenti si scende a 2 compiti. Il caso pessimista (`×1,64`, Buehler 1994) non ci sta: si pianifica sul caso medio.
+- **Margine:** una sola sera, `mer 13 gen` (circa `50 min` utili), con i vincoli veri del calendario (`27 Dic` pomeriggio occupato). Il caso pessimista (`×1,64`, Buehler 1994) non ci sta: si pianifica sul caso medio.
 - **Ricalibrazione:** `dom 13`, `dom 20` e `gio 24 dic`, con i minuti veri del registro. Se sei più lento del modello si taglia subito.
 
-Giorni liberi contati: tutti i sabati e le domeniche (`27 Dic` solo mattina), `24` e `31 Dic`, `1 Gen`. Blocchi esatti: `python3 -B docs/research/calendario_scala.py --blocchi`.
+Giorni liberi contati: tutti i sabati e le domeniche (`27 Dic` solo mattina), `24` e `31 Dic`, `1` e `6 Gen`. Blocchi esatti: `python3 -B docs/research/calendario_scala.py --blocchi`.
 
 ---
 

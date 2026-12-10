@@ -6,9 +6,9 @@
 6 Circuiti in alternata        3.8 h  Thu 31/12
 7 Potenze e rifasamento        4.1 h  Fri 01/01
 8 Mutui accoppiamenti          4.7 h  Sun 03/01
-9 Nucleo magnetico             7.6 h  Sat 09/01
-10 Tre compiti a tempo         6.8 h  NON STA
-blocchi di margine dopo l'ultimo gradino: 0
+9 Nucleo magnetico             7.6 h  Fri 08/01
+10 Tre compiti a tempo         6.8 h  Tue 12/01
+blocchi di margine dopo l'ultimo gradino: 1
 Fri 11/12 21:00-22:00  1
 Sat 12/12 09:30-11:15  1
 Sat 12/12 15:30-17:15  1
@@ -44,13 +44,14 @@ Sun 03/01 10:00-11:15  8 → 9
 Sun 03/01 15:30-17:15  9
 Mon 04/01 21:00-22:00  9
 Tue 05/01 21:00-22:00  9
-Wed 06/01 21:00-22:00  9
+Wed 06/01 09:30-11:15  9
+Wed 06/01 15:30-17:15  9
 Thu 07/01 21:00-22:00  9
-Fri 08/01 21:00-22:00  9
-Sat 09/01 09:30-11:15  9
-Sat 09/01 15:30-17:15  9 → 10
+Fri 08/01 21:00-22:00  9 → 10
+Sat 09/01 09:30-11:15  10
+Sat 09/01 15:30-17:15  10
 Sun 10/01 10:00-11:15  10
 Sun 10/01 15:30-17:15  10
 Mon 11/01 21:00-22:00  10
 Tue 12/01 21:00-22:00  10
-Wed 13/01 21:00-22:00  10
+Wed 13/01 21:00-22:00  margine

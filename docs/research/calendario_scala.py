@@ -3,15 +3,15 @@
 Rieseguire: python3 -B docs/research/calendario_scala.py [--blocchi]
 Capienza (10 dic 2026, da provare): sere 21:00-22:00, giorni liberi 09:30-11:15 e 15:30-17:15,
 80% di tempo utile (24' studio + 6' pausa). Leve: orale dopo lo scritto, 3 compiti a tempo invece di 5.
-Vincoli dal calendario reale (controllati da Muse il 10 dic): 25 dic fermo, 27 dic pomeriggio occupato,
-6 gen giorno di lavoro (XDEVEL), domenica dal 20 dic 09:30-10:00 ripasso.
+Vincoli dal calendario reale (controllati da Muse il 10 dic, 6 gen corretto dallo studente: libero):
+25 dic fermo, 27 dic pomeriggio occupato, domenica dal 20 dic 09:30-10:00 ripasso.
 """
 import datetime as dt
 import sys
 
 import modello_ore as m
 
-LIBERI = {"2026-12-24", "2026-12-31", "2027-01-01"}
+LIBERI = {"2026-12-24", "2026-12-31", "2027-01-01", "2027-01-06"}
 FERMO = {"2026-12-25"}
 SOLO_MATTINA = {"2026-12-27"}
 INIZIO, FINE = dt.date(2026, 12, 11), dt.date(2027, 1, 13)   # scritto il 14 nel caso peggiore

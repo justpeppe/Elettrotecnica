@@ -91,7 +91,7 @@ Ogni problema o miglioria trovati nella review di una dispensa vengono proposti 
 ---
 
 ## 8. Regole Calendario & Ritmo Reale (`6 Dic 2026`, Esame `16 Gen 2027`)
-- **Obiettivo:** primo appello. La scala di [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md): gradini 1–9 entro il `9 Gen`, 3 compiti a tempo entro il `13 Gen`. Date `2026/27` non ancora pubblicate: lo scritto potrebbe essere il `14`.
+- **Obiettivo:** primo appello. La scala di [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md): gradini 1–9 entro l'`8 Gen`, 3 compiti a tempo entro il `12 Gen`. Date `2026/27` non ancora pubblicate: lo scritto potrebbe essere il `14`.
 - **Schede corte:** `4–6` pagine per gradino; per ogni idea analogia, regola, esempio.
 - **Ritmo realistico (livello `1/5`):** `3–4 pp` in `45 min` serali (`21:00–21:45`); nei giorni liberi fasce **`09:30–12:00`** e **`15:30–18:00`** (con pausa interna da `10 min`).
 - **I minuti devono tornare (`10 Dic 2026`):** la somma delle attività di un blocco non supera mai la sua durata, margine compreso. `3–4 pp` in `45 min` vale per la **sola lettura**; se la sera c'è anche un esercizio si leggono circa `2 pp`. Sera tipo: `3` richiamo + `25` lettura + `12` rifare un esempio breve + `5` controllo. Esempi lunghi ed esercizi d'esame solo nei giorni liberi (un Es. 1 ufficiale la prima volta: `2–2,5 h`, stima).

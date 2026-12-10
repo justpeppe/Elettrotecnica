@@ -1,49 +1,37 @@
 # Metodo di Studio — `[1945]` Elettrotecnica
 
-> Questo file definisce **come lavoriamo**. Il calendario dei 30 PDF ufficiali divisi in 5 Blocchi (`12` sottoblocchi `01.1..05.2`) è in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md); gli errori da non ripetere sono in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
-> **Vincolo di programma:** **SOLO MONOFASE / NO TRIFASE** ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)). Tutte le dispense e gli esercizi usano solo fonti in `01) Materiale/`.
+> Questo file definisce **come lavoriamo**. Cosa studiare e entro quando è nella scala di [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) (dal `10 Dic 2026` sostituisce blocchi e sottoblocchi).
+> **Vincolo di programma:** **SOLO MONOFASE / NO TRIFASE** ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2))
 
 ---
 
-## 1. Principi Pratici (Per Studiare Bene Senza Sovraccaricarsi)
+## 1. Principi Pratici
 
-1. **Un sottoblocco gestibile per volta:** ogni sottoblocco (`01.1..05.2`, `1 dispensa = 1 podcast`) isola un nucleo di concetti affrontabile in `20–30 min` serali, evitando di mettere insieme due meccanismi difficili nello stesso file.
-2. **Cosa affidare all'audio e cosa al testo:** l'audio sparisce subito dopo essere stato ascoltato, quindi il podcast del mattino serve solo come **introduzione audio** (intuizione, analogie, definizioni, ipotesi dei teoremi, domande orali). I conti lunghi e gli schemi si studiano visivamente sulla dispensa e soprattutto facendo **tanti esercizi su carta nel weekend** (*se passi lo scritto, l'orale viene di conseguenza*).
-3. **Dispense complete, zero tagli riduttivi:** ogni dispensa compilata con [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/_stile.typ) include:
-   - **più analogie quotidiane** ogni volta che c'è un concetto nuovo o controintuitivo;
-   - **immagini reali a 300 DPI** da `01) Materiale/Teoria/`, [`Sofia Gregorio`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Elettrotecnica%20-%20Sofia%20Gregorio.pdf#page=1) e `Docsity`;
-   - **copertura verificata** dei PDF assegnati (tramite `03) Dispense/Typst/coverage.json`);
-   - **tutti gli esempi ed esercizi di lezione svolti passo-passo** con ogni passaggio algebrico e i numeri controllati in Python.
+1. **Si parte dai compiti d'esame e si va all'indietro:** ogni gradino è una cosa che si sa fare su un esercizio vero, con una prova a libro chiuso.
+2. **Scadenze calcolate, non a occhio:** le ore di ogni gradino vengono da [`modello_ore.py`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/modello_ore.py) e le date da [`calendario_scala.py`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/calendario_scala.py); fonti in [`2026-12-10-tempi-e-ordine-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/2026-12-10-tempi-e-ordine-di-studio.md).
+3. **Schede corte (`4–6` pp):** per ogni idea analogia di `2–3` righe, regola, esempio. Niente lezione dall'inizio, niente formule senza spiegazione.
+4. **Ascolto e quiz non sono studio:** il podcast vale solo in viaggio; il quiz serve dopo l'esercizio o la mattina dopo.
 
 ---
 
-## 2. Il Ciclo in 4 Passi per Ogni Blocco d'Esame
+## 2. Il Ciclo di un Gradino
 
-> Basato sulle evidenze raccolte in [`ricerca-metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/ricerca-metodo-di-studio.md).
+> Ordine scelto sulle evidenze: tentativo breve da solo, poi esempio guidato, poi esercizio da solo (Sinha e Kapur 2021; Barbieri 2023; Tetzlaff 2025).
 
-1. **Podcast NotebookLM (introduzione audio al mattino):** si genera seguendo [`01-prompt-audio-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/01-prompt-audio-notebooklm.md) (pack salvato in `03) Dispense/packs/<01.1> - <Titolo>.md`) caricando i PDF `teoria-XX` + la dispensa del sottoblocco + gli appunti divisi per blocco (`01) Materiale/Appunti/Divisi/`).
-2. **Dispensa e ingresso guidato (sera / prima parte del weekend):** lettura della dispensa sul tablet, poi **1 solo esempio svolto** analizzato passo-passo e **1–2 esercizi a completamento** (*sfumatura progressiva*), passando subito agli esercizi autonomi per evitare l'illusione di competenza.
-3. **Richiamo a memoria e quiz (`15–20 min`, Lun–Gio sera / pause da `10 min`):** lunedì sera (o in pausa) quiz a risposta multipla su **NotebookLM** (`Studio → Quizzes`, spuntando la sola dispensa) seguendo [`08-prompt-quiz-notebooklm.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/08-prompt-quiz-notebooklm.md); martedì/mercoledì sera almeno `1` impostazione scritta su carta a libro chiuso (senza opzioni davanti).
-4. **Esercizi progressivi e misti (`60% / 40%`, weekend):**
-   - prima gli **esercizi ufficiali del prof** sul blocco corrente (da `teoria-XX`, `Sofia Gregorio` e `01) Materiale/Soluzioni/`);
-   - dalla **Settimana 2** in poi, ogni sessione di esercizi mescola **`60%` blocco corrente + `40%` blocchi precedenti**, per allenare la scelta del metodo davanti a un circuito nuovo.
+1. **Tentativo da solo (`10 min`):** provi l'esercizio della sera senza aiuti, anche solo l'impostazione.
+2. **Esempio guidato:** leggi la scheda e l'esercizio guidato, con solo la teoria che serve.
+3. **Rifai l'esercizio** a mano, poi lo confronti con la soluzione e l'errata.
+4. **Prova del gradino:** esercizio mai visto a libro chiuso, massimo `75 min`, foto al tutor.
 
 ---
 
-## 3. Routine Settimanale Anti-Burnout
+## 3. Routine
 
-> **Aggiornamento `3 Dic 2026` (prevale sulle righe sotto):** una dispensa a puntate nelle settimane di lavoro, una dispensa al giorno in `4 h` (`2 + 2`) nei weekend e nei giorni liberi. Calendario in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) §3.
-
-- **Lunedì–Venerdì (`07:00–21:00` lavoro):**
-  - **Lunedì mattina (`30 min`):** 1° ascolto del podcast NotebookLM dell'argomento della settimana.
-  - **Lunedì sera (`20–30 min`):** lettura rapida della dispensa + quiz a risposta multipla su **NotebookLM** (`Studio → Quizzes → Customize`, spuntando la sola dispensa, `More`, `Medium`).
-  - **Martedì mattina (`30 min`):** 2° ascolto del podcast NotebookLM.
-  - **Mercoledì / Giovedì (`15–20 min`):** richiamo a memoria su foglio bianco (3 definizioni o 1 impostazione a freddo) oppure secondo giro di quiz su **NotebookLM** (`Hard`).
-  - **Venerdì sera:** spazio di recupero libero per imprevisti lavorativi.
-- **Sabato & Domenica (sessioni mirate da `2 h 30` ciascuna):**
-  - **Mattina (`09:30–12:00`):** studio guidato della dispensa + primi esercizi guidati tratti da `teoria-XX` e dalle tracce del prof.
-  - **Pausa pranzo (`12:00–15:30`):** stacco completo `3 h 30`.
-  - **Pomeriggio (`15:30–18:00`):** esercizi d'esame misti da `01) Materiale/Soluzioni/`, controllo con `solve_circuit.py` e aggiornamento di [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md). **Stop alle `18:00`.**
+- **Sere feriali (`21:00–22:00`):** `5` richiamo + `10` tentativo + `15` lettura + `6` pausa + `20` esercizio + `4` registro (dettagli in `piano-di-studi.md` §4).
+- **Mattina dopo (`5 min`, in viaggio):** quiz o richiamo a memoria sulla sera prima.
+- **Giorni liberi (`3,5 h`):** blocchi da `24` minuti con `6` di pausa (Biwer 2023); compiti a tempo solo qui.
+- **Domenica (`30 min`):** rifai l'impostazione di una prova già superata.
+- **Ricalibrazione:** `13`, `20` e `24 Dic` sui minuti del registro in [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
 
 ---
 
@@ -95,15 +83,20 @@ Ogni problema o miglioria trovati nella review di una dispensa vengono proposti 
 | `2026-12-03` | dalla `01.3` | Indice (capitoli e paragrafi) in prima pagina, primo capitolo da pagina 2 (`indice: true`) | Accettata | Richiesta dello studente |
 | `2026-12-02` | `01.3` | Miglioria cosmetica #12 (ritocco frasi per evitare `:` a fine pagina prima di una formula di 1 riga) | Rifiutata | Micro-rifinitura puramente cosmetica non necessaria: non riproporre in casi analoghi |
 | `2026-12-06` | dalla `01.3` | Profilo manuale universitario (`Times New Roman` `12pt`, giustificato, interlinea `1.35`, margini `2.5cm`, `pagebreak` sui capitoli `=`), analogie con `#intuizione[...]` (filetto blu sinistro, supera `#analogia-box` del `2026-12-01`), via `= Bibliografia` dal PDF (fonti in `packs/`), esempi svolti mantenuti tutti ma compattati con `#passo[...]` | Accettata | Rendere le dispense più naturali, leggere e scansionabili per lo studio serale a livello `1/5` |
+| `2026-12-10` | dalla `02.1` | Una dispensa per argomento, circa `10 pp` con i suoi esercizi (`02.1` Condensatore, `02.2` Induttore), invece di una dispensa unica per sottoblocco | Accettata | Richiesta dello studente: i documenti lunghi scoraggiano e un argomento unico si pianifica meglio |
+| `2026-12-10` | tutte le nuove | Piano a scala che parte dai tipi di esercizio d'esame, con schede da `4–6 pp` e analogie; sostituisce i 5 blocchi e le dispense da `10 pp` per componente | Accettata | Lo studente vuole partire dagli esercizi, con scadenze fisse |
+| `2026-12-10` | tutte | Archiviare le dispense `01.1..01.4` in `06) Archivio/dispense-v1/` e ripartire con schede di gradino | Accettata | Baseline pulita; le vecchie restano consultabili per i gradini 1–2 |
+| `2026-12-10` | piano | Primo appello con piano stretto calcolato (sere `60 min`, giorni liberi `3,5 h`, 3 compiti a tempo, orale dopo lo scritto) | Accettata | Dopo gennaio il lavoro è meno flessibile; margine `1,6 h`, ricalibrazione il `13`, `20`, `24 Dic` |
 
 ---
 
 ## 8. Regole Calendario & Ritmo Reale (`6 Dic 2026`, Esame `16 Gen 2027`)
-- **Obiettivo:** chiudere il programma entro il **`6 Gennaio 2027`** per avere `9–10` giorni pieni (`7–15 Gen`) di simulazioni cronometrate `90 min` e ripasso `lacune.md`.
-- **Tetto dispense snelle (`02.1..05.2`):** massimo **`20` pagine** (`14–18 pp` per `02.1..04.2`, `12–15 pp` per `05.1–05.2`), `1` esempio pulito per formula.
+- **Obiettivo:** primo appello. La scala di [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md): gradini 1–9 entro il `7 Gen`, 3 compiti a tempo entro l'`11 Gen`. Date `2026/27` non ancora pubblicate: lo scritto potrebbe essere il `14`.
+- **Schede corte:** `4–6` pagine per gradino; per ogni idea analogia, regola, esempio.
 - **Ritmo realistico (livello `1/5`):** `3–4 pp` in `45 min` serali (`21:00–21:45`); nei giorni liberi fasce **`09:30–12:00`** e **`15:30–18:00`** (con pausa interna da `10 min`).
+- **I minuti devono tornare (`10 Dic 2026`):** la somma delle attività di un blocco non supera mai la sua durata, margine compreso. `3–4 pp` in `45 min` vale per la **sola lettura**; se la sera c'è anche un esercizio si leggono circa `2 pp`. Sera tipo: `3` richiamo + `25` lettura + `12` rifare un esempio breve + `5` controllo. Esempi lunghi ed esercizi d'esame solo nei giorni liberi (un Es. 1 ufficiale la prima volta: `2–2,5 h`, stima).
 - **Sport zero-attrito fino all'esame:** `30 min` movimento a casa / camminata veloce + doccia (`19:15–20:00`) al rientro da Taormina; re-iscrizione in palestra dopo il `16 Gen`.
 - **Igiene Google / Apple Calendar (`5` categorie visibili + logistica neutra):**
   - `LAVORO` (solo turni XDEVEL), `UNIVERSITÀ` (blocchi studio `>= 45 min`), `SCADENZE / ESAMI` (solo scadenze/milestone in rosso), `SPORT / SALUTE / PASTI` (solo movimento/sport in verde), `SVAGO / TEMPO LIBERO`, `Giuseppe Trimarchi` (grigio neutro: viaggi + pasti, così non ci sono mai blocchi consecutivi dello stesso colore).
-  - **Titoli eventi `<= 22` caratteri in italiano naturale:** usa sempre `Dispensa 01.2 (19-22)` e `Blocco 01` (mai sigle come `B01`); dettagli e trigger *Se-Allora* nelle note; attività `< 15–20 min` nei **Promemoria**.
+  - **Titoli eventi `<= 22` caratteri in italiano naturale:** usa sempre `Gradino 3: energia` (mai sigle come `G3`); dettagli e trigger *Se-Allora* nelle note; attività `< 15–20 min` nei **Promemoria**.
   - **Palette consigliata Dark Mode (Tokyo Night):** Lavoro `#7AA2F7`, Università `#BB9AF7`, Scadenze `#F7768E`, Sport/Pasti `#9ECE6A`, Svago `#E0AF68`.

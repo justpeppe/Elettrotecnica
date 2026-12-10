@@ -1,91 +1,122 @@
-# Piano di Studi per Blocchi d'Esame — `[1945]` Elettrotecnica
+# Piano di Studi a Scala — `[1945]` Elettrotecnica
 
-> **Come lavoriamo:** vedi [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) (dispense complete con analogie e tutti i passaggi + podcast NotebookLM + quiz NotebookLM + esercizi ufficiali) e [`ricerca-metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/ricerca-metodo-di-studio.md).
-> **Registro errori:** vedi [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
-> **Vincolo di programma:** **SOLO MONOFASE / NO TRIFASE** ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)).
-> **Strategia fino all'esame (`16 Gennaio 2027`):** chiusura programma entro il **`6 Gennaio 2027`** (con dispense `02.1..04.2` snelle **`14–18 pp`**, max `20 pp`, e `05.1–05.2` **`12–15 pp`**) per avere **9–10 giorni pieni (`7–15 Gen`)** di simulazioni cronometrate `90 min` e ripasso `lacune.md`.
-
----
-
-## 1. Cruscotto dei 5 Blocchi d'Esame (`01..05`)
-
-La taratura dei tempi dipende dalla **complessità del contenuto** (non dal solo numero di pagine): studi direttamente dalle **nostre dispense complete** (scritte da zero con analogie e ogni passaggio algebrico esplicito) + **podcast NotebookLM**.
-
-| Blocco | Quando | Peso allo scritto (`44` prove) | Sottoblocchi | Pacchetto Fonti | Stato Blocco |
-|---|---|---:|---|---|---|
-| **Blocco 01 — Reti DC Complete** | *(28 Nov – 6 Dic)* | `50%` Es. 1 | `01.1`, `01.2`, `01.3`, `01.4` | `teoria-01..07` + [`Sofia 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-01-Reti-DC.pdf#page=1) + [`Docsity 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-01-Reti-DC.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 02 — Transitori 1° Ordine (RC / RL)** | *(7 – 11 Dic)* | `45%` Es. 1 | `02.1` | `teoria-26..27 p.1` + [`Sofia 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-02-Transitori.pdf#page=1) + [`Docsity 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-02-Transitori.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 03 — Regime Sinusoidale, Potenza e Rifasamento** | *(8 – 13 Dic)* | `57%` Es. 2 *(rifas.)* | `03.1`, `03.2`, `03.3` | `teoria-16..20, 22..24` + [`Sofia 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) + [`Docsity 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 04 — Nuclei Magnetici e Mutui Accoppiamenti** | *(14 – 19 Dic)* | `68%` Es. 2 *(43% + 25%)* | `04.1`, `04.2` | `teoria-08, 12, 13, 15` + [`Sofia 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-04-Magnetismo-Mutui.pdf#page=1) + [`Docsity 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-04-Magnetismo-Mutui.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Esame · `[ ]` Misto |
-| **Blocco 05 — Moduli Orale, Rari e Simulazioni** | *(21 – 25 Dic, compiti fino al 10 Gen)* | Orale + `2%` scr. | `05.1`, `05.2` | `teoria-09..11, 14, 21, 25, 27 p.2, 28..30` + [`Docsity 05`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-05-Orale-Rari.pdf#page=1) | `[ ]` Teoria · `[ ]` Guidati · `[ ]` Orale · `[ ]` Sim. 90m |
+> Esame: **sabato 16 gennaio 2027**. Solo monofase. Rivisto il `10 Dic 2026`.
+> Si parte dal compito e si va all'indietro: studi solo quello che serve per fare quel tipo di esercizio, un gradino alla volta.
+> Metodo e ritmo: [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md). Errori: [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md). Quale compito contiene cosa: [`mappa-fonti-per-componente.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/mappa-fonti-per-componente.md).
 
 ---
 
-## 2. Schede Operative dei 5 Blocchi
+## 1. Cosa può uscire (43 compiti 2021–2026, guardati uno per uno)
 
-### Blocco 01 — Reti in Corrente Continua (`50%` dell'Esercizio 1)
-- **Obiettivo del Blocco:** saper impostare e risolvere qualsiasi rete DC (anche con generatori controllati) scegliendo il metodo più rapido.
-- **Sottoblocchi e sicurezza iniziale:**
-  - **`01.1` (sicurezza `1/5`):** Bipoli, Serie/Parallelo, Partitori di tensione e corrente, Trasformazione $Y \leftrightarrow \Delta$ — [`teoria-01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-01-bipoli-serie-parallelo.pdf#page=1) + [`Sofia 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-01-Reti-DC.pdf#page=1) (`pp. 1–25`) + [`Docsity 01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-01-Reti-DC.pdf#page=1) (`pp. 1–16`).
-  - **`01.2` (sicurezza `1/5`):** Generatori Indipendenti, Equivalenza Reale $E \leftrightarrow J$, Generatore Prevalente e Spostamento — [`teoria-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-02-generatori-indipendenti.pdf#page=1), [`teoria-03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-03-spostamento-generatori.pdf#page=1).
-  - **`01.3` (sicurezza `2/5`):** Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli — [`teoria-04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-04-metodi-analisi-reti.pdf#page=1).
-  - **`01.4` (sicurezza `1/5`):** Sovrapposizione degli Effetti, Thévenin, Norton, Millman e Generatori Controllati — [`teoria-05`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-05-sistemi-lineari-sovrapposizione.pdf#page=1), [`teoria-06`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-06-thevenin-norton.pdf#page=1), [`teoria-07`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-07-generatori-controllati.pdf#page=1).
-- **Esercizi annessi per chiudere il Blocco 01:**
-  - *Ingresso guidato (`01.1–01.3`):* esercizi svolti a lezione dal prof in `Sofia 01` (`p.10`, `p.16`, `p.24`, `p.25`, `p.36`, `p.39–40`).
-  - *Chiusura d'esame (`01.4`):* Es. 1 ufficiali da [`2025-11-25`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-11-25.pdf#page=1), [`2025-01-23`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-01-23.pdf#page=1), [`2024-11-27`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-11-27.pdf#page=1), [`2024-09-20`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-20.pdf#page=1).
-- **Come capisci se lo stai studiando bene (`3/5`):** davanti a una rete DC nuova imposti in `3 minuti` a libro chiuso partitori, $Y\leftrightarrow\Delta$, nodi o Thévenin/Norton (con generatore di prova se c'è un controllato) e sai spiegare a voce perché in Millman una resistenza in serie a un generatore ideale di corrente non conta.
+**Esercizio 1: quasi sempre un circuito in corrente continua.**
 
-### Blocco 02 — Transitori del 1° Ordine RC / RL (`45%` dell'Esercizio 1)
-- **Obiettivo del Blocco:** risolvere qualsiasi transitorio RC o RL sfruttando Thévenin già imparato nel Blocco 01.
-- **Sottoblocco `02.1`:** Equazioni differenziali lineari del 1° ordine e Transitori RC/RL — [`teoria-26`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-26-equazioni-differenziali.pdf#page=1), [`teoria-27`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-27-transitori.pdf#page=1) *(parte 1)* + [`Sofia 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-02-Transitori.pdf#page=1) + [`Docsity 02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Docsity-Blocco-02-Transitori.pdf#page=1).
-- **Esercizi annessi:** esercizi in `Sofia 02` (`p.6`, `p.7`, `p.11`, `p.13–17` del sotto-PDF) + Es. 1 ufficiali [`2025-09-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-09-09.pdf#page=1), [`2025-01-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-01-09.pdf#page=1), [`2026-07-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1).
-- **Come capisci se lo stai studiando bene (`3/5`):** prima dei conti scrivi correttamente i tre tempi ($t=0^-$, $t=0^+$, $t\to\infty$) usando $v_C$ e $i_L$ continue e calcoli $\tau$ guardando la rete solo per $t>0$.
+| Tipo | Compiti | Gradino |
+|---|---:|---|
+| Tasto che scatta, condensatore o induttore | 19 | 4 |
+| Energia in condensatore o induttore | 15 | 3 |
+| Solo resistenze (Thévenin, Norton, correnti) | 7 | 1 e 2 |
+| Corrente alternata | 2 | 6 |
 
-### Blocco 03 — Regime Sinusoidale, Potenza e Rifasamento (`57%` dell'Esercizio 2)
-- **Obiettivo del Blocco:** passare dal dominio del tempo ai fasori efficaci, calcolare impedenze, potenze $P, Q, S$ e dimensionare il condensatore di rifasamento.
-- **Sottoblocchi:**
-  - **`03.1`:** Numeri complessi, Grandezze sinusoidali e Fasori a valore efficace — [`teoria-16`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-16-numeri-complessi.pdf#page=1), [`teoria-17`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-17-grandezze-sinusoidali-parte-1.pdf#page=1), [`teoria-18`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-18-grandezze-sinusoidali-parte-2.pdf#page=1).
-  - **`03.2`:** Regime sinusoidale, Impedenze, Ammettenze ($\bar{Y} = G - jB$) e Stelle — [`teoria-19`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-19-circuito-regime-sinusoidale.pdf#page=1), [`teoria-20`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-20-parallelo-stelle-impedenze.pdf#page=1).
-  - **`03.3`:** Energia, Potenza Monofase, Massimo Trasferimento, Boucherot e Rifasamento — [`teoria-22`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-22-energia-potenza-monofase.pdf#page=1), [`teoria-23`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-23-teorema-di-boucherot.pdf#page=1), [`teoria-24`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-24-rifasamento-monofase.pdf#page=1).
-- **Esercizi annessi:** [`Sofia 03`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf#page=1) + Es. 2 ufficiali [`2026-07-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1), [`2025-07-02`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-07-02.pdf#page=1), [`2025-05-06`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-05-06.pdf#page=1).
-- **Come capisci se lo stai studiando bene (`3/5`):** non sbagli mai il passaggio $\cos\to\sin$ ($+\pi/2$), usi valori efficaci ($V_M/\sqrt{2}$) e dimensioni $C$ per rifasamento totale e parziale.
+**Esercizio 2** (c'è in 41 compiti): **quasi sempre corrente alternata con due circuiti legati da un magnete.**
 
-### Blocco 04 — Nuclei Magnetici e Mutui Accoppiamenti (`68%` dell'Esercizio 2)
-- **Obiettivo del Blocco:** risolvere il circuito magnetico equivalente (con traferro $\mathcal{R}_\delta$) e scrivere le equazioni ai morsetti di 2 o 3 avvolgimenti mutui con i segni corretti.
-- **Sottoblocchi:**
-  - **`04.1`:** Circuiti magnetici, Auto/Mutua Induzione e Reciprocità — [`teoria-08`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-08-teorema-di-reciprocita.pdf#page=1), [`teoria-12`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-12-circuito-magnetico-auto-mutua-induzione.pdf#page=1).
-  - **`04.2`:** Accoppiamenti Mutui, Trasformatore Ideale e Correnti Vorticose — [`teoria-13`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-13-accoppiamenti-mutui.pdf#page=1), [`teoria-15`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Teoria/teoria-15-correnti-vorticose.pdf#page=1).
-- **Esercizi annessi:** [`Sofia 04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Appunti/Divisi/Sofia-Gregorio-Blocco-04-Magnetismo-Mutui.pdf#page=1) + Es. 2 ufficiali [`2024-09-04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-04.pdf#page=1), [`2024-06-19`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-06-19.pdf#page=1), [`2024-02-01`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-02-01.pdf#page=1), [`2023-11-30`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2023-11-30.pdf#page=1).
-- **Come capisci se lo stai studiando bene (`3/5`):** sai ricavare il segno di $M$ dai simboli ($\bullet, \triangle, \square, *$) senza esitazioni e non dimentichi la riluttanza del traferro.
+| Tipo | Compiti | Gradino |
+|---|---:|---|
+| Nucleo magnetico | 25 | 9 |
+| Mutui accoppiamenti (`k12`, pallini) | 12 | 8 |
+| Alternata semplice | 3 | 6 e 7 |
+| Continua | 1 | 1 |
 
-### Blocco 05 — Moduli Orale, Casi Rari e Simulazioni (Fase 2: 21 Dic – 10 Gen)
-- **Sottoblocchi:**
-  - **`05.1`:** Campi, Gauss, Condensatori, Ampère, 4 eq. di Maxwell nel vuoto (`teoria-09..11, 14`) + Risonanza e Filtri (`teoria-21`, `2%` allo scritto in [`2025-02-06`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-02-06.pdf#page=1)).
-  - **`05.2`:** Transitori 2° ordine RLC e Laplace (`teoria-27` p. 2) + Regime Periodico Non Sinusoidale e Linee/Cavo Coassiale (`teoria-25, 28..30`).
-- **Attività parallele di Fase 2:** sessioni miste **`60%` nuovo / `40%` Blocchi `01–04`**, poi almeno `3` simulazioni intere cronometrate da `90 min` ([`2025-02-06`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-02-06.pdf#page=1), [`2024-09-04`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2024-09-04.pdf#page=1), [`2025-09-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2025-09-09.pdf#page=1), [`2026-07-09`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Soluzioni/soluzione-2026-07-09.pdf#page=1)) e alleggerimento finale negli ultimi 2 giorni (`9–10 Gen`).
+La domanda più frequente dell'Esercizio 2 è il **rifasamento** (25 compiti su 41), gradino 7.
 
 ---
 
-## 3. Agenda Giorno per Giorno (rivista il `3 Dic 2026`)
+## 2. La scala
 
-Il calendario giorno per giorno è in [`piano-giorno-per-giorno.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/piano-giorno-per-giorno.pdf#page=1) (sorgente `03) Dispense/Typst/piano-giorno-per-giorno.typ`).
+| # | Alla fine sai... | Ore | Scadenza | Esercizio guidato | Prova | Fatto |
+|---|---|---:|---|---|---|---|
+| 1 | ridurre un circuito: serie, parallelo, Kirchhoff, Millman | 4,4 | **dom 13 dic** | esempi `01.1`, `01.2`, `01.3` | Es. 1 del 20/09/2024 | `[ ]` |
+| 2 | usare Thévenin e Norton | 4,0 | **mer 16 dic** | Es. 1 del 01/02/2023 | Es. 1 del 25/11/2025 | `[ ]` |
+| 3 | trovare l'energia in un condensatore e in un induttore | 6,1 | **dom 20 dic** | Es. 1 del 04/09/2024 | Es. 1 del 06/02/2025 | `[ ]` |
+| 4 | risolvere il tasto che scatta | 5,2 | **gio 24 dic** | Es. 1 del 01/09/2022 | Es. 1 del 09/09/2025 | `[ ]` |
+| 5 | scrivere una sinusoide come fasore | 3,6 | **sab 26 dic** | nella scheda | conversioni nella scheda | `[ ]` |
+| 6 | trovare le correnti in un circuito in alternata (anche voltmetro e amperometro ideali) | 3,8 | **mar 29 dic** | nella scheda | Es. 2 del 09/09/2025, solo le correnti | `[ ]` |
+| 7 | calcolare le potenze e rifasare | 4,1 | **ven 1 gen** | Es. 2 del 04/07/2023 | Es. 2 del 09/09/2025, le potenze | `[ ]` |
+| 8 | risolvere i mutui accoppiamenti | 4,7 | **sab 2 gen** | Es. 2 del 01/09/2022 | Es. 2 del 04/06/2025 | `[ ]` |
+| 9 | risolvere un nucleo magnetico (anche traferro e risonanza) | 7,6 | **gio 7 gen** | Es. 2 del 06/05/2025 | Es. 2 del 06/02/2025 | `[ ]` |
+| 10 | fare un compito intero in 90 minuti | 6,8 | **lun 11 gen** | | 3 compiti (sotto) | `[ ]` |
+| 11 | rispondere all'orale | 3 | **dopo lo scritto** | | 5 domande a voce | `[ ]` |
 
-> **Regole:** nelle settimane di lavoro **una dispensa a puntate** (circa `5–10` pagine per sera, podcast e quiz NotebookLM); nei weekend e nei giorni liberi (`8 Dic`, `24–27 Dic`, `31 Dic – 3 Gen`) **una dispensa al giorno in `4 h`** (`2 + 2`) con quiz, finché ce ne sono, poi esercizi e compiti.
+**I compiti del gradino 10**, da non aprire prima: 09/07/2026, 02/07/2025, 01/02/2024. Di riserva, se avanza tempo: 27/11/2024, 06/06/2023.
 
-| Periodo | A puntate (lavoro) | Giorni liberi |
-|---|---|---|
-| `3–6 Dic` | fine `01.2` | `01.3`, `01.4` |
-| `7–13 Dic` | `02.1` | `03.1` (`8 Dic`), `03.2`, `03.3` |
-| `14–20 Dic` | `04.1` | `04.2`, verifica scritta il `20 Dic` (obiettivo `18–20/30`) |
-| `21–27 Dic` | `05.1` | `05.2` (`24–25 Dic`), esercizi (`26–27 Dic`) |
-| `28 Dic – 3 Gen` | richiamo serale | compiti a tempo (`31 Dic – 3 Gen`) |
-| `4–10 Gen` | orale e lacune | ultimo compito (`9 Gen`) |
+I file sono in `01) Materiale/Soluzioni/soluzione-AAAA-MM-GG.pdf`: pagina 1 la traccia, dopo la soluzione. Controllare sempre `errata-compiti.pdf`.
 
-Fino al `19 Dic` gli esercizi stanno in un'ora facoltativa nei giorni liberi: senza quella, il `20 Dic` è il primo scritto su carta.
+**Fuori dalla scala:** i generatori controllati (pochi compiti). Se ne esce uno, quel pezzo si perde.
+
+### Quando un gradino è chiuso
+
+- **Gradini 1–9:** fai la prova a libro chiuso, massimo `75 min`. È superata se equazioni e versi coincidono con la soluzione; gli errori di conto sono ammessi. Per correggerla mandi la foto al tutor.
+- **Gradino 10:** almeno `15/27` in 2 compiti su 3.
+- **Gradino 11:** 4 risposte buone su 5, tra lo scritto e l'orale.
+
+### I tre traguardi
+
+- **Gio 24 dic:** sai fare l'Esercizio 1.
+- **Gio 7 gen:** hai tutti gli strumenti per l'Esercizio 2.
+- **Lun 11 gen:** hai fatto 3 compiti a tempo.
 
 ---
 
-## 4. Convenzioni Fondamentali del Corso (4 Punti Critici)
+## 3. Ore: piano stretto per il primo appello
+
+Le scadenze non sono a occhio: le calcola [`calendario_scala.py`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/calendario_scala.py) (output in `calendario_scala.log`) con le ore di [`modello_ore.py`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/modello_ore.py), che dichiara ogni parametro e la sua fonte.
+
+- **Capienza da provare:** sere da `60 min` (`21:00–22:00`), giorni liberi da `3,5 h`, `80%` di tempo utile (`24` min di studio + `6` di pausa), `25 Dic` fermo.
+- **Ultimo giorno di studio:** `mer 13 gen` (scritto il `14` nel caso peggiore: le date `2026/27` non sono ancora pubblicate).
+- **Già tagliati:** 3 compiti a tempo invece di 5; l'orale si prepara tra scritto e orale.
+- **Margine:** `1,6 h`. Il caso pessimista (`×1,64`, Buehler 1994) non ci sta: si pianifica sul caso medio.
+- **Ricalibrazione:** `dom 13`, `dom 20` e `gio 24 dic`, con i minuti veri del registro. Se sei più lento del modello si taglia subito.
+
+Giorni liberi contati: tutti i sabati e le domeniche, `24` e `31 Dic`, `1` e `6 Gen`.
+
+---
+
+## 4. Come si studia un gradino
+
+Il materiale di un gradino è una **scheda corta (4–6 pagine)**, pronta due giorni prima. Per ogni idea: un'analogia di 2–3 righe, la regola, un esempio. Niente storia dall'inizio dei tempi, niente formule buttate lì.
+
+**Sera (60 min, con una pausa da 6):**
+
+| Minuti | Cosa |
+|---:|---|
+| 5 | riscrivi a memoria la regola di ieri |
+| 10 | prova da solo l'esercizio della sera, senza aiuti |
+| 15 | leggi la spiegazione o l'esercizio guidato |
+| 6 | pausa |
+| 20 | **carta e penna:** rifai l'esercizio |
+| 4 | segni nel registro data, minuti ed esercizio (in `lacune.md`) |
+
+La mattina dopo, in macchina: 5 minuti di quiz o richiamo a memoria su quello della sera.
+
+**Giorno libero (3,5 h):** blocchi da 24 minuti di studio e 6 di pausa; i compiti a tempo da 90 minuti si fanno solo qui.
+
+**Ripasso, una volta a weekend (30 min):** rifai solo l'impostazione di una prova già superata. Così quello che hai chiuso non sparisce.
+
+Gradini 1 e 2, finché non ci sono le schede nuove: si usano le vecchie dispense in archivio, **senza leggerle tutte**: [`01.1`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/01.1%20-%20Bipoli%2C%20Serie-Parallelo%2C%20Partitori%20e%20Stella-Triangolo.pdf#page=1), [`01.2`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/01.2%20-%20Generatori%20Indipendenti%2C%20Equivalenza%20Reale%20E-J%2C%20Generatore%20Prevalente%20e%20Spostamento.pdf#page=1) pp. 5–8 e 16–18, [`01.3`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/01.3%20-%20Leggi%20di%20Kirchhoff%2C%20Regola%20del%20Taglio%2C%20Potenziali%20Nodali%20e%20Correnti%20agli%20Anelli.pdf#page=1) pp. 3–5, [`01.4`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/01.4%20-%20Sovrapposizione%20degli%20Effetti%2C%20Th%C3%A9venin%2C%20Norton%2C%20Millman%20e%20Generatori%20Controllati.pdf#page=1) capitolo 3.
+
+---
+
+## 5. Regole contro il rimandare
+
+1. **Ogni sera finisce con qualcosa di scritto a mano** e una riga nel registro. Se hai solo letto o ascoltato, la sera non conta.
+2. **Podcast solo in viaggio, quiz solo dopo l'esercizio.** Non valgono come ore di studio.
+3. **Due sere vuote nella stessa settimana:** le recuperi la domenica.
+4. **La scadenza non si sposta.** Se la prova non è superata hai un solo recupero, nel primo blocco libero. Poi passi avanti e segni la lacuna.
+5. **Se il margine finisce si taglia in quest'ordine:** i compiti a tempo scendono da 3 a 2; poi l'esercizio guidato del gradino 9 diventa solo lettura.
+6. **Controllo di gio 24 dic:** se i gradini 1–4 non sono superati, si decide sì o no sul primo appello.
+
+---
+
+## 6. Convenzioni Fondamentali del Corso (4 Punti Critici)
 
 1. **Fasori a valore efficace (non picco):** si usano sempre **valori efficaci** ($V = V_M / \sqrt{2}$).
 2. **Seno vs Coseno e segno di $\varphi$:** riferimento sul **seno** ($\cos(\omega t + \alpha) = \sin(\omega t + \alpha + \pi/2)$) e $\varphi = \varphi_V - \varphi_I$ ($\varphi > 0$ induttivo).

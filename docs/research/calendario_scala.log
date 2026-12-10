@@ -1,12 +1,56 @@
-gradino                        ore  scadenza
-1 Ridurre un circuito          4.4  Sun 13/12
-2 Thevenin e Norton            4.0  Wed 16/12
-3 Energia C e L                6.1  Sun 20/12
-4 Tasto che scatta             5.2  Thu 24/12
-5 Fasori                       3.6  Sat 26/12
-6 Circuiti in alternata        3.8  Tue 29/12
-7 Potenze e rifasamento        4.1  Fri 01/01
-8 Mutui accoppiamenti          4.7  Sat 02/01
-9 Nucleo magnetico             7.6  Thu 07/01
-10 Tre compiti a tempo         6.8  Mon 11/01
-margine dopo l'ultimo gradino: 1.6 h
+1 Ridurre un circuito          4.4 h  Sun 13/12
+2 Thevenin e Norton            4.0 h  Wed 16/12
+3 Energia C e L                6.1 h  Sun 20/12
+4 Tasto che scatta             5.2 h  Thu 24/12
+5 Fasori                       3.6 h  Sat 26/12
+6 Circuiti in alternata        3.8 h  Thu 31/12
+7 Potenze e rifasamento        4.1 h  Fri 01/01
+8 Mutui accoppiamenti          4.7 h  Sun 03/01
+9 Nucleo magnetico             7.6 h  Sat 09/01
+10 Tre compiti a tempo         6.8 h  NON STA
+blocchi di margine dopo l'ultimo gradino: 0
+Fri 11/12 21:00-22:00  1
+Sat 12/12 09:30-11:15  1
+Sat 12/12 15:30-17:15  1
+Sun 13/12 09:30-11:15  1 → 2
+Sun 13/12 15:30-17:15  2
+Mon 14/12 21:00-22:00  2
+Tue 15/12 21:00-22:00  2
+Wed 16/12 21:00-22:00  2 → 3
+Thu 17/12 21:00-22:00  3
+Fri 18/12 21:00-22:00  3
+Sat 19/12 09:30-11:15  3
+Sat 19/12 15:30-17:15  3
+Sun 20/12 10:00-11:15  3
+Sun 20/12 15:30-17:15  3 → 4
+Mon 21/12 21:00-22:00  4
+Tue 22/12 21:00-22:00  4
+Wed 23/12 21:00-22:00  4
+Thu 24/12 09:30-11:15  4
+Thu 24/12 15:30-17:15  4 → 5
+Sat 26/12 09:30-11:15  5
+Sat 26/12 15:30-17:15  5 → 6
+Sun 27/12 10:00-11:15  6
+Mon 28/12 21:00-22:00  6
+Tue 29/12 21:00-22:00  6
+Wed 30/12 21:00-22:00  6
+Thu 31/12 09:30-11:15  6 → 7
+Thu 31/12 15:30-17:15  7
+Fri 01/01 09:30-11:15  7
+Fri 01/01 15:30-17:15  7 → 8
+Sat 02/01 09:30-11:15  8
+Sat 02/01 15:30-17:15  8
+Sun 03/01 10:00-11:15  8 → 9
+Sun 03/01 15:30-17:15  9
+Mon 04/01 21:00-22:00  9
+Tue 05/01 21:00-22:00  9
+Wed 06/01 21:00-22:00  9
+Thu 07/01 21:00-22:00  9
+Fri 08/01 21:00-22:00  9
+Sat 09/01 09:30-11:15  9
+Sat 09/01 15:30-17:15  9 → 10
+Sun 10/01 10:00-11:15  10
+Sun 10/01 15:30-17:15  10
+Mon 11/01 21:00-22:00  10
+Tue 12/01 21:00-22:00  10
+Wed 13/01 21:00-22:00  10

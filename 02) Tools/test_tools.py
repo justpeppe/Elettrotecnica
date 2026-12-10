@@ -307,6 +307,31 @@ class TestCheckLinksFixtures(unittest.TestCase):
             check_links.validate_dispensa(master_typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, m_errs)
             self.assertEqual(m_errs, [])
 
+    def test_scheda_gradino_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            typ_dir = os.path.join(tmp, "Typst")
+            os.makedirs(typ_dir)
+            name = "Gradino 03 - Energia.typ"
+            typ = os.path.join(typ_dir, name)
+            pdf = os.path.join(tmp, "Gradino 03 - Energia.pdf")
+            cov = os.path.join(typ_dir, "coverage.json")
+            with open(typ, "w", encoding="utf-8") as f_out:
+                f_out.write("= 1. Condensatore\ntesto\n")
+            with open(cov, "w", encoding="utf-8") as f_out:
+                json.dump({"dispense": {}}, f_out)
+            _make_blank_pdf(pdf, 8)
+            errs: list[str] = []
+            check_links.validate_dispensa(typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, errs)
+            self.assertTrue(any("4-6 pagine" in e for e in errs), errs)
+            self.assertTrue(any("voce mancante" in e for e in errs), errs)
+
+            _make_blank_pdf(pdf, 5)
+            with open(cov, "w", encoding="utf-8") as f_out:
+                json.dump({"dispense": {name: {}}}, f_out)
+            ok: list[str] = []
+            check_links.validate_dispensa(typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, ok)
+            self.assertEqual(ok, [])
+
     def test_sezioni_con_analogia_required(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             typ_dir = os.path.join(tmp, "Typst")

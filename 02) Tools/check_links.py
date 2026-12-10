@@ -479,16 +479,19 @@ def validate_dispensa(
             from pypdf import PdfReader
 
             n_pages = len(PdfReader(pdf_path).pages)
-            min_p = 1 if os.path.basename(typ_path).startswith("piano-settimana-") else 2
-            if not (min_p <= n_pages <= 28):
-                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste {min_p}-28 pagine naturali).")
+            if _is_scheda_gradino(typ_path):
+                min_p, max_p = 4, 6
+            else:
+                min_p, max_p = (1 if os.path.basename(typ_path).startswith("piano-settimana-") else 2), 28
+            if not (min_p <= n_pages <= max_p):
+                errors.append(f"{os.path.relpath(pdf_path, repo_root)}: ha {n_pages} pagine (richieste {min_p}-{max_p} pagine naturali).")
         except Exception as exc:
             errors.append(f"{os.path.relpath(pdf_path, repo_root)}: impossibile verificare pagine PDF ({exc})")
 
     with open(typ_path, encoding="utf-8", errors="ignore") as f_in:
         text = f_in.read()
 
-    if re.match(r"^\d{2}\.\d+\b", os.path.basename(typ_path)):
+    if re.match(r"^\d{2}\.\d+\b", os.path.basename(typ_path)) or _is_scheda_gradino(typ_path):
         body_before_bib = re.split(r"(?m)^=\s+Bibliografia\b", text, maxsplit=1)[0]
         body_without_header = re.sub(r"#show:\s*dispensa-doc\.with\([\s\S]*?\)\s*", "", body_before_bib, count=1)
         inline_src_re = re.compile(
@@ -509,9 +512,9 @@ def validate_dispensa(
             with open(cov_path, encoding="utf-8") as cf:
                 cov = json.load(cf)
             entry = (cov.get("dispense") or {}).get(os.path.basename(typ_path))
-            is_subblock_dispensa = bool(re.match(r"^\d{2}\.\d+\b", os.path.basename(typ_path)))
+            is_subblock_dispensa = bool(re.match(r"^\d{2}\.\d+\b", os.path.basename(typ_path))) or _is_scheda_gradino(typ_path)
             if is_subblock_dispensa and not isinstance(entry, dict):
-                errors.append(f"{rel_typ}: voce mancante in coverage.json['dispense'] (obbligatoria per sottoblocchi 01.1..05.2)")
+                errors.append(f"{rel_typ}: voce mancante in coverage.json['dispense'] (obbligatoria per schede Gradino NN e sottoblocchi 01.1..05.2)")
             elif isinstance(entry, dict):
                 pack_path = os.path.join(_resolve_dispense_root(typ_path), "packs", os.path.splitext(os.path.basename(typ_path))[0] + ".md")
                 pack_text = ""
@@ -583,10 +586,15 @@ def _extract_hook_target(repo_root: str) -> str:
     return os.path.normpath(path_val)
 
 
+def _is_scheda_gradino(typ_path: str) -> bool:
+    """Schede della scala in piano-di-studi.md: Gradino NN - Titolo.typ, 4-6 pagine."""
+    return bool(re.match(r"^Gradino \d{2} - ", os.path.basename(typ_path)))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validatore deterministico link PDF, HTML/SVG e dispense/mappe Typst.")
     parser.add_argument("--hook", action="store_true", help="Modalita PostToolUse: valida solo il file ricevuto da stdin JSON")
-    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 2-14 pp, coverage.json, budget <= 30 min se presente)")
+    parser.add_argument("--dispensa", metavar="FILE_TYP", default=None, help="Verifica una dispensa .typ (PDF 2-28 pp, schede Gradino NN 4-6 pp, coverage.json, budget <= 30 min se presente)")
     parser.add_argument("--master", metavar="FILE_TYP", default=None, help="Verifica una mappa master .typ (link, immagini, PDF compilato)")
     parser.add_argument("files", nargs="*", help="Percorsi opzionali di file specifici da verificare")
     args = parser.parse_args()

@@ -10,7 +10,7 @@ Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo m
 ## Regole Trasversali
 - **Un punto per turno**: teoria spiegata subito; su esercizi e orale chiedi prima metodo e trappola senza suggerire subito la soluzione.
 - **Turni brevi (`<= 12` righe) SOLO per hint rapidi, quiz e botte-risposta orale**: sugli svolgimenti completi richiesti vale `zero-skips` (tutti i passaggi e `Grounded Truth & Fonti` completa).
-- **Carico minimo di contesto**: carica `fonti-mappatura.md` (se servono errata/fonti) + 1 sola scheda modulo (`01..05` o `orale.md`).
+- **Carico minimo di contesto (Delega a Subagenti):** come in `dispensa-typst`, non intasare la chat principale con pagine intere, crop multipli o log di verifica. Per **estrazione testo/crop da PDF o foto**, **controllo `errata-compiti.pdf`** e **trascrizione netlist + `solve_circuit.py verify --preview`**, delega a un subagente (`research` o `self` veloce) che restituisce solo: (1) tabella compatta dati/nodi letti, (2) percorso dell'anteprima SVG (`--preview`), (3) esito `lint` + `checks.passed`. Carica in chat `fonti-mappatura.md` (solo se serve) + 1 sola scheda modulo (`01..05` o `orale.md`).
 - **Quiz orali**: distrattori su misconcezioni reali, lunghezza e formato paralleli.
 
 ## Flussi
@@ -21,10 +21,10 @@ Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo m
 *Done when*: spiegazione o domanda orale chiara in attesa dello studente.
 
 ### B) Valutazione scritto (`0–27/30`, ammissione `>= 15/30`, orale `-4/+4`)
-1. Ritaglia lo schema (`crop-first`) e verifica `errata-compiti.pdf` e `RELAZIONI.md` (vedi [fonti-mappatura.md](references/fonti-mappatura.md)).
-2. Confronta la netlist/dati voce-per-voce con il crop PNG ed esegui `python3 -B "02) Tools/solve_circuit.py"` (`checks.passed == true`) o `python3 -B -c` SymPy/NumPy sugli argomenti fuori solver (`teoria-12, 25, 28..30`).
+1. Delega a un subagente: ritaglio schema (`crop-first`), controllo `errata-compiti.pdf` e `RELAZIONI.md` ([fonti-mappatura.md](references/fonti-mappatura.md)), trascrizione netlist ed esecuzione di `python3 -B "02) Tools/solve_circuit.py" verify --preview <out.svg>`.
+2. Prima di valutare, mostra in chat la tabella compatta dei dati/nodi letti (e il link all'anteprima SVG) per conferma rapida, poi esegui `solve_circuit.py` (`--check-netlist`, `checks.passed == true`) o `python3 -B -c` SymPy/NumPy sugli argomenti fuori solver (`teoria-12, 25, 28..30`).
 3. Assegna punteggio su `0–27/30`, segnala errori di `Concetto` vs `Calcolo` con link `file://`, dai un hint mirato e aggiorna `lacune.md`.
-*Done when*: parametri verificati sul crop, `checks.passed == true`, voto `/27`, hint mirato e `lacune.md` aggiornato senza svelare la soluzione.
+*Done when*: netlist verificata (`verify` + conferma visiva SVG), `checks.passed == true`, voto `/27`, hint mirato e `lacune.md` aggiornato senza svelare la soluzione.
 
 ### C) Risoluzione guidata (Fase 0 -> Fase 1)
 - **Fase 0**: estrai testo (`search_materiale.py --read`) e ritaglia schemi (`render_page.py --grid` -> `--crop --pad 0.05`); verifica `errata-compiti.pdf` e [fonti-mappatura.md](references/fonti-mappatura.md). Elenca dati/richieste e chiedi metodo e trappole.

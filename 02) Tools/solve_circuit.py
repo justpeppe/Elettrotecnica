@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from circuit_mna import solve_millman, solve_mna, solve_thevenin_norton
 from circuit_transients import solve_rifasamento, solve_transient
+from circuit_verify import lint_netlist, render_netlist_svg
 
 SCHEMAS = {
     "dc / ac": {
@@ -75,9 +76,16 @@ def main() -> None:
         p = sub.add_parser(name, help=help_text)
         p.add_argument("--file", help="Percorso file JSON della rete")
         p.add_argument("--json", dest="json_str", help="Specifica JSON inline della rete")
+        p.add_argument("--check-netlist", action="store_true", help="Esegue il linter topologico prima del calcolo")
+        p.add_argument("--preview", default=None, help="Salva anteprima SVG della netlist (verifica visiva)")
         if name == "ac":
             p.add_argument("--omega", type=float, default=None, help="Pulsazione omega (rad/s)")
             p.add_argument("--freq", type=float, default=None, help="Frequenza f (Hz)")
+
+    p_ver = sub.add_parser("verify", help="Linter topologico e anteprima SVG della netlist senza risolvere")
+    p_ver.add_argument("--file", help="Percorso file JSON della rete")
+    p_ver.add_argument("--json", dest="json_str", help="Specifica JSON inline della rete")
+    p_ver.add_argument("--preview", default=None, help="Salva anteprima SVG della netlist")
 
     for name in ("thevenin", "norton"):
         p = sub.add_parser(name, help="Calcola circuito equivalente di Thevenin/Norton tra node-a (+) e node-b (-)")
@@ -118,11 +126,35 @@ def main() -> None:
 
     args = parser.parse_args()
 
+    if args.cmd == "verify":
+        spec = _load_spec(args.file, args.json_str)
+        res = lint_netlist(spec)
+        if args.preview:
+            res["preview_svg"] = render_netlist_svg(spec, args.preview)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        if not res["ok"]:
+            sys.exit(1)
+        return
+
     if args.cmd == "dc":
         spec = _load_spec(args.file, args.json_str)
+        if args.preview:
+            render_netlist_svg(spec, args.preview)
+        if args.check_netlist:
+            lint = lint_netlist(spec)
+            if not lint["ok"]:
+                print(json.dumps(lint, indent=2, ensure_ascii=False))
+                sys.exit(1)
         res = _strip_internal(solve_mna(spec, omega=0.0))
     elif args.cmd == "ac":
         spec = _load_spec(args.file, args.json_str)
+        if args.preview:
+            render_netlist_svg(spec, args.preview)
+        if args.check_netlist:
+            lint = lint_netlist(spec)
+            if not lint["ok"]:
+                print(json.dumps(lint, indent=2, ensure_ascii=False))
+                sys.exit(1)
         res = _strip_internal(solve_mna(spec, omega=_resolve_omega(args)))
     elif args.cmd in ("thevenin", "norton"):
         spec = _load_spec(args.file, args.json_str)

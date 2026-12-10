@@ -1,0 +1,139 @@
+{
+  "dispense": {
+    "01.1 - Bipoli, Serie-Parallelo, Partitori e Stella-Triangolo.typ": {
+      "required_teoria": ["teoria-01"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "1-26",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "1-16",
+      "min_figures": 12
+    },
+    "01.2 - Generatori Indipendenti, Equivalenza Reale E-J, Generatore Prevalente e Spostamento.typ": {
+      "required_teoria": ["teoria-02", "teoria-03"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "28-35",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "3-14",
+      "min_figures": 36,
+      "sezioni_con_analogia": ["1", "2.1", "2.2", "2.3", "3", "4", "5", "6", "7.1", "7.2"]
+    },
+    "01.3 - Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli.typ": {
+      "required_teoria": ["teoria-04"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "13-23",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "17-43",
+      "min_figures": 17,
+      "sezioni_con_analogia": ["1.1", "1.2", "1.3", "2.1", "3.1", "3.2", "4.1", "4.2"]
+    },
+    "01.4 - Sovrapposizione degli Effetti, Thévenin, Norton, Millman e Generatori Controllati.typ": {
+      "required_teoria": ["teoria-05", "teoria-06", "teoria-07"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "28-49",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "17-43",
+      "min_figures": 44,
+      "sezioni_con_analogia": ["1.1", "1.2", "2.1", "2.2", "2.3", "3.1", "3.2", "4.1", "4.3", "5.1", "5.2"]
+    }
+  },
+  "subblocks_plan": {
+    "01.1": {
+      "teoria": ["teoria-01"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "1-26",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "1-16",
+      "min_figures": 3
+    },
+    "01.2": {
+      "teoria": ["teoria-02", "teoria-03"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "26-35",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "1-16",
+      "min_figures": 3
+    },
+    "01.3": {
+      "teoria": ["teoria-04"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "13-23",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "17-43",
+      "min_figures": 3
+    },
+    "01.4": {
+      "teoria": ["teoria-05", "teoria-06", "teoria-07"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-01-Reti-DC.pdf",
+      "sofia_pages": "28-49",
+      "docsity_pdf": "Docsity-Blocco-01-Reti-DC.pdf",
+      "docsity_pages": "17-43",
+      "soluzioni_esame": ["2025-11-25", "2025-01-23", "2024-11-27", "2024-09-20"],
+      "min_figures": 4
+    },
+    "02.1": {
+      "teoria": ["teoria-26", "teoria-27"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-02-Transitori.pdf",
+      "sofia_pages": "1-18",
+      "docsity_pdf": "Docsity-Blocco-02-Transitori.pdf",
+      "docsity_pages": "1-5",
+      "soluzioni_esame": ["2025-09-09", "2025-01-09", "2026-07-09"],
+      "min_figures": 4
+    },
+    "03.1": {
+      "teoria": ["teoria-16", "teoria-17", "teoria-18"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf",
+      "sofia_pages": "1-15",
+      "docsity_pdf": "Docsity-Blocco-03-AC-Potenza-Rifasamento.pdf",
+      "docsity_pages": "1-5",
+      "min_figures": 3
+    },
+    "03.2": {
+      "teoria": ["teoria-19", "teoria-20"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf",
+      "sofia_pages": "13-25",
+      "docsity_pdf": "Docsity-Blocco-03-AC-Potenza-Rifasamento.pdf",
+      "docsity_pages": "1-8",
+      "min_figures": 3
+    },
+    "03.3": {
+      "teoria": ["teoria-22", "teoria-23", "teoria-24"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-03-AC-Potenza-Rifasamento.pdf",
+      "sofia_pages": "26-43",
+      "docsity_pdf": "Docsity-Blocco-03-AC-Potenza-Rifasamento.pdf",
+      "docsity_pages": "6-12",
+      "soluzioni_esame": ["2026-07-09", "2025-07-02", "2025-05-06"],
+      "min_figures": 4
+    },
+    "04.1": {
+      "teoria": ["teoria-08", "teoria-12"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-04-Magnetismo-Mutui.pdf",
+      "sofia_pages": "1-18",
+      "docsity_pdf": "Docsity-Blocco-04-Magnetismo-Mutui.pdf",
+      "docsity_pages": "1-2",
+      "soluzioni_esame": ["2024-06-19", "2024-02-01"],
+      "min_figures": 4
+    },
+    "04.2": {
+      "teoria": ["teoria-13", "teoria-15"],
+      "sofia_pdf": "Sofia-Gregorio-Blocco-04-Magnetismo-Mutui.pdf",
+      "sofia_pages": "19-32",
+      "docsity_pdf": "Docsity-Blocco-04-Magnetismo-Mutui.pdf",
+      "docsity_pages": "1-2",
+      "soluzioni_esame": ["2024-09-04", "2023-11-30"],
+      "min_figures": 4
+    },
+    "05.1": {
+      "teoria": ["teoria-09", "teoria-10", "teoria-11", "teoria-14", "teoria-21"],
+      "docsity_pdf": "Docsity-Blocco-05-Orale-Rari.pdf",
+      "docsity_pages": "1-4",
+      "soluzioni_esame": ["2025-02-06"],
+      "min_figures": 3
+    },
+    "05.2": {
+      "teoria": ["teoria-25", "teoria-27", "teoria-28", "teoria-29", "teoria-30"],
+      "docsity_pdf": "Docsity-Blocco-05-Orale-Rari.pdf",
+      "docsity_pages": "5-7",
+      "min_figures": 3
+    }
+  }
+}

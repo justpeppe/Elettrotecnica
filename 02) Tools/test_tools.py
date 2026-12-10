@@ -342,6 +342,16 @@ class TestCheckLinksFixtures(unittest.TestCase):
         buono = "Il metodo di Millman dà la tensione tra due nodi. Ogni ramo ha una resistenza e un generatore."
         self.assertEqual(check_stile.analizza(buono)["errori"], [])
 
+    def test_check_stile_struttura_scheda(self) -> None:
+        import check_stile
+        self.assertTrue(any("manca" in e for e in check_stile.struttura("testo senza marcatori")))
+        ok = ("// scheda: prima-di-leggere\nQuanto vale? E poi?\n// scheda: segmento\nIdea.\n"
+              "// scheda: perche\nPerché?\n// scheda: perche\nPerché?\n// scheda: controllo\nProva.\n"
+              "// scheda: da-solo\nEsercizio.\n// scheda: autotest\nDomande.\n// scheda: soluzioni\nRisposte.\n")
+        self.assertEqual(check_stile.struttura(ok), [])
+        self.assertTrue(any("decimale" in e for e in check_stile.struttura(ok + "$x = 0.5$\n")))
+        self.assertEqual(check_stile.struttura(ok + '$x = "0,5"$\n'), [])
+
     def test_sezioni_con_analogia_required(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             typ_dir = os.path.join(tmp, "Typst")

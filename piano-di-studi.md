@@ -3,7 +3,7 @@
 > **Come lavoriamo:** vedi [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) (dispense complete con analogie e tutti i passaggi + podcast NotebookLM + quiz NotebookLM + esercizi ufficiali) e [`ricerca-metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/ricerca-metodo-di-studio.md).
 > **Registro errori:** vedi [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md).
 > **Vincolo di programma:** **SOLO MONOFASE / NO TRIFASE** ([`report ELETTROTECNICA.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/report%20ELETTROTECNICA.pdf#page=2)).
-> **Strategia in due fasi (`3+3` settimane):** **Fase 1 (28 Nov – 20 Dic)** su Blocchi `01–04` (oltre l'`85%` dello scritto, obiettivo sicurezza `3/5`); **Fase 2 (21 Dic – 10 Gen)** su Blocco `05`, esercizi misti `60%/40%` e simulazioni `90 min` (obiettivo `4–5/5`). *Date ufficiali appelli 2027*: `unverified`.
+> **Strategia fino all'esame (`16 Gennaio 2027`):** chiusura programma entro il **`6 Gennaio 2027`** (con dispense `02.1..04.2` snelle **`14–18 pp`**, max `20 pp`, e `05.1–05.2` **`12–15 pp`**) per avere **9–10 giorni pieni (`7–15 Gen`)** di simulazioni cronometrate `90 min` e ripasso `lacune.md`.
 
 ---
 

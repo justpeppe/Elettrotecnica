@@ -23,6 +23,7 @@ Le dispense `01.1..01.4` sono archiviate in `06) Archivio/dispense-v1/`. Si scri
 - **Niente stile da AI:** titoli col nome dell'argomento o il giorno; niente etichette fisse (`Passo N`, `Regola.`, `Intuizione.`, `Tappa`); niente frasi a effetto. Regole, esempi no/sì e fonti in [`2026-12-10-scrivere-schede-senza-stile-ai.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/2026-12-10-scrivere-schede-senza-stile-ai.md).
 
 ### Flusso di scrittura di una scheda (non si consegna la prima bozza)
+Processo completo, con fasi fisse e di giudizio e i marcatori di struttura: [`references/processo-scheda.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/.agents/skills/dispensa-typst/references/processo-scheda.md). In breve:
 1. **Bozza** con la checklist del rapporto: dati e incognita prima dei conti, convenzione di segno prima della formula, una frase che dice cosa rappresenta ogni formula e in che unità, analogia con corrispondenze esplicite e limite dichiarato, controllo del risultato, secondo esempio lasciato in parte allo studente.
 2. **Controlli script:** `python3 -B "02) Tools/check_stile.py" <file.typ>` deve dare `PASS` (Gulpease, lunghezza frasi, espressioni da evitare, etichette).
 3. **Conti:** `solve_circuit.py` o SymPy su ogni numero.

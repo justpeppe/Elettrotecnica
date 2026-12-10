@@ -27,6 +27,7 @@ Sorgente in `.agents/skills/`, collegata in `.claude/skills/`.
 
 ## Verifica
 - Ricerca fonti: `python3 -B "02) Tools/search_materiale.py" [--read "<pdf>" <pag> | "<query>"]`
+- Stile delle schede: `python3 -B "02) Tools/check_stile.py" <file.typ>` (`PASS` obbligatorio prima della revisione a freddo)
 - Test: `python3 -B -m unittest discover -s "02) Tools" -p "test_*.py" -v`
 
 ## Commit e versionamento

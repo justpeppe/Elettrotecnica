@@ -332,6 +332,16 @@ class TestCheckLinksFixtures(unittest.TestCase):
             check_links.validate_dispensa(typ, tmp, {}, {"links": 0, "pdf_citations": 0, "html": 0}, ok)
             self.assertEqual(ok, [])
 
+    def test_check_stile_flags_ai_patterns(self) -> None:
+        import check_stile
+        cattivo = "*Regola.* Sembra un groviglio, ma bastano tre idee.\n*Passo 1.* x\n#passo[Passo 2.] y\n"
+        r = check_stile.analizza(cattivo)
+        self.assertTrue(r["tic"])
+        self.assertIn("regola", r["etichette_vietate"])
+        self.assertIn("passo 1", r["etichette_vietate"])
+        buono = "Il metodo di Millman dà la tensione tra due nodi. Ogni ramo ha una resistenza e un generatore."
+        self.assertEqual(check_stile.analizza(buono)["errori"], [])
+
     def test_sezioni_con_analogia_required(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             typ_dir = os.path.join(tmp, "Typst")

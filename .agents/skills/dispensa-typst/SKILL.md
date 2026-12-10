@@ -4,14 +4,23 @@ disable-model-invocation: true
 description: Genera, compila e valida dispense Typst da manuale universitario (Times New Roman 12pt, margini 2.5cm, griglia figure completa, #intuizione, #passo) + Scheda Operativa (NotebookLM, esercizi post-lettura, autoverifica 3/5) per i sottoblocchi 01.1..05.2 di [1945] Elettrotecnica.
 ---
 
-# Dispensa Typst d'Esame — Flusso Deterministico in 5 Fasi (`01.1..05.2`)
+# Dispensa Typst d'Esame — Flusso Deterministico in 5 Fasi
+
+## Schede di gradino (formato attuale, dal `10 Dic 2026`)
+Le dispense `01.1..01.4` sono archiviate in `06) Archivio/dispense-v1/`. Si scrivono solo **schede di gradino** della scala in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md), quando lo studente le chiede. Le regole sotto valgono, con queste deroghe:
+- **Nome e lunghezza:** `03) Dispense/Typst/Gradino NN - Titolo.typ` → PDF di **`4–6` pagine** (controllato da `check_links.py --dispensa`), voce obbligatoria in `coverage.json`, niente Scheda Operativa né pack NotebookLM.
+- **Partire dall'esercizio:** si leggono prima l'esercizio guidato e la prova del gradino (`01) Materiale/Soluzioni/`, con errata) e nella scheda entra **solo la teoria che serve** a risolverli.
+- **Struttura:** per ogni idea `#intuizione[...]` (analogia di `2–3` righe) → regola → esempio breve; poi l'esercizio guidato passo passo; poi la traccia della prova; soluzione della prova in fondo; `3` domande di richiamo finali.
+- **Tappe da una sera:** ogni tappa sta in `15 min` di lettura (circa `2` pagine) e chiude con cosa fare a mano.
+- **Indice e figure:** niente indice; solo le figure indispensabili all'esercizio (Livello 1).
+
 
 Segui `AGENTS.md` (`grounded`, `crop-first`, `verify-math`, `human-italian`, solo monofase). Lo stile grafico è bloccato in [`_stile.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/_stile.typ).
 
 ## Costrutti Tipografici Consentiti (in `03) Dispense/Typst/`)
 Usa solo: `#import "_stile.typ": *`, `#show: dispensa-doc.with(...)`, `#intuizione[...]` (richiamo minimale `breakable: true` con filetto blu sinistro), `#attenzione-box("Errore tipico: ...")[...]` (richiamo minimale `breakable: true` con filetto rosso sinistro), `#passo[Passo N — ...]` (per i passi inline negli esempi svolti), `#figure(image("../figures/..."), caption: [...])`, `#coppia-figure("../figures/...", [...], "../figures/...", [...])`, `#testo-figura("../figures/...", [...], img-width: 34%)[...]`, titoli `=`/`==`/`===`, elenchi `1.`/`-`, formule `$...$`, `#table(...)`. Testo normale senza grassetti liberi nel corpo. Stile da manuale universitario sobrio (`Times New Roman` `12pt`, giustificato, interlinea `1.35`, margini `2.5cm`, `pagebreak` sui capitoli `=`).
 
-**Modello di riferimento (Golden Template):** prima di scrivere una nuova dispensa, consulta come esempio di impaginazione, tono `1/5` e struttura [`01.3 - Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/01.3%20-%20Leggi%20di%20Kirchhoff%2C%20Regola%20del%20Taglio%2C%20Potenziali%20Nodali%20e%20Correnti%20agli%20Anelli.typ) e la relativa Scheda Operativa [`packs/01.3 - Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/packs/01.3%20-%20Leggi%20di%20Kirchhoff%2C%20Regola%20del%20Taglio%2C%20Potenziali%20Nodali%20e%20Correnti%20agli%20Anelli.md).
+**Modello di riferimento (Golden Template):** prima di scrivere una nuova dispensa, consulta come esempio di impaginazione, tono `1/5` e struttura [`01.3 - Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli.typ`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/Typst/01.3%20-%20Leggi%20di%20Kirchhoff%2C%20Regola%20del%20Taglio%2C%20Potenziali%20Nodali%20e%20Correnti%20agli%20Anelli.typ) e la relativa Scheda Operativa [`packs/01.3 - Leggi di Kirchhoff, Regola del Taglio, Potenziali Nodali e Correnti agli Anelli.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/packs/01.3%20-%20Leggi%20di%20Kirchhoff%2C%20Regola%20del%20Taglio%2C%20Potenziali%20Nodali%20e%20Correnti%20agli%20Anelli.md).
 
 ## Griglia di Valutazione Figure & Impaginazione Attiva (Obbligatoria prima di scrivere)
 Priorità visiva: preferisci sempre gli schemi puliti di `teoria-XX` quando esistono; usa `Sofia Gregorio` (o `Docsity`) per tutto ciò che compare solo a lezione. Classifica ogni figura delle fonti in 4 livelli:

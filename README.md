@@ -7,13 +7,14 @@
 
 | Percorso | Contenuto |
 |---|---|
-| [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) | Come lavoriamo (ciclo 4 passi, routine lun–ven, metodo scritto e 4 controlli semplici) |
-| [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) | Piano per Blocchi d'Esame (`Blocco 01..05` / `01.1..05.2`) sui 30 PDF ufficiali + prove d'esame consigliate |
-| [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) | Registro personale errori (`Concetto` vs `Calcolo`) e tabella simulazioni cronometrate (`90 min`) |
+| [`metodo-di-studio.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/metodo-di-studio.md) | Come lavoriamo: gradino della sera, metodo scritto, controlli di padronanza, decisioni |
+| [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) | Scala a gradini `1..11` partendo dai compiti d'esame, con scadenze calcolate da [`calendario_scala.py`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/docs/research/calendario_scala.py) |
+| [`lacune.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/lacune.md) | Registro serale (minuti reali), errori (`Concetto` vs `Calcolo`) e simulazioni a tempo (`90 min`) |
 | [`01) Materiale/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/) | Fonti ufficiali: `Teoria/` (`teoria-01..30`), `Appunti/Divisi/` (`Sofia Gregorio` e `Docsity` per blocco, solo monofase), `Riferimenti/` ([`errata-compiti.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/01%29%20Materiale/Riferimenti/errata-compiti.pdf#page=1)), `Soluzioni/` (44 prove 2021–2026) |
 | [`02) Tools/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/02%29%20Tools/) | Script Python per verifica circuiti, ritagli 300 DPI, ricerca PDF e controlli automatici (usare `python3 -B`) |
-| [`03) Dispense/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/) | Dispense PDF per tablet (`01.1..05.2`), pack NotebookLM in `packs/`, sorgenti Typst in [`Typst/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/) |
+| [`03) Dispense/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/) | Schede di gradino `4–6` pp (`Gradino NN - Titolo`), sorgenti Typst in [`Typst/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Typst/) |
 | [`04) Esercizi svolti/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/04%29%20Esercizi%20svolti/) | Esercizi risolti verificati (`Blocco_01_Reti_DC` .. `Blocco_05_Orale_Rari`) |
+| [`06) Archivio/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/) | Vecchie dispense `01.1..01.4`, pack NotebookLM e piani superati (`dispense-v1/`) |
 | [`05) Prompt/`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/05%29%20Prompt/README.md) | Modelli di prompt pronti (audio NotebookLM, dispense, dubbi/orale, esercizi guidati, PDF esercizi, analisi errori, ricalibrazione) |
 
 ## Avvio Rapido

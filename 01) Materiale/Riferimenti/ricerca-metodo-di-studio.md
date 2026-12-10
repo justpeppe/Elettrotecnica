@@ -14,7 +14,7 @@
 ---
 
 ## 2. Progettazione a Ritroso dalle Prove d'Esame (Regola 80/20)
-- **Come funziona nei circuiti:** invece di studiare i capitoli in ordine lineare, si parte dalle prove reali del docente per classificare gli **archetipi ricorrenti** (Chi, Feltovich & Glaser, 1981: ciò che distingue esperti da principianti è riconoscere la struttura profonda del circuito). Nel nostro corso questo è già mappato in [`Analisi Prove d'Esame.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/03%29%20Dispense/Analisi%20Prove%20d%27Esame.pdf#page=1).
+- **Come funziona nei circuiti:** invece di studiare i capitoli in ordine lineare, si parte dalle prove reali del docente per classificare gli **archetipi ricorrenti** (Chi, Feltovich & Glaser, 1981: ciò che distingue esperti da principianti è riconoscere la struttura profonda del circuito). Nel nostro corso questo è già mappato in [`Analisi Prove d'Esame.pdf`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/06%29%20Archivio/dispense-v1/Analisi%20Prove%20d%27Esame.pdf#page=1).
 - **Pro:** concentra le `~84` ore sugli argomenti che coprono oltre l'`85%` dello scritto (DC, Transitori RC/RL, AC, Rifasamento, Nuclei/Mutui) invece di disperderle su casi rari (`2%`).
 - **Contro:** se ridotto a "imparare a memoria i vecchi compiti", fa crollare davanti a una topologia nuova o alle domande dell'orale.
 - **Cosa prendiamo:** organizzazione in **5 Blocchi d'Esame** su **3 settimane pre-Natale** (copertura scritto) + **3 settimane post-Natale** (orale, misti e simulazioni `90 min`).

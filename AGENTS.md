@@ -9,19 +9,21 @@
 - **`zero-skips`**: Esplicita ogni passaggio algebrico, convenzione (utilizzatore/generatore), fasori/Laplace e unità di misura.
 - **`verify-math`**: Verifica ogni circuito con `solve_circuit.py` (`checks.passed == true`) o SymPy/NumPy via `python3 -B -c` (fuori solver: `teoria-12, 25, 28..30`) prima di consegnare soluzioni o voti `/30`.
 - **`persist`**: Salva decisioni, avanzamenti e prompt riutilizzabili in `metodo-di-studio.md`, `piano-di-studi.md`, `lacune.md`.
-- **`human-italian`**: Nei file per lo studente usa italiano naturale e la numerazione `Blocco 01..05` / `01.1..05.2` (controllata da `check_links.py`).
+- **`human-italian`**: Nei file per lo studente usa italiano naturale. Lo studio segue la **scala a gradini `1..11`** di `piano-di-studi.md`; le schede si chiamano `Gradino NN - Titolo` (controllate da `check_links.py`).
+- **`evidence`**: Ogni stima di tempi o scadenze mostra calcolo, fonte e prova (script e log in `docs/research/`); senza dati scrivi `unverified` e scegli il caso pessimista.
 
 ## Percorsi
 - `01) Materiale/` — Fonti: `Teoria/` (`teoria-01..30`), `Appunti/Divisi/`, `Riferimenti/` (`RELAZIONI.md`, errata), `Soluzioni/`.
 - `02) Tools/` — Script CLI Python: `python3 -B "02) Tools/<script>.py" --help`.
-- `03) Dispense/` — PDF per tablet, `packs/`, sorgenti `Typst/` (stile solo in `_stile.typ`, copertura in `coverage.json`).
+- `03) Dispense/` — Schede di gradino `4–6` pp e sorgenti `Typst/` (stile solo in `_stile.typ`, copertura in `coverage.json`).
+- `06) Archivio/` — Dispense `01.1..01.4` e piani vecchi (`dispense-v1/`): si consultano, non si estendono.
 - `04) Esercizi/` — Sessioni temporanee (gitignored); archivio verificato in `04) Esercizi svolti/`.
 - `05) Prompt/` — Prompt pronti (indice in `README.md`); `docs/research/` — ricerche sul metodo.
 
 ## Skill Locali
 Sorgente in `.agents/skills/`, collegata in `.claude/skills/`.
 - Esercizi, voto `/30`, tracce e dubbi -> `tutor-elettrotecnica`
-- Dispense Typst `2–28` pagine (su richiesta) -> `dispensa-typst`
+- Schede di gradino `4–6` pagine (su richiesta) -> `dispensa-typst`
 
 ## Verifica
 - Ricerca fonti: `python3 -B "02) Tools/search_materiale.py" [--read "<pdf>" <pag> | "<query>"]`

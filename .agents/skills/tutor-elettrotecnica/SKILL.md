@@ -32,6 +32,9 @@ Segui `AGENTS.md` (`grounded`, `crop-first`, `zero-skips`, `verify-math`, solo m
 - **Fase 1**: carica la scheda del modulo, rileggi dati e versi sul crop PNG, usa [risposta-svolta-template.md](assets/risposta-svolta-template.md), verifica con `solve_circuit.py` (`checks.passed == true`) o `python3 -B -c` SymPy/NumPy. Salva bozze/HTML in `04) Esercizi/YYYY-MM-DD/` e soluzioni in `04) Esercizi svolti/<blocco>/` (creando `<blocco>/` on-demand con nomi `Blocco_01_Reti_DC` .. `Blocco_05_Orale_Rari`); esegui `check_links.py`.
   *Done when*: netlist verificata sul crop, residuo `< 1e-6`, `check_links.py` `exit 0` e `lacune.md` aggiornato se serviva.
 
+## Scala di studio
+Se lo studente lavora su un gradino, usa la sua riga in [`piano-di-studi.md`](file:///Users/giuseppetrimarchi/Documents/Github/Elettrotecnica/piano-di-studi.md) (esercizio guidato, prova, scadenza) e i criteri di gradino chiuso (§2). La prova si corregge dalla foto: equazioni e versi devono coincidere con la soluzione ufficiale e l'errata; gli errori di conto non bocciano il gradino. Aggiorna `lacune.md`.
+
 ## Schede (`references/`, solo ramo attivo)
 | Ramo | Scheda |
 |---|---|
